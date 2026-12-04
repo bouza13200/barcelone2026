@@ -228,7 +228,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
     <p class="gwel"><b>Bienvenue au stage !</b> Quatre jours de padel, de progrès et de fous rires au cœur de Barcelone, avec en bonus les finales du Masters au Palau Sant Jordi. Prépare ta raquette : on va vivre des moments exceptionnels ensemble.</p>
     <p class="glab">L'appli du stage ouvre dans</p>
     <div class="cd" id="cd"></div>
-    <p class="gopen">Ouverture le <b>jeudi 10 décembre</b>, la veille du départ.<br>Programme, groupes, chambres et scores t'attendront ici.</p>
+    <p class="gopen">Ouverture le <b>jeudi 10 décembre à 17h</b>, la veille du départ.<br>Programme, groupes, chambres et scores t'attendront ici.</p>
   </div>
 </div>
 <header>
@@ -255,7 +255,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "4 déc. 2026, 23h19";
+const MAJ = "4 déc. 2026, 23h31";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -546,7 +546,7 @@ function regles(){
 $("#rok").addEventListener("change",e=>{$("#rgo").disabled=!e.target.checked});
 $("#rgo").addEventListener("click",()=>{rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
 /* ---- page d'accueil verrouillée jusqu'à l'ouverture ---- */
-const OUVERTURE=new Date(2026,11,10,0,0);
+const OUVERTURE=new Date(2026,11,10,17,0);
 const p2=n=>String(n).padStart(2,"0");
 function gate(){
   const ms=OUVERTURE-new Date();
