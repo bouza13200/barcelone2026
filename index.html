@@ -255,7 +255,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "4 déc. 2026, 23h31";
+const MAJ = "4 déc. 2026, 23h55";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -308,7 +308,7 @@ const PLANNING = { /* créneaux par groupe ; 3e valeur "m" = matchs, sinon entra
   j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j4:[]
 };
-/* ---- SCORES : 8 équipes de 2, tournoi montée-descente ----
+/* ---- SCORES INDIVIDUELS, tournoi montée-descente (les paires changent) ----
    Victoire = 3 pts, défaite = 1 pt. Égalité : différence de jeux, puis jeux gagnés */
 const SESSIONS = ["Ven. 18h","Sam. 21h","Dim. 21h"];
 const PTS_V = 3, PTS_D = 1;
@@ -326,19 +326,13 @@ const CHAMBRES = [
   {n:"Appartement", type:"Hors hôtel", occ:["Walid","Hichem","Djamel","Hocine"], places:4}
 ];
 const STAGIAIRES = ["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Sabri","Mokhtar","Abdallah","Ismail"];
-const EQUIPES = [
-  {n:"Équipe 1", j:["Hichem","Djamel"]},
-  {n:"Équipe 2", j:["Walid","Hocine"]},
-  {n:"Équipe 3", j:["Jad","Sabri"]},
-  {n:"Équipe 4", j:["Badr","Kaïs"]},
-  {n:"Équipe 5", j:["Bastien","Amine"]},
-  {n:"Équipe 6", j:["Dahou","Kemel"]},
-  {n:"Équipe 7", j:["Hafid","Yassine"]}
-];
-/* matchs : session (0,1,2), terrain (1 = terrain du haut), équipe A, équipe B, jeux A, jeux B */
+/* joueurs classés = membres des groupes de padel */
+const JOUEURS = GROUPES.flatMap(g=>g.membres.map(m=>m[0]));
+/* matchs : session (0,1,2), terrain (1 = terrain du haut), [joueur, joueur], [joueur, joueur], jeux A, jeux B
+   ex. [0,1,["Hichem","Djamel"],["Walid","Hocine"],6,4] */
 const MATCHS = [
 ];
-/* points ajoutés à la main : [session, équipe, points] */
+/* points ajoutés à la main : [session, joueur, points] */
 const AJUST = [];
 const INFOS = {
   hotel:["ibis Barcelona Castelldefels","Hébergement","https://www.google.com/maps/search/?api=1&query=ibis+Barcelona+Castelldefels+Passeig+del+Ferrocarril+342+08860+Castelldefels"],
@@ -395,14 +389,14 @@ function duo(){
   const se=JOURS.findIndex(x=>x.id===jour)-1;
   if(se<0||!MATCHS.some(m=>m[0]===se))return "";
   const t=classement(se).T[0];
-  return `<div class="card duo"><div class="medal">★</div><div><span class="tag">Duo du jour · session ${esc(SESSIONS[se])}</span><h3>${esc(t.j.join(" & "))}</h3><p>${t.v} victoire${t.v>1?"s":""} sur ${t.v+t.d} matchs · ${t.p} pts · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</p></div></div>`;
+  return `<div class="card duo"><div class="medal">★</div><div><span class="tag">Joueur du jour · session ${esc(SESSIONS[se])}</span><h3>${esc(t.n)}</h3><p>${t.v} victoire${t.v>1?"s":""} sur ${t.v+t.d} matchs · ${t.p} pts · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</p></div></div>`;
 }
 function podium(){
   if(!MATCHS.length)return "";
   const T=classement().T.slice(0,3);
   const order=[1,0,2].filter(i=>T[i]);
   const cls=["or1","ar2","br3"];
-  return `<div class="card podium"><span class="tag">Classement final</span><h3>Le podium du stage</h3><div class="pod">${order.map(i=>`<div class="step ${cls[i]}"><b>${esc(T[i].j[0])}<br>${esc(T[i].j[1])}</b><span class="pp">${T[i].p} pts</span><div class="blk"><span>${i+1}</span></div></div>`).join("")}</div></div>`;
+  return `<div class="card podium"><span class="tag">Classement final</span><h3>Le podium du stage</h3><div class="pod">${order.map(i=>`<div class="step ${cls[i]}"><b>${esc(T[i].n)}</b><span class="pp">${T[i].p} pts</span><div class="blk"><span>${i+1}</span></div></div>`).join("")}</div></div>`;
 }
 function photos(){
   const P=PHOTOS[jour]||[];
@@ -469,13 +463,14 @@ function chambres(){
   ${reste.length?`<div class="card" style="margin-top:12px"><span class="tag">Pas encore placés</span><p style="margin:6px 0 0">${reste.map(esc).join(", ")}</p></div>`:""}`;
 }
 function classement(only){
-  const T=EQUIPES.map(e=>({...e,s:SESSIONS.map(()=>0),v:0,d:0,jg:0,jp:0}));
+  const T=JOUEURS.map(n=>({n,s:SESSIONS.map(()=>0),v:0,d:0,jg:0,jp:0}));
   const get=n=>T.find(t=>t.n===n);
-  MATCHS.forEach(([se,te,a,b,x,y])=>{if(only!=null&&se!==only)return;const A=get(a),B=get(b);if(!A||!B)return;
-    const W=x>y?A:B,L=x>y?B:A;W.s[se]+=PTS_V;L.s[se]+=PTS_D;W.v++;L.d++;A.jg+=x;A.jp+=y;B.jg+=y;B.jp+=x});
+  MATCHS.forEach(([se,te,a,b,x,y])=>{if(only!=null&&se!==only)return;
+    const w=x>y;a.forEach(n=>{const t=get(n);if(!t)return;t.s[se]+=w?PTS_V:PTS_D;w?t.v++:t.d++;t.jg+=x;t.jp+=y});
+    b.forEach(n=>{const t=get(n);if(!t)return;t.s[se]+=w?PTS_D:PTS_V;w?t.d++:t.v++;t.jg+=y;t.jp+=x})});
   AJUST.forEach(([se,n,p])=>{if(only!=null&&se!==only)return;const t=get(n);if(t)t.s[se]+=p});
   T.forEach(t=>t.p=t.s.reduce((a,b)=>a+b,0));
-  T.sort((a,b)=>b.p-a.p||(b.jg-b.jp)-(a.jg-a.jp)||b.jg-a.jg);
+  T.sort((a,b)=>b.p-a.p||(b.jg-b.jp)-(a.jg-a.jp)||b.jg-a.jg||a.n.localeCompare(b.n));
   return {T,get};
 }
 function scores(){
@@ -485,12 +480,12 @@ function scores(){
   const mineJ=(GROUPES.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
   const last=MATCHS.slice().reverse().slice(0,8);
   $("#scores").innerHTML=`<h2>Classement</h2>
-  <div class="card"><ol class="rank">${T.map((t,i)=>{const me=t.j.some(x=>mineJ.includes(x));return `<li><span class="pos">${i+1}</span><div><b>${esc(t.j.join(" & "))}</b>${me?' <span class="tag">· ton groupe</span>':""}<div class="tag" style="display:block;font-weight:500">${esc(t.n)} · ${t.v} V – ${t.d} D · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</div><div class="bar"><i style="width:${t.p/max*100}%;background:${i===0?"var(--acc)":"var(--brand2)"}"></i></div></div><div class="pts">${t.p}<small>pts</small></div></li>`}).join("")}</ol></div>
+  <div class="card"><ol class="rank">${T.map((t,i)=>{const me=mineJ.includes(t.n);return `<li><span class="pos">${i+1}</span><div><b>${esc(t.n)}</b>${me?' <span class="tag">· ton groupe</span>':""}<div class="tag" style="display:block;font-weight:500">${t.v} V – ${t.d} D · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</div><div class="bar"><i style="width:${t.p/max*100}%;background:${i===0?"var(--acc)":"var(--brand2)"}"></i></div></div><div class="pts">${t.p}<small>pts</small></div></li>`}).join("")}</ol></div>
   ${!MATCHS.length?`<div class="card annonce"><b>Les matchs n'ont pas encore commencé</b>Premiers matchs vendredi à 18h. Le classement se met à jour après chaque session.</div>`:`<h3 style="font-size:20px;margin:22px 0 10px">Points par session</h3>
-  <div class="card scroll"><table><thead><tr><th>Équipe</th>${SESSIONS.map((x,i)=>played[i]?`<th style="text-align:right;white-space:nowrap">${esc(x)}</th>`:"").join("")}</tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.j.join(" & "))}</td>${t.s.map((v,i)=>played[i]?`<td style="text-align:right;font-variant-numeric:tabular-nums">${v}</td>`:"").join("")}</tr>`).join("")}</tbody></table></div>
+  <div class="card scroll"><table><thead><tr><th>Joueur</th>${SESSIONS.map((x,i)=>played[i]?`<th style="text-align:right;white-space:nowrap">${esc(x)}</th>`:"").join("")}</tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.n)}</td>${t.s.map((v,i)=>played[i]?`<td style="text-align:right;font-variant-numeric:tabular-nums">${v}</td>`:"").join("")}</tr>`).join("")}</tbody></table></div>
   <h3 style="font-size:20px;margin:22px 0 10px">Derniers matchs</h3>
-  <div class="card">${last.map(([se,te,a,b,x,y])=>{const A=get(a),B=get(b);return `<div class="tag" style="margin-top:10px">${esc(SESSIONS[se])} · Terrain ${te}${te===1?" (haut)":""}</div><div class="match" style="border-top:0;padding-top:2px"><span class="${x>y?"w":""}">${esc(A.j.join(" & "))}</span><span class="s">${x}-${y}</span><span class="r ${y>x?"w":""}">${esc(B.j.join(" & "))}</span></div>`}).join("")}</div>`}
-  <div class="card annonce" style="margin-top:12px"><b>Comment on compte</b>Montée-descente : les gagnants montent d'un terrain, les perdants descendent. Victoire = ${PTS_V} points, défaite = ${PTS_D} point. À égalité de points : différence de jeux, puis nombre de jeux gagnés.</div>`;
+  <div class="card">${last.map(([se,te,a,b,x,y])=>{return `<div class="tag" style="margin-top:10px">${esc(SESSIONS[se])} · Terrain ${te}${te===1?" (haut)":""}</div><div class="match" style="border-top:0;padding-top:2px"><span class="${x>y?"w":""}">${esc(a.join(" & "))}</span><span class="s">${x}-${y}</span><span class="r ${y>x?"w":""}">${esc(b.join(" & "))}</span></div>`}).join("")}</div>`}
+  <div class="card annonce" style="margin-top:12px"><b>Comment on compte</b>Montée-descente : les gagnants montent d'un terrain, les perdants descendent. Les paires changent : chaque joueur marque ses propres points. Victoire = ${PTS_V} points, défaite = ${PTS_D} point, pour chacun des deux joueurs. À égalité : différence de jeux, puis nombre de jeux gagnés.</div>`;
 }
 function infos(){
   $("#infos").innerHTML=`<h2>Infos pratiques</h2>
