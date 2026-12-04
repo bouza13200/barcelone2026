@@ -197,9 +197,12 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .rchk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .rchk:has(input:disabled){opacity:.45}
 #rgo{justify-content:center;width:100%}#rgo:disabled{opacity:.4;cursor:not-allowed}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.upd[hidden]{display:none}
 </style>
 </head>
 <body class="locked">
+<button id="upd" class="upd" hidden>Nouvelles infos disponibles · <b>Actualiser</b></button>
 <div id="rules" role="dialog" aria-modal="true" aria-labelledby="rt" hidden>
   <div class="rbox">
     <div class="rhead"><span class="tag">Avant d'entrer</span><h2 id="rt">Les règles du stage</h2></div>
@@ -248,7 +251,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "4 déc. 2026, 23h16";
+const MAJ = "4 déc. 2026, 23h19";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -330,10 +333,9 @@ const EQUIPES = [
 ];
 /* matchs : session (0,1,2), terrain (1 = terrain du haut), équipe A, équipe B, jeux A, jeux B */
 const MATCHS = [
-  [0,1,"Équipe 1","Équipe 2",6,3],[0,2,"Équipe 1","Équipe 3",6,4],[0,3,"Équipe 1","Équipe 4",6,2],[0,4,"Équipe 1","Équipe 5",6,1]
 ];
 /* points ajoutés à la main : [session, équipe, points] */
-const AJUST = [[0,"Équipe 6",1],[0,"Équipe 7",1]];
+const AJUST = [];
 const INFOS = {
   hotel:["ibis Barcelona Castelldefels","Hébergement","https://www.google.com/maps/search/?api=1&query=ibis+Barcelona+Castelldefels+Passeig+del+Ferrocarril+342+08860+Castelldefels"],
   hotelInfo:{adresse:"Passeig del Ferrocarril, 342 – 08860 Castelldefels", tel:"+34 93 634 21 75", resa:"Groupe au nom de Djessim Daoud", pdj:"Inclus"},
@@ -518,6 +520,15 @@ window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
 if(mine&&!location.hash)open=mine;
 render();
 tick();const ti=setInterval(tick,1000);
+/* ---- détection d'une nouvelle version (site hébergé) ---- */
+async function nouvelleVersion(){
+  try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return false;
+    const m=/const MAJ = "([^"]+)"/.exec(await r.text());return !!(m&&m[1]!==MAJ)}catch(e){return false}
+}
+async function verifier(auto){if(await nouvelleVersion()){if(auto)location.reload();else $("#upd").hidden=false}}
+$("#upd").addEventListener("click",()=>location.reload());
+const vt=setInterval(()=>{if(document.visibilityState==="visible")verifier(false)},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verifier(true)});
 /* ---- règlement à valider une fois ---- */
 let rulesOK=store.get("reglesOK")==="1";
 function regles(){
