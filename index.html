@@ -228,7 +228,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
     <p class="gwel"><b>Bienvenue au stage !</b> Quatre jours de padel, de progrès et de fous rires au cœur de Barcelone, avec en bonus les finales du Masters au Palau Sant Jordi. Prépare ta raquette : on va vivre des moments exceptionnels ensemble.</p>
     <p class="glab">L'appli du stage ouvre dans</p>
     <div class="cd" id="cd"></div>
-    <p class="gopen">Ouverture le <b>jeudi 10 décembre à 17h</b>, la veille du départ.<br>Programme, groupes, chambres et scores t'attendront ici.</p>
+    <p class="gopen">Ouverture le <b>jeudi 10 décembre à 10h</b> (heure française, 9h au Maroc), la veille du départ.<br>Programme, groupes, chambres et scores t'attendront ici.</p>
   </div>
 </div>
 <header>
@@ -255,7 +255,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "4 déc. 2026, 23h55";
+const MAJ = "5 déc. 2026, 00h12";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -357,6 +357,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const col=n=>(GROUPES.find(g=>g.n===n)||{}).c||"#888";
 
 /* jour par défaut : aujourd'hui si on est pendant le stage, sinon J1 */
+/* heure de Paris/Barcelone (UTC+1 en décembre), quel que soit le pays du téléphone */
+const HP=(y,mo,d,h=0,mi=0)=>new Date(Date.UTC(y,mo,d,h-1,mi));
 const now=new Date(), dd=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
 let jour=dd>=11&&dd<=14?"j"+(dd-10):"j1";
 let mine=store.get("monGroupe")||null;
@@ -407,11 +409,11 @@ function photos(){
 function evts(){
   const E=[];
   JOURS.forEach(j=>{const [y,mo,d]=DATES[j.id];j.prog.forEach(([h,f,t])=>{const m=/^(\d{1,2})h(\d{2})/.exec(h);if(!m)return;
-    const st=new Date(y,mo,d,+m[1],+m[2]);const mf=/^(\d{1,2})h(\d{2})/.exec(f||"");
-    const en=mf?new Date(y,mo,d,+mf[1],+mf[2]):new Date(st.getTime()+90*60000);E.push({st,en,t,f})})});
+    const st=HP(y,mo,d,+m[1],+m[2]);const mf=/^(\d{1,2})h(\d{2})/.exec(f||"");
+    const en=mf?HP(y,mo,d,+mf[1],+mf[2]):new Date(st.getTime()+90*60000);E.push({st,en,t,f})})});
   return E.sort((a,b)=>a.st-b.st);
 }
-const DEBUT=new Date(2026,11,11,11,0); /* arrivée à Barcelone */
+const DEBUT=HP(2026,11,11,11,0); /* arrivée à Barcelone */
 function chrono(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,z=n=>String(n).padStart(2,"0");
   return `${d?d+" j ":""}${z(h)}:${z(m)}:${z(sc)}`}
 function dur(ms){const m=Math.max(1,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mn=m%60;
@@ -541,7 +543,7 @@ function regles(){
 $("#rok").addEventListener("change",e=>{$("#rgo").disabled=!e.target.checked});
 $("#rgo").addEventListener("click",()=>{rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
 /* ---- page d'accueil verrouillée jusqu'à l'ouverture ---- */
-const OUVERTURE=new Date(2026,11,10,17,0);
+const OUVERTURE=HP(2026,11,10,10,0);
 const p2=n=>String(n).padStart(2,"0");
 function gate(){
   const ms=OUVERTURE-new Date();
