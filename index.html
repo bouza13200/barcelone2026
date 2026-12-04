@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="L'appli du stage Daoud Padel à Barcelone, du 11 au 14 décembre 2026 : programme, groupes, chambres et scores.">
+<meta property="og:title" content="Stage Barcelone 2026 – Daoud Padel">
+<meta property="og:description" content="Programme, groupes, chambres et scores du stage, du 11 au 14 décembre 2026.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Stage Barcelone – Daoud Padel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sporty, warm, clear — a coach's team sheet in your pocket
+   IDEA: the padel court whiteboard the coach pins up each morning
+   PICTURE: today's schedule itself, big hanging times, over a court-line header
+   COLOUR and TYPE: Daoud indigo #07056e dominant, white, Barcelona tile coral accent; Archivo + Inter
+   LAYOUT: phone-first, sticky day picker, bottom tab bar, one column up to 720px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6fb,#0b0a24);--card:light-dark(#fff,#15134a);--ink:light-dark(#11103a,#eeeefc);
+--mut:light-dark(#5d5c80,#a9a8d6);--line:light-dark(#e3e2f0,#2a2870);--brand:#07056e;--brand2:light-dark(#07056e,#2b28b8);
+--acc:#f58021;--acc-soft:light-dark(#fff0e2,#3a2418);--ok:light-dark(#0f7a4b,#5fd49c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--brand);color:#fff;position:relative;overflow:hidden;padding:22px 0 24px}
+header svg.court{position:absolute;right:-30px;top:-10px;width:260px;opacity:.18}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px Archivo,sans-serif;letter-spacing:.02em}
+.ball{width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15)}
+header h1{font-size:clamp(28px,7.5vw,44px)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:block;flex:none;width:clamp(78px,22vw,110px);height:auto}
+header p{margin:6px 0 0;opacity:.85}
+.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.days .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:6px 14px;min-height:44px;font:600 14px Inter;cursor:pointer;text-align:center}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.chip[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.chip[aria-pressed=true] small{color:#d8d7ff}
+section{display:none;padding:20px 0}section.on{display:block}
+h2{font-size:28px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.annonce{background:var(--acc-soft);border-color:transparent;border-left:5px solid var(--acc)}
+.annonce b{display:block;font-family:Archivo,Inter,sans-serif;font-size:18px;margin-bottom:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mut)}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched time{font:800 22px/1.1 Archivo,Inter,sans-serif;color:var(--brand2);white-space:nowrap}
+.sched time.txt{font-size:14px;white-space:nowrap;padding-top:3px}
+.sched time small{display:block;font:500 13px Inter;color:var(--mut)}
+.sched h3{font-size:18px}.sched p{margin:3px 0 0;color:var(--mut);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--brand2);color:#fff;font-weight:600;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand2);border:1.5px solid var(--brand2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.acc{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
+.seg button{min-height:44px;border:0;border-radius:10px;background:none;font:600 15px Inter,sans-serif;color:var(--mut);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--brand2);color:#fff}
+.room{margin:0}.rh{display:flex;justify-content:space-between;align-items:center;gap:10px}.rh h3{font-size:20px}
+.rtype{font-size:13px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:4px 10px;border-radius:999px}
+.members li.wait{color:var(--mut);font-style:italic;background:transparent;border:1.5px dashed var(--line)}
+.gpill{display:inline-block;color:#fff;font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px;margin:0 6px 6px 0;white-space:nowrap}
+.gpill.me{box-shadow:0 0 0 3px var(--bg),0 0 0 5px currentColor;color:#fff;outline:3px solid var(--acc);outline-offset:2px;box-shadow:none}
+.gcard h3 .dot{width:16px;height:16px}
+.gcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px;min-height:72px;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.chev{flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 22px/1 Inter,sans-serif;color:var(--brand2)}
+.gbody{padding:0 16px 16px}
+.gcard h3{font-size:22px}.gcard .dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.gcard.mine{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.members{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.members li{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--bg);border-radius:12px}
+.members span{color:var(--mut);font-size:14px;white-space:nowrap}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rank li:first-child{border-top:0}
+.pos{font:800 22px Archivo,Inter,sans-serif;color:var(--mut)}.rank li:first-child .pos{color:var(--acc)}
+.bar{height:10px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.pts{font:800 24px Archivo,Inter,sans-serif;white-space:nowrap;text-align:right}.pts small{font:500 12px Inter;color:var(--mut);display:block}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.match:first-of-type{border-top:0}.match .s{font:800 20px Archivo,Inter,sans-serif;white-space:nowrap}.match .r{text-align:right}
+.match .w{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;border-top:0}
+.masters{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.masters img{border-radius:12px;display:block}
+.mcard{padding:0;overflow:hidden}.mcard img{display:block;width:100%;height:170px;object-fit:contain;background:#64003c}.mcard .mbody{padding:16px 18px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.contact:first-of-type{border-top:0}.num{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap}
+.btn.or{background:var(--acc)}
+.btn.wa{background:#1fa855;flex:none;min-width:124px;justify-content:center}
+.sos{flex:none;font:800 34px/1 Archivo,Inter,sans-serif;color:#fff;background:#d62828;border-radius:14px;padding:10px 18px;letter-spacing:.02em}
+.btn.tel{background:#d62828;flex:none;min-width:124px;justify-content:center}
+.mini{display:flex;gap:16px;margin-top:6px!important}.mini a{color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;padding:4px 0}.mini a::after{content:" →"}
+.next{display:inline-block;max-width:100%;margin-top:12px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:14px;line-height:1.3}
+.next:empty{display:none}.tnum{font-variant-numeric:tabular-nums;white-space:nowrap}.next b{color:#ffb27a}
+.live{display:inline-block;width:9px;height:9px;margin-right:7px;vertical-align:1px;border-radius:50%;background:#3ddc84;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.35}}
+.duo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.duo h3{font-size:22px;margin-top:2px}.duo p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.medal{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#ffd76a,#e0a100);color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.coach{border-left:5px solid var(--brand2)}.coach p{margin:6px 0;font-size:17px;font-style:italic}
+.ph0 p{margin:4px 0 0;color:var(--mut)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:12px;padding-bottom:4px}
+.gal figure{flex:0 0 82%;margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.gal figcaption{padding:8px 12px;font-size:14px;color:var(--mut)}
+.podium h3{font-size:24px;margin:4px 0 14px}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
+.step b{display:block;font-size:14px;line-height:1.25;margin-bottom:4px}.pp{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.blk{border-radius:12px 12px 0 0;display:grid;place-items:center;color:#fff;font:800 30px Archivo,Inter,sans-serif}
+.or1 .blk{height:110px;background:linear-gradient(#ffd76a,#e0a100)}.ar2 .blk{height:80px;background:linear-gradient(#e3e6ea,#9aa3ad)}.br3 .blk{height:60px;background:linear-gradient(#f0b27a,#b5651d)}
+.es tr{display:block;padding:9px 0;border-top:1px solid var(--line)}.es tr:first-child{border-top:0}.es td{display:block;padding:0;border:0;text-align:left}.es td:first-child{font-size:14px;color:var(--mut)}.es td:last-child{font-size:17px}
+li.hi{list-style:none;margin:10px 0 10px -20px;display:flex;gap:12px;align-items:center;background:#64003c;color:#fff;border-radius:14px;padding:10px 14px}
+li.hi img{border-radius:8px;flex:none}li.hi b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px;color:#f3c26b}
+li.hi.lite{background:light-dark(#f7e8ef,#3a1830);color:var(--ink);border:1.5px solid #64003c55}
+li.hi.lite b{color:light-dark(#64003c,#f3c26b);font-size:16px}li.hi.lite img{opacity:.85;width:34px;height:34px}
+.btn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}
+.mcard2{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}.mcard2 img{border-radius:12px;display:block}
+.hinfo{font-size:15px}.hinfo dd{white-space:normal}
+.walk{display:flex;align-items:center;gap:8px;margin:-4px 0 8px 22px;color:var(--acc);font-weight:600;font-size:15px}
+.top4{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.top4 li{display:flex;align-items:center;gap:10px;font-size:15px}
+.rk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo,Inter,sans-serif;background:var(--bg);color:var(--brand2);border:1.5px solid var(--line)}
+.top4 li:first-child .rk{background:linear-gradient(145deg,#ffd76a,#e0a100);color:#fff;border:0}
+.tr textarea{width:100%;font:16px/1.4 Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.tr textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dir button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.dir button[aria-pressed=true]{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+.vols>h3{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--brand2);margin-bottom:4px}
+.arr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}.arr b{font-size:17px}
+.term{color:var(--ink)}.tlink{display:inline-block;margin-top:6px;padding:6px 0;color:var(--acc);font-weight:700;font-size:15px;text-decoration:none}
+.vnote{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);font-weight:600;font-size:15px}
+.ctype{display:block;width:max-content;max-width:100%;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;margin-bottom:8px}
+.ctype.e{background:light-dark(#e8eefc,#1d2a66);color:var(--brand2)}
+.ctype.m{background:var(--acc);color:#fff}
+.regles{border-top:5px solid var(--acc)}.regles h3{font-size:24px;margin:4px 0 6px}
+.rint{margin:0 0 12px;font-weight:600;color:var(--brand2)}
+.regles ol{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:12px}
+.regles li{counter-increment:r;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;font-size:15px;color:var(--mut)}
+.regles li::before{content:counter(r);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand2);color:#fff;font:800 14px Archivo,Inter,sans-serif}
+.regles li:first-child::before{background:var(--acc)}
+.regles li b{color:var(--ink);font-size:16px}
+.rend{margin:14px 0 0;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.merci{position:relative;overflow:hidden;background:var(--brand);color:#fff;border-radius:18px;padding:26px 20px;margin-bottom:12px}
+.merci svg{position:absolute;right:-40px;bottom:-20px;width:220px;opacity:.15}
+.merci h3{font-size:30px;position:relative}.merci p{margin:8px 0 0;opacity:.9;position:relative;max-width:46ch}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 14px}dt{color:var(--mut);font-size:14px}dd{margin:0;font-weight:500}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;min-height:58px;text-decoration:none;font-size:12px;font-weight:600;color:var(--mut)}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fade{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:64px minmax(0,1fr)}}
+body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>main,body.locked>nav{display:none}
+#gate{display:none}body.locked #gate{display:flex;position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#1a17a0 0%,#07056e 55%,#04033f 100%);color:#fff;align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.gin{margin:auto 0}
+.gcourt{position:absolute;width:min(140vw,900px);left:50%;bottom:-8%;transform:translateX(-50%) perspective(600px) rotateX(55deg);opacity:.12}
+.gin{position:relative;text-align:center;max-width:460px;width:100%}
+.glogo{width:110px;height:auto;display:block;margin:0 auto 14px}
+#gate h1{font-size:clamp(34px,10vw,52px)}
+.gdates{margin:8px 0 0;opacity:.85;font-size:17px}
+.glab{margin:24px 0 12px;font-size:14px;font-weight:600;color:#ffb27a}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 4px 10px}
+.cd b{display:block;font:800 clamp(30px,9vw,44px)/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font-size:12px;opacity:.8}
+.cd div:last-child b{color:#ffb27a}
+.gjx{display:inline-block;margin:14px 0 0;background:#f58021;color:#fff;font:800 15px Archivo,Inter,sans-serif;padding:6px 14px;border-radius:999px}.gjx:empty{display:none}
+.gwel{margin:16px auto 0;font-size:16px;line-height:1.5;max-width:40ch;opacity:.95}.gwel b{color:#ffb27a}
+.gopen{margin:22px 0 0;font-size:15px;line-height:1.5;opacity:.9}
+.gtest-unused{margin-top:28px;background:none;border:1.5px dashed rgba(255,255,255,.4);color:#fff;border-radius:12px;min-height:44px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer;opacity:.75}
+.glogo{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#rules{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#rules[hidden]{display:none}body.rlock{overflow:hidden}
+.rbox{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:520px;max-height:min(88vh,760px);display:flex;flex-direction:column;overflow:hidden;border-top:6px solid var(--acc)}
+.rhead{padding:18px 20px 8px}.rhead h2{font-size:26px;margin:4px 0 0}
+.rscroll{overflow-y:auto;padding:4px 20px 12px;flex:1}
+.rl{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:12px}
+.rl li{counter-increment:r;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;font-size:15px;color:var(--mut)}
+.rl li::before{content:counter(r);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand2);color:#fff;font:800 14px Archivo,Inter,sans-serif}
+.rl li:first-child::before{background:var(--acc)}.rl li b{color:var(--ink);font-size:16px}
+.rfoot{padding:12px 20px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.rhint{margin:0;font-size:13px;color:var(--mut)}
+.rchk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
+.rchk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.rchk:has(input:disabled){opacity:.45}
+#rgo{justify-content:center;width:100%}#rgo:disabled{opacity:.4;cursor:not-allowed}
+</style>
+</head>
+<body class="locked">
+<div id="rules" role="dialog" aria-modal="true" aria-labelledby="rt" hidden>
+  <div class="rbox">
+    <div class="rhead"><span class="tag">Avant d'entrer</span><h2 id="rt">Les règles du stage</h2></div>
+    <div class="rscroll" id="rscroll"></div>
+    <div class="rfoot">
+      <p class="rhint" id="rhint">Fais défiler jusqu'en bas pour tout lire.</p>
+      <label class="rchk"><input type="checkbox" id="rok" disabled> Je m'engage à respecter le règlement du stage</label>
+      <button class="btn or" id="rgo" disabled>Accéder à l'appli</button>
+    </div>
+  </div>
+</div>
+<div id="gate" role="dialog" aria-label="Ouverture de l'appli">
+  <svg class="gcourt" viewBox="0 0 200 100" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="192" height="92" rx="2"/><line x1="100" y1="4" x2="100" y2="96" stroke-width="3"/><line x1="40" y1="4" x2="40" y2="96"/><line x1="160" y1="4" x2="160" y2="96"/><line x1="40" y1="50" x2="160" y2="50"/></svg>
+  <div class="gin">
+    <img src="logo.png" alt="Daoud Padel" class="glogo">
+    <h1>Stage Barcelone</h1>
+    <p class="gdates">Du 11 au 14 décembre 2026</p>
+    <p class="gjx" id="gjx"></p>
+    <p class="gwel"><b>Bienvenue au stage !</b> Quatre jours de padel, de progrès et de fous rires au cœur de Barcelone, avec en bonus les finales du Masters au Palau Sant Jordi. Prépare ta raquette : on va vivre des moments exceptionnels ensemble.</p>
+    <p class="glab">L'appli du stage ouvre dans</p>
+    <div class="cd" id="cd"></div>
+    <p class="gopen">Ouverture le <b>jeudi 10 décembre</b>, la veille du départ.<br>Programme, groupes, chambres et scores t'attendront ici.</p>
+  </div>
+</div>
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Stage Barcelone</h1>
+      <p>Du 11 au 14 décembre 2026</p>
+      <div class="next" id="next" aria-live="polite"></div>
+    </div>
+    <img class="logo" src="logo.png" alt="Daoud Padel" width="160" height="119">
+  </div>
+</header>
+<div class="days"><div class="wrap" id="days"></div></div>
+<main class="wrap">
+  <section id="today"></section>
+  <section id="planning"></section>
+  <section id="groupes"></section>
+  <section id="scores"></section>
+  <section id="infos"></section>
+  <p class="note">Dernière mise à jour : <span id="maj"></span>.</p>
+</main>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<script>
+{
+/* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
+const MAJ = "4 déc. 2026, 17h02";
+const GROUPES = [
+  {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
+  {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
+  {n:"Groupe 3", c:"#c2255c", membres:[["Bastien"],["Amine"],["Hafid"]]},
+  {n:"Groupe 4", c:"#2b8a3e", membres:[["Dahou"],["Kemel"],["Yassine"]]}
+];
+/* date de chaque jour [année, mois (0 = janvier), jour] */
+const DATES = {j1:[2026,11,11], j2:[2026,11,12], j3:[2026,11,13], j4:[2026,11,14]};
+/* conseil du coach du jour */
+const COACH = {
+  j1:"Premier jour : on prend ses repères avec les vitres. Laisse passer la balle, recule, et joue-la après le rebond.",
+  j2:"Bandeja : poignet ferme, raquette devant toi, et on vise la grille côté adversaire. Le but n'est pas de finir le point, c'est de garder le filet.",
+  j3:"Tactique : à deux, on monte et on recule ensemble, comme reliés par une corde. Un lob bien placé vaut mieux qu'un smash raté."
+};
+/* photos du jour : fichiers envoyés par l'organisateur, ex. {src:"photos/j1-1.jpg", t:"Échauffement"} */
+const PHOTOS = {j1:[], j2:[], j3:[], j4:[]};
+/* vols : heure de départ, trajet, compagnie */
+/* règles de vie du stage */
+const REGLES = [
+  ["À l'heure, toujours","Les entraînements et les matchs se jouent à 4 : s'il manque quelqu'un, c'est tout le groupe qui attend. Les coachs sont là pour vous, les terrains sont réservés et payés, et on ne pourra pas finir plus tard."],
+  ["Le minibus n'attend pas","Pour le Masters comme pour les autres trajets, le minibus part à l'heure prévue. Soyez prêts quelques minutes avant."],
+  ["Un retard ? On prévient","Envoyez un message à Smaïl ou à Djessim avant l'heure du rendez-vous, pas après."],
+  ["À l'hôtel","On respecte les autres clients : pas de bruit dans les couloirs et les chambres, surtout le soir."],
+  ["Au club","Respect du personnel, des autres joueurs, des terrains et du matériel."],
+  ["Sur la route","Ceux qui conduisent respectent le code de la route et les limitations de vitesse."]
+];
+const VOLS = {
+  j1:[["08h45","Marrakech → Barcelone","Ryanair"],["13h10","Marseille → Barcelone","Vueling"]],
+  j4:[["12h35","Barcelone → Marseille","Vueling","Terminal 1","https://maps.app.goo.gl/q4E6UXe4RtFQsB268"],["19h25","Barcelone → Marrakech","Ryanair","Terminal 2","https://maps.app.goo.gl/4QvJ3MokznZtgJea6"]]
+};
+const VOL_NOTE = "Se présenter à l'aéroport 2 heures avant le vol.";
+const JOURS = [
+  {id:"j1", court:"Ven. 11", long:"Vendredi 11 décembre",
+   annonce:{t:"Bienvenue à Barcelone !", d:"Premiers entraînements cet après-midi au Vila Padel Indoor Club."},
+   prog:[["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""]]},
+  {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
+   annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"]]},
+  {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
+   annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"]]},
+  {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
+   annonce:null,
+   prog:[]}
+];
+const TYPE_CRENEAU = {e:"Entraînement", m:"Matchs supervisés et coachés"};
+const PLANNING = { /* créneaux par groupe ; 3e valeur "m" = matchs, sinon entraînement */
+  j1:[["15h00 – 16h30",["Groupe 1","Groupe 2"]],["16h30 – 18h00",["Groupe 3","Groupe 4"]],["18h00 – 19h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j2:[["10h00 – 12h00",["Groupe 1","Groupe 2"]],["12h00 – 14h00",["Groupe 3","Groupe 4"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j4:[]
+};
+/* ---- SCORES : 8 équipes de 2, tournoi montée-descente ----
+   Victoire = 3 pts, défaite = 1 pt. Égalité : différence de jeux, puis jeux gagnés */
+const SESSIONS = ["Ven. 18h","Sam. 21h","Dim. 21h"];
+const PTS_V = 3, PTS_D = 1;
+/* ---- CHAMBRES : places = capacité ; les places libres s'affichent « en attente » ---- */
+const CHAMBRES = [
+  {n:"Chambre 1", type:"Double", occ:["Kemel","Hafid"], places:2},
+  {n:"Chambre 2", type:"Double", occ:["Kaïs","Amine"], places:2},
+  {n:"Chambre 3", type:"Double", occ:["Dahou","Sabri"], places:2},
+  {n:"Chambre 4", type:"Double", occ:["Bastien","Smaïl"], places:2},
+  {n:"Chambre 5", type:"Double", occ:["Mokhtar","Yassine"], places:2},
+  {n:"Chambre 6", type:"Double", occ:["Djessim","Jad"], places:2},
+  {n:"Chambre 7", type:"Double", occ:["Abdallah","Ismail"], places:2},
+  {n:"Chambre 8", type:"Individuelle", occ:["Badr"], places:1},
+  {n:"Chambre 9", type:"Familiale", occ:["Mohand et sa famille"], places:1},
+  {n:"Appartement", type:"Hors hôtel", occ:["Walid","Hichem","Djamel","Hocine"], places:4}
+];
+const STAGIAIRES = ["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Sabri","Mokhtar","Abdallah","Ismail"];
+const EQUIPES = [
+  {n:"Équipe 1", j:["Hichem","Djamel"]},
+  {n:"Équipe 2", j:["Walid","Hocine"]},
+  {n:"Équipe 3", j:["Jad","Sabri"]},
+  {n:"Équipe 4", j:["Badr","Kaïs"]},
+  {n:"Équipe 5", j:["Bastien","Amine"]},
+  {n:"Équipe 6", j:["Dahou","Kemel"]},
+  {n:"Équipe 7", j:["Hafid","Yassine"]}
+];
+/* matchs : session (0,1,2), terrain (1 = terrain du haut), équipe A, équipe B, jeux A, jeux B */
+const MATCHS = [
+];
+const INFOS = {
+  hotel:["ibis Barcelona Castelldefels","Hébergement","https://www.google.com/maps/search/?api=1&query=ibis+Barcelona+Castelldefels+Passeig+del+Ferrocarril+342+08860+Castelldefels"],
+  hotelInfo:{adresse:"Passeig del Ferrocarril, 342 – 08860 Castelldefels", tel:"+34 93 634 21 75", resa:"Groupe au nom de Djessim Daoud", pdj:"Inclus"},
+  club:["Vila Padel Indoor Club","Entraînements","https://maps.app.goo.gl/KMJaS8Z1JXx61kD97"],
+  distance:"",
+  contacts:[["Smaail","Coordinateur","+33 6 17 39 93 33","33617399333"],["Djessim","Responsable padel","+33 7 68 38 61 58","33768386158"]],
+  masters:["Premier Padel Finals – Palau Sant Jordi","Demi-finales (samedi) et finales (dimanche)","https://maps.app.goo.gl/4Myf6f2VTTbpQXRp7"],
+  site:"https://www.daoudpadel.com",
+  insta:["@djessimcoachpadel","https://www.instagram.com/djessimcoachpadel/"],
+  avis:"https://maps.app.goo.gl/KG31KXa9NGRUDRkP6",
+  joueurs:[["Hommes","Agustín Tapia & Arturo Coello","Ale Galán & Fede Chingotto","Juan Lebrón & Leo Augsburger","Franco Stupaczuk & Jon Sanz"],["Femmes","Paula Josemaría & Bea González","Ari Sánchez & Andrea Ustero","Martina Calvo & Claudia Fernández","Gemma Triay & Ale Salazar"]],
+  espagnol:[["Bonjour / bonsoir","Hola / Buenas noches"],["Merci beaucoup","Muchas gracias"],["Où sont les toilettes ?","¿Dónde están los baños?"],["L'addition, s'il vous plaît","La cuenta, por favor"],["Combien ça coûte ?","¿Cuánto cuesta?"],["Je peux payer par carte ?","¿Puedo pagar con tarjeta?"],["Où se trouve l'arrêt de bus ?","¿Dónde está la parada de autobús?"],["Où se trouve le métro ?","¿Dónde está el metro?"],["Où se trouve… ?","¿Dónde está…?"],["Je ne comprends pas","No entiendo"]],
+  rappels:["Pièce d'identité pour l'enregistrement à l'hôtel",["Demi-finales du Masters (samedi)","Billet à prendre séparément","lite"],["Finale du Masters (dimanche)","Ta place est incluse dans le stage !"]]
+};
+/* ================================================================ */
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const col=n=>(GROUPES.find(g=>g.n===n)||{}).c||"#888";
+
+/* jour par défaut : aujourd'hui si on est pendant le stage, sinon J1 */
+const now=new Date(), dd=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
+let jour=dd>=11&&dd<=14?"j"+(dd-10):"j1";
+let mine=store.get("monGroupe")||null;
+let open=null, sub="padel";
+
+const TABS=[["today","Aujourd'hui",'<path d="M4 6h16M4 12h16M4 18h10"/>'],["planning","Planning",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["groupes","Groupes",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-4 4-4"/>'],["scores","Scores",'<path d="M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M8 21h8M5 5H3v1a3 3 0 0 0 4 3M19 5h2v1a3 3 0 0 1-4 3"/>'],["infos","Infos",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>']];
+$("#tabs").innerHTML=TABS.map(([id,l,ic])=>`<a href="#${id}" data-t="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</a>`).join("");
+
+function days(){
+  $("#days").innerHTML=JOURS.map((j,i)=>`<button class="chip" data-j="${j.id}" aria-pressed="${j.id===jour}">J${i+1}<small>${esc(j.court)}</small></button>`).join("");
+}
+function vols(){
+  const V=VOLS[jour]||[];if(!V.length)return "";
+  return `<div class="card vols"><h3><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>${jour==="j1"?"Vols aller":"Vols retour"}</h3><ul class="sched">${V.map(([h,t,c,tm,u])=>`<li><time>${esc(h)}</time><div><h3>${esc(t)}</h3><p>${esc(c)}${tm?` · <b class="term">${esc(tm)}</b>`:""}</p>${u?`<a class="tlink" href="${esc(u)}" target="_blank" rel="noopener">Itinéraire vers le ${esc(tm)} →</a>`:""}</div></li>`).join("")}</ul><p class="vnote">${esc(VOL_NOTE)}</p>${jour==="j1"?`<div class="arr"><span class="tag" style="display:block">Dès l'arrivée à Barcelone</span><b>Direction l'hôtel : ${esc(INFOS.hotel[0])}</b><a class="btn" href="${esc(INFOS.hotel[2])}" target="_blank" rel="noopener">Itinéraire vers l'hôtel</a></div>`:""}</div>`;
+}
+function today(){
+  const j=JOURS.find(x=>x.id===jour);
+  if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
+  $("#today").innerHTML=`<h2>${esc(j.long)}</h2>
+  ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p></div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
+  ${vols()}
+  ${duo()}
+  ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}</div></li>`).join("")}</ul></div>`:""}
+  ${COACH[jour]?`<div class="card coach"><span class="tag">Le conseil du coach</span><p>${esc(COACH[jour])}</p><span class="tag">Djessim</span></div>`:""}
+  ${photos()}
+  <div class="links"><a class="btn or" href="#planning">Voir le planning</a><a class="btn or" href="#groupes">Voir les groupes</a><a class="btn ghost" href="${esc(INFOS.club[2])}" target="_blank" rel="noopener">Itinéraire vers ${esc(INFOS.club[0])}</a></div>`;
+}
+/* duo du jour = meilleure équipe de la session de la veille */
+function duo(){
+  const se=JOURS.findIndex(x=>x.id===jour)-1;
+  if(se<0||!MATCHS.some(m=>m[0]===se))return "";
+  const t=classement(se).T[0];
+  return `<div class="card duo"><div class="medal">★</div><div><span class="tag">Duo du jour · session ${esc(SESSIONS[se])}</span><h3>${esc(t.j.join(" & "))}</h3><p>${t.v} victoire${t.v>1?"s":""} sur ${t.v+t.d} matchs · ${t.p} pts · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</p></div></div>`;
+}
+function podium(){
+  if(!MATCHS.length)return "";
+  const T=classement().T.slice(0,3);
+  const order=[1,0,2].filter(i=>T[i]);
+  const cls=["or1","ar2","br3"];
+  return `<div class="card podium"><span class="tag">Classement final</span><h3>Le podium du stage</h3><div class="pod">${order.map(i=>`<div class="step ${cls[i]}"><b>${esc(T[i].j[0])}<br>${esc(T[i].j[1])}</b><span class="pp">${T[i].p} pts</span><div class="blk"><span>${i+1}</span></div></div>`).join("")}</div></div>`;
+}
+function photos(){
+  const P=PHOTOS[jour]||[];
+  if(!P.length)return jour==="j4"?"":`<div class="card ph0"><span class="tag">Photos du jour</span><p>Les photos de la journée arrivent ce soir.</p></div>`;
+  return `<h3 style="font-size:20px;margin:18px 0 10px">Photos du jour</h3><div class="gal">${P.map(x=>`<figure><img src="${esc(x.src)}" alt="${esc(x.t||"Photo du stage")}" loading="lazy">${x.t?`<figcaption>${esc(x.t)}</figcaption>`:""}</figure>`).join("")}</div>`;
+}
+/* compte à rebours */
+function evts(){
+  const E=[];
+  JOURS.forEach(j=>{const [y,mo,d]=DATES[j.id];j.prog.forEach(([h,f,t])=>{const m=/^(\d{1,2})h(\d{2})/.exec(h);if(!m)return;
+    const st=new Date(y,mo,d,+m[1],+m[2]);const mf=/^(\d{1,2})h(\d{2})/.exec(f||"");
+    const en=mf?new Date(y,mo,d,+mf[1],+mf[2]):new Date(st.getTime()+90*60000);E.push({st,en,t,f})})});
+  return E.sort((a,b)=>a.st-b.st);
+}
+const DEBUT=new Date(2026,11,11,11,0); /* arrivée à Barcelone */
+function chrono(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,z=n=>String(n).padStart(2,"0");
+  return `${d?d+" j ":""}${z(h)}:${z(m)}:${z(sc)}`}
+function dur(ms){const m=Math.max(1,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mn=m%60;
+  return d?`${d} j ${h} h`:h?`${h} h ${String(mn).padStart(2,"0")}`:`${mn} min`}
+function tick(){
+  const n=new Date(),E=evts(),cur=E.find(e=>e.st<=n&&n<e.en),nx=E.find(e=>e.st>n);
+  let h;
+  if(cur)h=`<span class="live"></span>En cours : <b>${esc(cur.t)}</b>${cur.f?` · jusqu'à ${esc(cur.f)}`:""}`;
+  else if(n<DEBUT)h=`Début du stage dans <b class="tnum">${chrono(DEBUT-n)}</b>`;
+  else if(nx)h=`Prochain : <b>${esc(nx.t)}</b> dans <b>${dur(nx.st-n)}</b>`;
+  else h="Stage terminé · merci à tous !";
+  $("#next").innerHTML=h;
+}
+const IC_WEB='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+const IC_IG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+const suivre=()=>`<div class="links"><a class="btn" href="${esc(INFOS.site)}" target="_blank" rel="noopener">${IC_WEB}daoudpadel.com</a><a class="btn ig" href="${esc(INFOS.insta[1])}" target="_blank" rel="noopener">${IC_IG}${esc(INFOS.insta[0])}</a></div>`;
+function merci(){
+  return `<div class="merci fade"><svg viewBox="0 0 200 100" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="192" height="92" rx="2"/><line x1="100" y1="4" x2="100" y2="96" stroke-width="4"/><line x1="40" y1="4" x2="40" y2="96"/><line x1="160" y1="4" x2="160" y2="96"/><line x1="40" y1="50" x2="160" y2="50"/></svg>
+  <h3>Merci à tous !</h3><p>Quatre jours de padel, de progrès et de bonne humeur à Barcelone. Merci pour votre énergie, et bon retour à la maison.</p></div>
+  <div class="card"><h3 style="font-size:20px">Votre avis compte</h3><p style="margin:6px 0 12px;color:var(--mut)">N'oubliez pas de nous laisser un avis : ça nous aide énormément à faire connaître nos stages.</p>${INFOS.avis?`<a class="btn" style="background:var(--acc)" href="${esc(INFOS.avis)}" target="_blank" rel="noopener">Laisser un avis</a>`:""}</div>
+  <div class="card"><h3 style="font-size:20px">Continuez à nous suivre</h3><p style="margin:6px 0 12px;color:var(--mut)">Retrouvez-nous sur le site et sur Instagram pour découvrir nos prochains stages.</p>${suivre()}</div>`;
+}
+function planning(){
+  const rows=PLANNING[jour];
+  const j=JOURS.find(x=>x.id===jour);
+  $("#planning").innerHTML=`<h2>Planning · ${esc(j.court)}</h2>${vols()}`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
+}
+function groupes(){
+  const detail=g=>{
+    const cr=Object.entries(PLANNING).flatMap(([jid,rows])=>rows.filter(r=>r[1].includes(g.n)).map(r=>[JOURS.find(x=>x.id===jid).court,r[0],r[2]]));
+    return `<div class="gbody fade">
+    <ul class="members">${g.membres.map(([n])=>`<li>${esc(n)}</li>`).join("")}</ul>
+    <h3 style="font-size:17px;margin:18px 0 6px">Créneaux</h3>
+    <table><tbody>${cr.map(([d,s,ty])=>`<tr><td>${esc(d)}<br><span class="ctype ${ty==="m"?"m":"e"}" style="margin:4px 0 0">${ty==="m"?"Matchs":"Entraînement"}</span></td><td style="text-align:right;white-space:nowrap">${esc(s)}</td></tr>`).join("")}</tbody></table>
+    <p style="margin:14px 0 0"><button class="btn ${g.n===mine?"ghost":""}" data-mine="${esc(g.n)}">${g.n===mine?"Ce n'est pas mon groupe":"C'est mon groupe"}</button></p></div>`;
+  };
+  const seg=`<div class="seg" role="tablist"><button role="tab" data-sub="padel" aria-selected="${sub==="padel"}">Groupes de padel</button><button role="tab" data-sub="chambres" aria-selected="${sub==="chambres"}">Chambres</button></div>`;
+  if(sub==="chambres"){$("#groupes").innerHTML=`<h2>Groupes</h2>${seg}${chambres()}`;return}
+  $("#groupes").innerHTML=`<h2>Groupes</h2>${seg}<p class="tag" style="margin:0 0 14px">Touche ton groupe pour voir tes coéquipiers.</p><div class="acc">`+
+  GROUPES.map(g=>{const o=g.n===open;return `<div class="gcard ${g.n===mine?"mine":""} ${o?"open":""}" style="border-left:8px solid ${g.c}" id="g-${esc(g.n.replace(/\s/g,""))}">
+    <button class="ghead" data-g="${esc(g.n)}" aria-expanded="${o}"><span><h3><span class="dot" style="background:${g.c}"></span>${esc(g.n)}${g.n===mine?' <span class="tag">· mon groupe</span>':""}</h3>${o?"":`<p class="tag" style="margin:6px 0 0">${g.membres.map(m=>esc(m[0])).join(", ")}</p>`}</span><span class="chev">${o?"−":"+"}</span></button>
+    ${o?detail(g):""}</div>`}).join("")+`</div>`;
+}
+function chambres(){
+  const placed=CHAMBRES.flatMap(c=>c.occ);
+  const reste=STAGIAIRES.filter(n=>!placed.includes(n));
+  const lab=k=>k===1?"Solo":k===2?"Duo":k===3?"Trio":k+" places";
+  return `<div class="acc">${CHAMBRES.map(c=>{const vide=Math.max(0,c.places-c.occ.length);return `<div class="card room"><div class="rh"><h3>${esc(c.n)}</h3><span class="rtype">${esc(c.type||lab(c.places))}</span></div><ul class="members">${c.occ.map(n=>`<li>${esc(n)}</li>`).join("")}${Array.from({length:vide},()=>`<li class="wait">En attente</li>`).join("")}</ul></div>`}).join("")}</div>
+  ${reste.length?`<div class="card" style="margin-top:12px"><span class="tag">Pas encore placés</span><p style="margin:6px 0 0">${reste.map(esc).join(", ")}</p></div>`:""}`;
+}
+function classement(only){
+  const T=EQUIPES.map(e=>({...e,s:SESSIONS.map(()=>0),v:0,d:0,jg:0,jp:0}));
+  const get=n=>T.find(t=>t.n===n);
+  MATCHS.forEach(([se,te,a,b,x,y])=>{if(only!=null&&se!==only)return;const A=get(a),B=get(b);if(!A||!B)return;
+    const W=x>y?A:B,L=x>y?B:A;W.s[se]+=PTS_V;L.s[se]+=PTS_D;W.v++;L.d++;A.jg+=x;A.jp+=y;B.jg+=y;B.jp+=x});
+  T.forEach(t=>t.p=t.s.reduce((a,b)=>a+b,0));
+  T.sort((a,b)=>b.p-a.p||(b.jg-b.jp)-(a.jg-a.jp)||b.jg-a.jg);
+  return {T,get};
+}
+function scores(){
+  const {T,get}=classement();
+  const max=Math.max(1,...T.map(t=>t.p));
+  const played=SESSIONS.map((_,i)=>MATCHS.some(m=>m[0]===i));
+  const mineJ=(GROUPES.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
+  const last=MATCHS.slice().reverse().slice(0,8);
+  $("#scores").innerHTML=`<h2>Classement</h2>
+  <div class="card"><ol class="rank">${T.map((t,i)=>{const me=t.j.some(x=>mineJ.includes(x));return `<li><span class="pos">${i+1}</span><div><b>${esc(t.j.join(" & "))}</b>${me?' <span class="tag">· ton groupe</span>':""}<div class="tag" style="display:block;font-weight:500">${esc(t.n)} · ${t.v} V – ${t.d} D · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</div><div class="bar"><i style="width:${t.p/max*100}%;background:${i===0?"var(--acc)":"var(--brand2)"}"></i></div></div><div class="pts">${t.p}<small>pts</small></div></li>`}).join("")}</ol></div>
+  ${!MATCHS.length?`<div class="card annonce"><b>Les matchs n'ont pas encore commencé</b>Premiers matchs vendredi à 18h. Le classement se met à jour après chaque session.</div>`:`<h3 style="font-size:20px;margin:22px 0 10px">Points par session</h3>
+  <div class="card scroll"><table><thead><tr><th>Équipe</th>${SESSIONS.map((x,i)=>played[i]?`<th style="text-align:right;white-space:nowrap">${esc(x)}</th>`:"").join("")}</tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.j.join(" & "))}</td>${t.s.map((v,i)=>played[i]?`<td style="text-align:right;font-variant-numeric:tabular-nums">${v}</td>`:"").join("")}</tr>`).join("")}</tbody></table></div>
+  <h3 style="font-size:20px;margin:22px 0 10px">Derniers matchs</h3>
+  <div class="card">${last.map(([se,te,a,b,x,y])=>{const A=get(a),B=get(b);return `<div class="tag" style="margin-top:10px">${esc(SESSIONS[se])} · Terrain ${te}${te===1?" (haut)":""}</div><div class="match" style="border-top:0;padding-top:2px"><span class="${x>y?"w":""}">${esc(A.j.join(" & "))}</span><span class="s">${x}-${y}</span><span class="r ${y>x?"w":""}">${esc(B.j.join(" & "))}</span></div>`}).join("")}</div>`}
+  <div class="card annonce" style="margin-top:12px"><b>Comment on compte</b>Montée-descente : les gagnants montent d'un terrain, les perdants descendent. Victoire = ${PTS_V} points, défaite = ${PTS_D} point. À égalité de points : différence de jeux, puis nombre de jeux gagnés.</div>`;
+}
+function infos(){
+  $("#infos").innerHTML=`<h2>Infos pratiques</h2>
+  <div class="card regles"><span class="tag">À lire avant de partir</span><h3>Les règles du stage</h3><p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol>${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p></div>
+  ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card"><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
+  <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Traducteur</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Pour toutes les autres phrases.</p><a class="btn or" href="https://translate.google.com/?sl=fr&amp;tl=es&amp;op=translate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.6-3.4 6.4-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>Ouvrir Google Traduction</a></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:6px">L'appli sur ton écran d'accueil</h3><p style="margin:0 0 10px;color:var(--mut);font-size:15px">Ouvre d'abord le lien dans ton navigateur (pas dans WhatsApp), puis :</p><dl><dt>iPhone</dt><dd>Safari → bouton Partager → « Sur l'écran d'accueil »</dd><dt>Android</dt><dd>Chrome → menu ⋮ → « Ajouter à l'écran d'accueil »</dd></dl></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:12px">Daoud Padel en ligne</h3>${suivre()}</div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Contacts</h3>${INFOS.contacts.map(([n,r,t,w])=>`<div class="contact"><div><b>${esc(n)}</b><div class="tag" style="display:block">${esc(r)}</div><div class="num">${esc(t)}</div></div><a class="btn wa" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>`).join("")}<div class="contact"><div><b>Urgences</b><div class="tag">Numéro européen, gratuit</div><div class="tag" style="margin-top:2px">À composer directement sur le téléphone</div></div><span class="sos">112</span></div></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:6px">À ne pas oublier</h3><ul style="margin:0;padding-left:20px">${INFOS.rappels.map(r=>Array.isArray(r)?`<li class="hi ${r[2]||""}"><img src="masters.jpg" alt="" width="40" height="40"><span><b>${esc(r[0])}</b>${esc(r[1])}</span></li>`:`<li>${esc(r)}</li>`).join("")}</ul></div>`;
+}
+function show(){
+  const t=(location.hash||"#today").slice(1);
+  const id=TABS.some(x=>x[0]===t)?t:"today";
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.querySelector(".days").style.display=(id==="today"||id==="planning")?"":"none";
+}
+function render(){days();today();planning();groupes();scores();infos();show()}
+$("#maj").textContent=MAJ;
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-j]");if(c){jour=c.dataset.j;render();return}
+  const m=e.target.closest("[data-mine]");if(m){mine=mine===m.dataset.mine?null:m.dataset.mine;store.set("monGroupe",mine||"");render();return}
+  const sb=e.target.closest("[data-sub]");if(sb){sub=sb.dataset.sub;groupes();return}
+  const g=e.target.closest("[data-g]");if(g){open=open===g.dataset.g?null:g.dataset.g;groupes();if(open){const el=document.getElementById("g-"+open.replace(/\s/g,""));el&&el.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
+});
+window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
+if(mine&&!location.hash)open=mine;
+render();
+tick();const ti=setInterval(tick,1000);
+/* ---- règlement à valider une fois ---- */
+let rulesOK=store.get("reglesOK")==="1";
+function regles(){
+  if(rulesOK)return;
+  const box=$("#rscroll");
+  box.innerHTML=`<p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol class="rl">${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p>`;
+  $("#rules").hidden=false;document.body.classList.add("rlock");box.scrollTop=0;
+  const chk=()=>{if(box.scrollTop+box.clientHeight>=box.scrollHeight-8){$("#rok").disabled=false;$("#rhint").textContent="Merci d'avoir tout lu !"}};
+  box.onscroll=chk;setTimeout(chk,50);
+}
+$("#rok").addEventListener("change",e=>{$("#rgo").disabled=!e.target.checked});
+$("#rgo").addEventListener("click",()=>{rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
+/* ---- page d'accueil verrouillée jusqu'à l'ouverture ---- */
+const OUVERTURE=new Date(2026,11,10,0,0);
+const p2=n=>String(n).padStart(2,"0");
+function gate(){
+  const ms=OUVERTURE-new Date();
+  if(ms<=0){document.body.classList.remove("locked");clearInterval(gt);regles();return}
+  const dj=Math.ceil((new Date(2026,11,11)-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/86400000);
+  $("#gjx").textContent=dj>1?`Plus que ${dj} jours avant le départ !`:dj===1?"Départ demain !":"";
+  const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+  $("#cd").innerHTML=[[d,d>1?"jours":"jour"],[p2(h),"heures"],[p2(m),"min"],[p2(sec),"sec"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+}
+const gt=setInterval(gate,1000);gate();
+if(!document.body.classList.contains("locked"))regles();
+/* accès organisateur : 5 touches rapides sur le logo (rien n'est enregistré) */
+let taps=0,tapT=0;
+$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;document.body.classList.remove("locked");regles();window.scrollTo(0,0)}});
+}
+</script>
+</body>
+</html>
