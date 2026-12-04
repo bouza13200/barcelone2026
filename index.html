@@ -248,7 +248,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "4 déc. 2026, 17h02";
+const MAJ = "4 déc. 2026, 23h16";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -330,7 +330,10 @@ const EQUIPES = [
 ];
 /* matchs : session (0,1,2), terrain (1 = terrain du haut), équipe A, équipe B, jeux A, jeux B */
 const MATCHS = [
+  [0,1,"Équipe 1","Équipe 2",6,3],[0,2,"Équipe 1","Équipe 3",6,4],[0,3,"Équipe 1","Équipe 4",6,2],[0,4,"Équipe 1","Équipe 5",6,1]
 ];
+/* points ajoutés à la main : [session, équipe, points] */
+const AJUST = [[0,"Équipe 6",1],[0,"Équipe 7",1]];
 const INFOS = {
   hotel:["ibis Barcelona Castelldefels","Hébergement","https://www.google.com/maps/search/?api=1&query=ibis+Barcelona+Castelldefels+Passeig+del+Ferrocarril+342+08860+Castelldefels"],
   hotelInfo:{adresse:"Passeig del Ferrocarril, 342 – 08860 Castelldefels", tel:"+34 93 634 21 75", resa:"Groupe au nom de Djessim Daoud", pdj:"Inclus"},
@@ -464,6 +467,7 @@ function classement(only){
   const get=n=>T.find(t=>t.n===n);
   MATCHS.forEach(([se,te,a,b,x,y])=>{if(only!=null&&se!==only)return;const A=get(a),B=get(b);if(!A||!B)return;
     const W=x>y?A:B,L=x>y?B:A;W.s[se]+=PTS_V;L.s[se]+=PTS_D;W.v++;L.d++;A.jg+=x;A.jp+=y;B.jg+=y;B.jp+=x});
+  AJUST.forEach(([se,n,p])=>{if(only!=null&&se!==only)return;const t=get(n);if(t)t.s[se]+=p});
   T.forEach(t=>t.p=t.s.reduce((a,b)=>a+b,0));
   T.sort((a,b)=>b.p-a.p||(b.jg-b.jp)-(a.jg-a.jp)||b.jg-a.jg);
   return {T,get};
@@ -471,7 +475,7 @@ function classement(only){
 function scores(){
   const {T,get}=classement();
   const max=Math.max(1,...T.map(t=>t.p));
-  const played=SESSIONS.map((_,i)=>MATCHS.some(m=>m[0]===i));
+  const played=SESSIONS.map((_,i)=>MATCHS.some(m=>m[0]===i)||AJUST.some(a=>a[0]===i));
   const mineJ=(GROUPES.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
   const last=MATCHS.slice().reverse().slice(0,8);
   $("#scores").innerHTML=`<h2>Classement</h2>
