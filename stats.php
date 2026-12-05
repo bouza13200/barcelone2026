@@ -32,5 +32,5 @@ $totR = []; foreach ($days as $s) $totR += $s['reglement'];
 <?php if ($s['onglets']): arsort($s['onglets']); ?><tr><td colspan="4" class="o">Onglets : <?= $esc(implode(' · ', array_map(fn($k, $n) => ($noms[$k] ?? $k) . ' ' . $n, array_keys($s['onglets']), $s['onglets']))) ?></td></tr><?php endif; ?>
 <?php endforeach; if (!$days): ?><tr><td colspan="4" class="o">Aucune visite enregistrée pour l'instant.</td></tr><?php endif; ?>
 </tbody></table>
-<p class="n">Visites = ouvertures de l'appli. Appareils = téléphones différents ce jour-là. Sans cookies ni données personnelles. Tes propres visites avec l'accès secret ne sont pas comptées.</p>
+<p class="n">Visites = ouvertures de l'appli. Appareils = téléphones différents ce jour-là. Sans cookies ni données personnelles.</p>
 </main></body></html>
