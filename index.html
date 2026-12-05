@@ -260,7 +260,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "5 déc. 2026, 00h12";
+const MAJ = "5 déc. 2026, 11h20";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -359,6 +359,11 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ---- compteur de visites (sans cookies, identifiant aléatoire de l'appareil) ---- */
+let vid=store.get("vid");if(!vid){vid=Array.from({length:16},()=>"abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)]).join("");store.set("vid",vid)}
+let orga=false;try{orga=sessionStorage.getItem("orga")==="1"}catch(e){}
+const vus=new Set();
+function track(e){if(orga)return;try{fetch("hit.php",{method:"POST",body:new URLSearchParams({e,v:vid}),keepalive:true}).catch(()=>{})}catch(err){}}
 const col=n=>(GROUPES.find(g=>g.n===n)||{}).c||"#888";
 
 /* jour par défaut : aujourd'hui si on est pendant le stage, sinon J1 */
@@ -511,6 +516,7 @@ function show(){
   const t=(location.hash||"#today").slice(1);
   const id=TABS.some(x=>x[0]===t)?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
   document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.querySelector(".days").style.display=(id==="today"||id==="planning")?"":"none";
 }
@@ -526,6 +532,7 @@ window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
 if(mine&&!location.hash)open=mine;
 render();
 tick();const ti=setInterval(tick,1000);
+track("visite");
 /* ---- détection d'une nouvelle version (site hébergé) ---- */
 async function nouvelleVersion(){
   try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return false;
@@ -546,13 +553,13 @@ function regles(){
   box.onscroll=chk;setTimeout(chk,50);
 }
 $("#rok").addEventListener("change",e=>{$("#rgo").disabled=!e.target.checked});
-$("#rgo").addEventListener("click",()=>{rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
+$("#rgo").addEventListener("click",()=>{track("reglement");rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
 /* ---- page d'accueil verrouillée jusqu'à l'ouverture ---- */
 const OUVERTURE=HP(2026,11,10,10,0);
 const p2=n=>String(n).padStart(2,"0");
 function gate(){
   const ms=OUVERTURE-new Date();
-  if(ms<=0){document.body.classList.remove("locked");clearInterval(gt);regles();return}
+  if(ms<=0){document.body.classList.remove("locked");clearInterval(gt);show();regles();return}
   const dj=Math.ceil((new Date(2026,11,11)-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/86400000);
   $("#gjx").textContent=dj>1?`Plus que ${dj} jours avant le départ !`:dj===1?"Départ demain !":"";
   const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
@@ -562,7 +569,7 @@ const gt=setInterval(gate,1000);gate();
 if(!document.body.classList.contains("locked"))regles();
 /* accès organisateur : 5 touches rapides sur le logo (rien n'est enregistré) */
 let taps=0,tapT=0;
-$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;document.body.classList.remove("locked");regles();window.scrollTo(0,0)}});
+$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0)}});
 }
 </script>
 </body>
