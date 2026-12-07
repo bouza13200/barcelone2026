@@ -260,7 +260,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "7 déc. 2026, 17h18";
+const MAJ = "7 déc. 2026, 17h20";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -340,10 +340,10 @@ const MATCHS = [
 /* points ajoutés à la main : [session, joueur, points] */
 const AJUST = [];
 const INFOS = {
-  hotel:["ibis budget Aeropuerto Barcelona Viladecans","Hébergement","https://maps.app.goo.gl/qxgABos7uqc8Zitx8"],
-  hotelInfo:{adresse:"Carretera de Barcelona, 82 – 08840 Viladecans"},
+  hotel:["ibis Barcelona Aeropuerto Viladecans","Hébergement","https://maps.app.goo.gl/BVFjBp6FDQm27B3eA"],
+  hotelInfo:{adresse:""},
   club:["Vila Padel Indoor Club","Entraînements","https://maps.app.goo.gl/KMJaS8Z1JXx61kD97"],
-  distance:"",
+  distance:"5 min à pied · 400 m",
   contacts:[["Smaail","Coordinateur","+33 6 17 39 93 33","33617399333"],["Djessim","Responsable padel","+33 7 68 38 61 58","33768386158"]],
   masters:["Premier Padel Finals – Palau Sant Jordi","Demi-finales (samedi) et finales (dimanche)","https://maps.app.goo.gl/4Myf6f2VTTbpQXRp7"],
   site:"https://www.daoudpadel.com",
@@ -502,7 +502,7 @@ function scores(){
 function infos(){
   $("#infos").innerHTML=`<h2>Infos pratiques</h2>
   <div class="card regles"><span class="tag">À lire avant de partir</span><h3>Les règles du stage</h3><p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol>${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p></div>
-  ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card"><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
+  ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card"><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0&&INFOS.hotelInfo.adresse?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
   <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
