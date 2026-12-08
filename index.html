@@ -299,7 +299,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 12h05";
+const MAJ = "8 déc. 2026, 12h10";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -728,9 +728,9 @@ async function nImage(){
 async function nMakeImg(){if(NV.blob)return true;NV.blob=await nImage();if(!NV.blob)return false;NV.img=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(NV.blob)});nRender();return true}
 const NIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const NINAPP=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
-const NFICHIER="bilan-padel-barcelone-2026.jpg";
+const NFICHIER=()=>(NV.phase==="final"?"bilan-final":"bilan-depart")+"-padel-barcelone-"+NV.nom.normalize("NFD").replace(/[^A-Za-z0-9]/g,"")+".jpg";
 async function nPartage(withText){
-  const f=new File([NV.blob],NFICHIER,{type:"image/jpeg"});
+  const f=new File([NV.blob],NFICHIER(),{type:"image/jpeg"});
   if(!(navigator.canShare&&navigator.canShare({files:[f]})))return "non";
   try{await navigator.share(withText?{files:[f],text:nTexte()}:{files:[f]});return "ok"}catch(err){return err&&err.name==="AbortError"?"ok":"non"}
 }
@@ -759,7 +759,7 @@ document.addEventListener("click",async e=>{
     m.textContent=NINAPP?"Le partage ne marche pas dans ce navigateur. Ouvre l'appli dans Safari ou Chrome (menu ⋯ → « Ouvrir dans le navigateur »), ou enregistre l'image ci-dessous puis publie-la depuis ton réseau.":"Ton téléphone ne permet pas le partage direct ici. Enregistre l'image ci-dessous, puis publie-la depuis ton réseau.";m.hidden=false;return}
   if(a==="save"){if(!NV.blob)return;const m=$("#nshare");m.hidden=true;
     if(NIOS){m.textContent="Dans la liste qui s'ouvre, choisis « Enregistrer l'image » : elle ira dans tes Photos.";m.hidden=false;if(await nPartage(false)==="ok")return}
-    else{try{const l=document.createElement("a");l.href=URL.createObjectURL(NV.blob);l.download=NFICHIER;document.body.appendChild(l);l.click();l.remove();m.textContent="Image enregistrée dans tes téléchargements (ou ta galerie).";m.hidden=false;return}catch(err){}}
+    else{try{const l=document.createElement("a");l.href=URL.createObjectURL(NV.blob);l.download=NFICHIER();document.body.appendChild(l);l.click();l.remove();m.textContent="Image enregistrée dans tes téléchargements (ou ta galerie).";m.hidden=false;return}catch(err){}}
     m.textContent="Appuie longuement sur l'image, puis choisis « Enregistrer » ou « Télécharger l'image ».";m.hidden=false;return}
   if(a==="out"){store.set("niv","{}");Object.assign(NV,{step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();today();window.scrollTo(0,0);return}
   if(a==="pop"){nivPop(true);return}
