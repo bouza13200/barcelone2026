@@ -299,7 +299,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 11h50";
+const MAJ = "8 déc. 2026, 12h05";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -603,7 +603,7 @@ async function nLogin(nom,code,auto){
   try{const j=await nApi({a:"load",nom,code});rec={depart:j.depart||null,final:j.final||null}}
   catch(e){if(!nHorsLigne(e)){NV.busy=false;NV.step="id";NV.nom=nom;NV.code=auto?"":code;NV.msg=e.message;nRender();return}}
   if(L.nom===nom){["depart","final"].forEach(p=>{if(!rec[p]&&L[p])rec[p]=L[p]})}
-  NV.nom=nom;NV.code=code;NV.rec=rec;NV.busy=false;NV.img="";NV.blob=null;NV.note="";
+  NV.nom=nom;NV.code=code;NV.rec=rec;NV.busy=false;NV.img="";NV.blob=null;NV.vue=false;NV.note="";
   nivSave({nom,code,depart:rec.depart,final:rec.final,pend:L.nom===nom?(L.pend||[]):[]});
   nDecide();nRender();today();nSync();
 }
@@ -619,7 +619,7 @@ async function nSync(){
 function nFinish(){
   const p=NV.phase,v=NV.cur.slice();NV.rec[p]=v;
   const L=nivLocal();L.nom=NV.nom;L.code=NV.code;L[p]=v;L.pend=[...new Set([...(L.pend||[]),p])];nivSave(L);
-  NV.step="r";NV.img="";NV.blob=null;NV.note="";nRender();window.scrollTo(0,0);today();nSync();
+  NV.step="r";NV.img="";NV.blob=null;NV.vue=false;NV.note="";nRender();window.scrollTo(0,0);today();nSync();
 }
 function nRadar(a,b){
   const cx=200,cy=190,R=120,N=12,ang=i=>-Math.PI/2+i*2*Math.PI/N,pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];
@@ -679,13 +679,13 @@ function nView(){
   <div class="fams">${fams.map(f=>{const idx=NQ.map((q,i)=>q[0]===f?i:-1).filter(i=>i>=0);return `<div><span>${esc(f)}</span><b>${nFr(nMoy(idx.map(i=>B[i])))}</b> / 10</div>`}).join("")}</div></div>`;
   if(A)h+=`<div class="card"><h3 style="font-size:19px">Tes plus grosses progressions</h3><ul class="top3">${d.length?d.map(x=>`<li><span>${esc(x.c)} : ${x.a} → ${x.b}</span><em>+${x.d}</em></li>`).join(""):"<li>Pas de progression notée cette fois.</li>"}</ul></div>`;
   if(!fin)h+=`<div class="card annonce"><b>Rendez-vous dimanche à 21h</b>Ton bilan final s'ouvrira après les matchs. Tu verras alors ta progression.<span style="display:block;margin-top:8px">Ouverture dans <b class="tnum" id="nvcd" style="display:inline;font-size:inherit">${chrono(NIV_FINAL-nNow())}</b></span></div>`;
-  if(fin)h+=`<div class="card"><h3 style="font-size:19px">Partage ta progression</h3><p class="lead" style="font-size:14px">Ton image souvenir est prête à publier.</p><div class="soc">${[["instagram","Instagram"],["tiktok","TikTok"],["snapchat","Snapchat"],["whatsapp","WhatsApp"],["facebook","Facebook"]].map(([k,l])=>`<button data-net="${k}"><img src="icons/${k}.png" alt="" width="32" height="32">${l}</button>`).join("")}</div><p class="nnote" id="nsoc" hidden></p></div>`;
+  if(fin)h+=`<div class="card"><h3 style="font-size:19px">Partage ta progression</h3><p class="lead" style="font-size:14px">Ton image souvenir est prête. Touche « Partager », puis choisis ton réseau dans la liste qui s'ouvre : Instagram, TikTok, Snapchat, WhatsApp, Facebook…</p><button class="btn or" data-nact="share"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button><p class="nnote" id="nsoc" hidden></p></div>`;
   h+=`<button class="btn" data-nact="img">Mon image souvenir</button>`;
-  if(NV.img)h+=`<div class="card" id="nimg" style="margin-top:12px"><h3 style="font-size:19px">Ton image souvenir</h3><p class="lead" style="font-size:14px">Appuie longuement sur l'image pour l'enregistrer, ou utilise le bouton.</p><img src="${NV.img}" alt="Ton bilan de niveau, stage Barcelone 2026" style="width:100%;border-radius:14px;margin-top:10px;display:block"><button class="btn or" data-nact="share">Enregistrer ou partager</button><p class="nnote" id="nshare" hidden></p></div>`;
+  if(NV.img&&NV.vue)h+=`<div class="card" id="nimg" style="margin-top:12px"><h3 style="font-size:19px">Ton image souvenir</h3><img src="${NV.img}" alt="Ton bilan de niveau, stage Barcelone 2026" style="width:100%;border-radius:14px;margin-top:10px;display:block"><button class="btn or" data-nact="save"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Enregistrer l'image</button><p class="nnote" id="nshare" hidden></p></div>`;
   if(NV.note)h+=`<p class="nnote">${esc(NV.note)}</p>`;
   return h+chg;
 }
-function nRender(){const b=document.getElementById("nvbox");if(!b)return;b.innerHTML=nView();if(NV.step==="q")nProg()}
+function nRender(){const b=document.getElementById("nvbox");if(!b)return;b.innerHTML=nView();if(NV.step==="q")nProg();if(NV.step==="r"&&!NV.blob&&!NV.prep){NV.prep=true;nMakeImg().finally(()=>{NV.prep=false})}}
 function nOpen(){
   if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&(!orga||L.nom==="Test")){nLogin(L.nom,L.code,true);return}}
   nRender();
@@ -723,11 +723,18 @@ async function nImage(){
     x.font="500 40px Inter, sans-serif";x.fillStyle="#fff";nWrap(x,d.map(u=>u.c+" +"+u.d).join("   ·   ")||"Toujours plus fort !",W/2,1745,960,52)}
   else if(!fin){x.font="500 40px Inter, sans-serif";x.fillStyle="#fff";nWrap(x,"Rendez-vous à la fin du stage pour voir ma progression !",W/2,1700,900,54)}
   x.font="600 34px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.6)";x.fillText("daoudpadel.com",W/2,1860);
-  return new Promise(r=>c.toBlob(r,"image/png"));
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.92));
 }
-async function nMakeImg(){NV.blob=await nImage();if(!NV.blob)return false;NV.img=URL.createObjectURL(NV.blob);nRender();return true}
+async function nMakeImg(){if(NV.blob)return true;NV.blob=await nImage();if(!NV.blob)return false;NV.img=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(NV.blob)});nRender();return true}
+const NIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const NINAPP=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
+const NFICHIER="bilan-padel-barcelone-2026.jpg";
+async function nPartage(withText){
+  const f=new File([NV.blob],NFICHIER,{type:"image/jpeg"});
+  if(!(navigator.canShare&&navigator.canShare({files:[f]})))return "non";
+  try{await navigator.share(withText?{files:[f],text:nTexte()}:{files:[f]});return "ok"}catch(err){return err&&err.name==="AbortError"?"ok":"non"}
+}
 const nTexte=()=>{const a=NV.rec.depart;if(!a)return "Mon bilan au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com";const g=Math.round((nMoy(NV.cur)-nMoy(a))*10)/10;return `J'ai progressé de ${g>=0?"+":""}${nFr(g)} point au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com`};
-const NRES={instagram:"Instagram",tiktok:"TikTok",snapchat:"Snapchat",whatsapp:"WhatsApp",facebook:"Facebook"};
 document.addEventListener("input",e=>{
   if(e.target.id==="nvcode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);NV.code=e.target.value;return}
   const r=e.target.closest("input[data-ni]");if(!r)return;
@@ -738,15 +745,6 @@ document.addEventListener("pointerdown",e=>{const r=e.target.closest("input[data
 document.addEventListener("click",async e=>{
   const sm=e.target.closest("[data-sim]");
   if(sm){NV.sim=sm.dataset.sim||null;if(NV.nom&&NV.step!=="id")nDecide();nRender();return}
-  const net=e.target.closest("[data-net]");
-  if(net){const k=net.dataset.net,m=$("#nsoc");m.hidden=true;
-    if(!NV.blob)await nMakeImg();
-    const f=NV.blob?new File([NV.blob],"bilan-padel-barcelone-2026.png",{type:"image/png"}):null;
-    try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:nTexte()});return}}catch(err){if(err&&err.name==="AbortError")return}
-    if(k==="whatsapp"){window.open("https://wa.me/?text="+encodeURIComponent(nTexte()),"_blank");return}
-    if(k==="facebook"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://www.daoudpadel.com"),"_blank");return}
-    const m2=$("#nsoc");m2.textContent=`Enregistre ton image souvenir (appui long sur l'image), puis publie-la depuis l'appli ${NRES[k]}.`;m2.hidden=false;
-    const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"});return}
   const b=e.target.closest("[data-nact]");if(!b)return;
   const a=b.dataset.nact;
   if(a==="login"){const nom=$("#nvnom").value,code=$("#nvcode").value;NV.nom=nom;NV.code=code;
@@ -755,14 +753,17 @@ document.addEventListener("click",async e=>{
     nLogin(nom,code,false);return}
   if(a==="start"){NV.cur=Array(12).fill(null);NV.step="q";nRender();window.scrollTo(0,0);return}
   if(a==="finish"){if(NV.cur.every(v=>v!==null))nFinish();return}
-  if(a==="img"){if(await nMakeImg()){const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"})}return}
-  if(a==="share"){if(!NV.blob)return;const f=new File([NV.blob],"bilan-padel-barcelone-2026.png",{type:"image/png"});
-    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mon bilan padel – Stage Barcelone 2026"});return}}catch(err){if(err&&err.name==="AbortError")return}
-    try{const l=document.createElement("a");l.href=NV.img;l.download=f.name;document.body.appendChild(l);l.click();l.remove()}catch(err){}
-    const m=$("#nshare");m.textContent="Si rien ne s'est passé, appuie longuement sur l'image pour l'enregistrer.";m.hidden=false;return}
-  if(a==="out"){store.set("niv","{}");Object.assign(NV,{step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null});nRender();today();window.scrollTo(0,0);return}
+  if(a==="img"){NV.vue=true;if(await nMakeImg()){nRender();const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  if(a==="share"){if(!NV.blob&&!(await nMakeImg()))return;const m=$("#nsoc");m.hidden=true;
+    if(await nPartage(true)==="ok")return;
+    m.textContent=NINAPP?"Le partage ne marche pas dans ce navigateur. Ouvre l'appli dans Safari ou Chrome (menu ⋯ → « Ouvrir dans le navigateur »), ou enregistre l'image ci-dessous puis publie-la depuis ton réseau.":"Ton téléphone ne permet pas le partage direct ici. Enregistre l'image ci-dessous, puis publie-la depuis ton réseau.";m.hidden=false;return}
+  if(a==="save"){if(!NV.blob)return;const m=$("#nshare");m.hidden=true;
+    if(NIOS){m.textContent="Dans la liste qui s'ouvre, choisis « Enregistrer l'image » : elle ira dans tes Photos.";m.hidden=false;if(await nPartage(false)==="ok")return}
+    else{try{const l=document.createElement("a");l.href=URL.createObjectURL(NV.blob);l.download=NFICHIER;document.body.appendChild(l);l.click();l.remove();m.textContent="Image enregistrée dans tes téléchargements (ou ta galerie).";m.hidden=false;return}catch(err){}}
+    m.textContent="Appuie longuement sur l'image, puis choisis « Enregistrer » ou « Télécharger l'image ».";m.hidden=false;return}
+  if(a==="out"){store.set("niv","{}");Object.assign(NV,{step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();today();window.scrollTo(0,0);return}
   if(a==="pop"){nivPop(true);return}
-  if(a==="wipe"){try{await nApi({a:"del",nom:"Test"})}catch(err){}if(nivLocal().nom==="Test")store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:"Test",code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null});nRender();return}
+  if(a==="wipe"){try{await nApi({a:"del",nom:"Test"})}catch(err){}if(nivLocal().nom==="Test")store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:"Test",code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();return}
 });
 function show(){
   const t=(location.hash||"#today").slice(1);
