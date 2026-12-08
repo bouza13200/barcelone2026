@@ -60,6 +60,7 @@ button,.b{display:inline-flex;align-items:center;justify-content:center;min-heig
 <form method="post"><input type="hidden" name="act" value="codes"><button class="g">Créer des codes au hasard pour ceux qui n'en ont pas</button></form></div>
 <?php foreach (BILLETS_NOMS as $n): $r = $db[$n] ?? []; $pdf = !empty($r['fichier']) && is_file(b_dir() . '/' . basename($r['fichier'])); ?>
 <div class="c"><h2><span><?= $esc($n) ?></span><span class="<?= $pdf && !empty($r['code']) ? 'ok' : 'ko' ?>"><?= $pdf && !empty($r['code']) ? 'Prête ✓' : (!$pdf ? 'PDF manquant' : 'Code manquant') ?></span></h2>
+<?php if (!empty($r['place'])): ?><p class="t"><?= $esc($r['place']) ?></p><?php endif; ?>
 <?php if (($r['err'] ?? 0) >= 10): ?><p class="ko">Bloqué après 10 codes faux : enregistre à nouveau son code pour le débloquer.</p><?php endif; ?>
 <form method="post" enctype="multipart/form-data"><input type="hidden" name="nom" value="<?= $esc($n) ?>">
 <label>Code<?= !empty($r['code']) ? ' (actuel : <b>' . $esc($r['code']) . '</b>)' : '' ?></label><input type="text" name="code" autocomplete="off" autocapitalize="off" placeholder="<?= !empty($r['code']) ? 'Laisse vide pour garder le code actuel' : 'Par exemple 4821' ?>">

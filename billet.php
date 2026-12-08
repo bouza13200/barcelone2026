@@ -28,4 +28,4 @@ if (!$r || empty($r['fichier']) || empty($r['code'])) fail(404, 'Ta place n\'est
 if (($r['err'] ?? 0) >= 10) fail(429, 'Trop d\'essais. Demande ton code à Smaïl ou à Djessim.');
 if (!hash_equals((string)$r['code'], $code)) { $db[$nom]['err'] = ($r['err'] ?? 0) + 1; b_ecrire($h, $db); fail(403, 'Code incorrect. Vérifie le code reçu sur WhatsApp.'); }
 if (!empty($r['err'])) { $db[$nom]['err'] = 0; b_ecrire($h, $db); }
-echo json_encode(['url' => 'billet.php?d=' . $r['jeton']]);
+echo json_encode(['url' => 'billet.php?d=' . $r['jeton'], 'place' => $r['place'] ?? ''], JSON_UNESCAPED_UNICODE);
