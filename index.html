@@ -314,7 +314,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 23h35";
+const MAJ = "8 déc. 2026, 23h40";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Badr"],["Kaïs"]]},
@@ -592,7 +592,10 @@ function billetVue(){
   ${B.msg?`<p class="serr" role="alert">${esc(B.msg)}</p>`:""}
   <button class="btn or" data-bact="get"${B.busy?" disabled":""}>${B.busy?"Un instant…":"Récupérer ma place"}</button>`;
 }
-function versPlace(){const c=document.getElementById("carte-place");if(!c||document.body.classList.contains("locked"))return;c.scrollIntoView({behavior:"smooth",block:"center"})}
+try{history.scrollRestoration="manual"}catch(e){}
+function versPlace(n=0){const c=document.getElementById("carte-place"),inf=document.getElementById("infos");
+  if(!c||document.body.classList.contains("locked")||!$("#rules").hidden||!inf.classList.contains("on")){if(n<60)setTimeout(()=>versPlace(n+1),250);return}
+  const go=()=>c.scrollIntoView({block:"center"});go();setTimeout(go,400);setTimeout(go,1200)}
 const billetOpen=()=>sheetOpen("Finale du Masters · dimanche 15h","Récupère ta place",billetVue());
 const billetMaj=()=>{$("#shb").innerHTML=billetVue()};
 function restosOpen(){
@@ -889,7 +892,7 @@ const gt=setInterval(gate,1000);gate();
 if(!document.body.classList.contains("locked"))regles();
 /* accès organisateur : 5 touches rapides sur le logo (rien n'est enregistré) */
 let taps=0,tapT=0;
-$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0)}});
+$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0);if(location.hash==="#place")versPlace()}});
 /* ---- pop-up du bilan final (une seule fois, à la première ouverture après dimanche 21h) ---- */
 function nivPop(force){
   if(!force&&(orga||document.body.classList.contains("locked")||!rulesOK||new Date()<NIV_FINAL||nivLocal().final||store.get("nivPop")==="1"))return;
