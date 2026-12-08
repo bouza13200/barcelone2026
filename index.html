@@ -314,7 +314,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 18h30";
+const MAJ = "8 déc. 2026, 18h35";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Badr"],["Kaïs"]]},
@@ -828,7 +828,8 @@ document.addEventListener("click",async e=>{
   if(a==="wipe"){const tn=NTESTS.includes(NV.nom)?NV.nom:NTESTS.includes(nivLocal().nom)?nivLocal().nom:"";if(!tn){NV.msg="Choisis d'abord le prénom de test à effacer.";NV.step="id";nRender();return}try{await nApi({a:"del",nom:tn})}catch(err){}if(nivLocal().nom===tn)store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:tn,code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();return}
 });
 function show(){
-  const t=(location.hash||"#today").slice(1);
+  let t=(location.hash||"#today").slice(1);
+  if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
   const id=TABS.some(x=>x[0]===t)?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
   if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
