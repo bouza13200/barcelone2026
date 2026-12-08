@@ -314,7 +314,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 18h35";
+const MAJ = "8 déc. 2026, 23h40";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Badr"],["Kaïs"]]},
@@ -829,6 +829,7 @@ document.addEventListener("click",async e=>{
 });
 function show(){
   let t=(location.hash||"#today").slice(1);
+  if(t==="place"){t="infos";setTimeout(()=>{if(!document.body.classList.contains("locked")&&$("#rules").hidden)billetOpen()},300)}
   if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
   const id=TABS.some(x=>x[0]===t)?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -898,6 +899,7 @@ const npClose=()=>{$("#nivpop").hidden=true;document.body.classList.remove("rloc
 $("#npno").addEventListener("click",npClose);
 $("#npgo").addEventListener("click",()=>{npClose();ssub="niveau";scores();if(location.hash==="#scores"){show();window.scrollTo(0,0)}else location.hash="#scores"});
 $("#rgo").addEventListener("click",()=>setTimeout(nivPop,400));
+$("#rgo").addEventListener("click",()=>{if(location.hash==="#place")setTimeout(billetOpen,300)});
 nivPop();setInterval(()=>nivPop(),10000);
 nSync();
 }
