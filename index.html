@@ -299,12 +299,12 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 12h10";
+const MAJ = "8 déc. 2026, 12h20";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
-  {n:"Groupe 3", c:"#c2255c", membres:[["Bastien"],["Amine"],["Hafid"]]},
-  {n:"Groupe 4", c:"#2b8a3e", membres:[["Dahou"],["Kemel"],["Yassine"]]}
+  {n:"Groupe 3", c:"#c2255c", membres:[["Bastien"],["Amine"],["Hafid"],["Billel"]]},
+  {n:"Groupe 4", c:"#2b8a3e", membres:[["Dahou"],["Kemel"],["Yassine"],["Nel"]]}
 ];
 /* date de chaque jour [année, mois (0 = janvier), jour] */
 const DATES = {j1:[2026,11,11], j2:[2026,11,12], j3:[2026,11,13], j4:[2026,11,14]};
@@ -369,7 +369,7 @@ const CHAMBRES = [
   {n:"Chambre 9", type:"Familiale", occ:["Mohand et sa famille"], places:1},
   {n:"Appartement", type:"Hors hôtel", occ:["Walid","Hichem","Djamel","Hocine"], places:4}
 ];
-const STAGIAIRES = ["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Sabri","Mokhtar","Abdallah","Ismail"];
+const STAGIAIRES = ["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Sabri","Mokhtar","Abdallah","Ismail","Billel","Nel"];
 /* joueurs classés = membres des groupes de padel */
 const JOUEURS = GROUPES.flatMap(g=>g.membres.map(m=>m[0]));
 /* matchs : session (0,1,2), terrain (1 = terrain du haut), [joueur, joueur], [joueur, joueur], jeux A, jeux B
