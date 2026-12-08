@@ -314,7 +314,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 18h20";
+const MAJ = "8 déc. 2026, 18h30";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Badr"],["Kaïs"]]},
@@ -578,7 +578,7 @@ function infos(){
 }
 /* ================= FENÊTRES : place de la finale, restaurants ================= */
 const IC_TICKET=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`;
-const BILLET_NOMS=["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Billel","Nel"];
+const BILLET_NOMS=["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Billel","Nel","Smaïl","Djessim","Mohand"];
 const B={msg:"",busy:false};
 const bLocal=()=>{try{return JSON.parse(store.get("billet")||"{}")||{}}catch(e){return {}}};
 function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
@@ -625,11 +625,11 @@ const NQ=[
  ["Fond de court","Service","Je mets mon service en jeu en le plaçant (vitre latérale ou dans le corps)"],
  ["Fond de court","Retour","Je retourne le service en le plaçant (dans les pieds ou en lob)"],
  ["Les vitres","Vitre de fond","Je joue la balle après son rebond sur la vitre de fond"],
- ["Les vitres","Double vitre","Je défends une balle qui touche deux vitres"],
+ ["Les vitres","Double vitres","Je gère les défenses double vitres (2-3 ou 3-2)"],
  ["Les vitres","Lob","Je joue un lob de défense assez haut et long pour reprendre le filet"],
- ["Au filet","Volée","Je fais une volée de coup droit et de revers en contrôlant la direction"],
+ ["Au filet","Volée","Mes volées me permettent de garder le filet et de me procurer des balles faciles"],
  ["Au filet","Bandeja","Je joue une bandeja pour garder le filet sur un lob adverse"],
- ["Au filet","Smash","Je finis le point en smash ou en víbora quand la balle s'y prête"],
+ ["Au filet","Finition","Je sais finir le point en smash par 3, par 4 ou en víbora quand la balle s'y prête"],
  ["Le jeu","Placement","Je monte et je redescends en même temps que mon partenaire"],
  ["Le jeu","Choix du coup","Je choisis le bon coup selon la situation (défendre, construire, attaquer)"]
 ];
