@@ -191,7 +191,6 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .gopen{margin:22px 0 0;font-size:15px;line-height:1.5;opacity:.9}
 .gtest-unused{margin-top:28px;background:none;border:1.5px dashed rgba(255,255,255,.4);color:#fff;border-radius:12px;min-height:44px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer;opacity:.75}
 .glogo{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-#rules{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #rules[hidden]{display:none}body.rlock{overflow:hidden}
 .rbox{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:520px;max-height:min(88vh,760px);display:flex;flex-direction:column;overflow:hidden;border-top:6px solid var(--acc)}
 .rhead{padding:18px 20px 8px}.rhead h2{font-size:26px;margin:4px 0 0}
@@ -208,6 +207,39 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 #rgo{justify-content:center;width:100%}#rgo:disabled{opacity:.4;cursor:not-allowed}
 .upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .upd[hidden]{display:none}
+/* ---- Mon niveau ---- */
+#rules,#nivpop{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#nivpop[hidden]{display:none}#nivpop .rbox{max-width:440px}#nivpop .rtxt{padding:4px 20px 14px;margin:0;color:var(--mut)}#nivpop .btn{justify-content:center}
+.nv .nvh{font-size:24px}.nv .lead{color:var(--mut);margin:6px 0 0}.nv .lead.sm{font-size:13px}
+.nv label.f{display:block;font-weight:600;margin:14px 0 6px}
+.nv select,.nv input[type=text]{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.nv .btn{display:flex;width:100%;justify-content:center;min-height:52px;margin-top:14px;font-size:16px;border-radius:14px}
+.nv .btn:disabled{opacity:.45;cursor:not-allowed}
+.nv .nverr{margin:12px 0 0;color:#c92a2a;font-weight:600}
+.nv .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.nv .prog .bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.nv .prog .bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.nv .prog small{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:4px}
+.nv .fam{font:700 13px Inter,sans-serif;color:var(--acc);margin:22px 0 8px;letter-spacing:.02em}
+.nv .q{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin-bottom:10px}
+.nv .qt{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.nv .qt b{font-size:15px}.nv .qt p{margin:2px 0 0;font-size:15px}
+.nv .val{flex:none;min-width:44px;text-align:center;font:800 22px Archivo,sans-serif;color:var(--brand2)}.nv .q:not(.ok) .val{color:var(--mut)}
+.nv input[type=range]{width:100%;margin:12px 0 2px;accent-color:var(--acc);height:32px}.nv .q:not(.ok) input[type=range]{accent-color:#b9b8cf;opacity:.6}
+.nv .rep{font-size:13px;color:var(--mut);min-height:20px}.nv .q.ok .rep{color:var(--ink)}
+.nv .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 4px}.nv .ticks span{width:14px;text-align:center}
+.nv .score{display:flex;align-items:baseline;gap:8px}.nv .score b{font:800 56px/1 Archivo,sans-serif;color:var(--brand2)}.nv .score span{font-size:18px;color:var(--mut)}
+.nv .gain{display:inline-block;margin-top:8px;background:var(--acc);color:#fff;font-weight:700;padding:4px 12px;border-radius:999px}
+.nv .radar{width:100%;max-width:420px;display:block;margin:6px auto 0}
+.nv .leg{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--mut);margin-top:4px}.nv .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.nv .fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.nv .fams div{background:var(--bg);border-radius:12px;padding:10px 12px}.nv .fams span{display:block;font-size:12px;color:var(--mut)}.nv .fams b{font-size:18px}
+.nv .top3{list-style:none;margin:8px 0 0;padding:0}.nv .top3 li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.nv .top3 li:first-child{border-top:0}.nv .top3 em{font-style:normal;font-weight:700;color:var(--acc);white-space:nowrap}
+.nv .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.nv .soc button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.nv .soc button img{width:32px;height:32px;flex:none}.nv .soc button:last-child{grid-column:1/-1;justify-content:center}
+.nv .priv{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);font-size:14px;font-weight:600}.nv .priv svg{flex:none;margin-top:2px;color:var(--acc)}
+.nv .nnote{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+.nv .nvorga{border:2px dashed var(--acc)}.nv .nvorga p{margin:4px 0 10px;font-size:14px}
+.nv .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nv .seg3 button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}.nv .seg3 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nv .nvorga .links .btn{flex:1;min-height:44px;margin-top:0;font-size:14px}
+.nivc{display:flex;gap:12px;align-items:center}.nivc svg{flex:none;color:var(--acc)}
 </style>
 </head>
 <body class="locked">
@@ -221,6 +253,13 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
       <label class="rchk"><input type="checkbox" id="rok" disabled> Je m'engage à respecter le règlement du stage</label>
       <button class="btn or" id="rgo" disabled>Accéder à l'appli</button>
     </div>
+  </div>
+</div>
+<div id="nivpop" role="dialog" aria-modal="true" aria-labelledby="nptitle" hidden>
+  <div class="rbox">
+    <div class="rhead"><span class="tag">Fin du stage</span><h2 id="nptitle">🎾 C'est l'heure de ton bilan final !</h2></div>
+    <p class="rtxt">Réponds aux 12 mêmes questions qu'au début du stage et découvre ta progression, compétence par compétence.</p>
+    <div class="rfoot"><button class="btn or" id="npgo">Découvrir ma progression</button><button class="btn ghost" id="npno">Plus tard</button></div>
   </div>
 </div>
 <div id="gate" role="dialog" aria-label="Ouverture de l'appli">
@@ -260,7 +299,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "7 déc. 2026, 17h20";
+const MAJ = "8 déc. 2026, 11h50";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -295,13 +334,13 @@ const VOL_NOTE = "Se présenter à l'aéroport 2 heures avant le vol.";
 const JOURS = [
   {id:"j1", court:"Ven. 11", long:"Vendredi 11 décembre",
    annonce:{t:"Bienvenue à Barcelone !", d:"Premiers entraînements cet après-midi au Vila Padel Indoor Club."},
-   prog:[["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""]]},
+   prog:[["Avant 14h30","","Évalue ton niveau de départ","Dans l'appli : Scores → Mon niveau · 3 minutes"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
    prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Dans l'appli : Scores → Mon niveau"]]},
   {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
    annonce:null,
    prog:[]}
@@ -386,9 +425,10 @@ function vols(){
 }
 function today(){
   const j=JOURS.find(x=>x.id===jour);
-  if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
+  if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${nivCard()}${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
   $("#today").innerHTML=`<h2>${esc(j.long)}</h2>
   ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p></div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
+  ${nivCard()}
   ${vols()}
   ${duo()}
   ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}</div></li>`).join("")}</ul></div>`:""}
@@ -436,6 +476,7 @@ function tick(){
   else if(nx)h=`Prochain : <b>${esc(nx.t)}</b> dans <b>${dur(nx.st-n)}</b>`;
   else h="Stage terminé · merci à tous !";
   $("#next").innerHTML=h;
+  const nc=document.getElementById("nvcd");if(nc)nc.textContent=chrono(NIV_FINAL-nNow());
 }
 const IC_WEB='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
 const IC_IG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
@@ -491,7 +532,9 @@ function scores(){
   const played=SESSIONS.map((_,i)=>MATCHS.some(m=>m[0]===i)||AJUST.some(a=>a[0]===i));
   const mineJ=(GROUPES.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
   const last=MATCHS.slice().reverse().slice(0,8);
-  $("#scores").innerHTML=`<h2>Classement</h2>
+  const seg=`<div class="seg" role="tablist"><button role="tab" data-ss="classement" aria-selected="${ssub==="classement"}">Classement</button><button role="tab" data-ss="niveau" aria-selected="${ssub==="niveau"}">Mon niveau</button></div>`;
+  if(ssub==="niveau"){$("#scores").innerHTML=`<h2>Mon niveau</h2>${seg}<div class="nv" id="nvbox"></div>`;nOpen();return}
+  $("#scores").innerHTML=`<h2>Classement</h2>${seg}
   <div class="card"><ol class="rank">${T.map((t,i)=>{const me=mineJ.includes(t.n);return `<li><span class="pos">${i+1}</span><div><b>${esc(t.n)}</b>${me?' <span class="tag">· ton groupe</span>':""}<div class="tag" style="display:block;font-weight:500">${t.v} V – ${t.d} D · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</div><div class="bar"><i style="width:${t.p/max*100}%;background:${i===0?"var(--acc)":"var(--brand2)"}"></i></div></div><div class="pts">${t.p}<small>pts</small></div></li>`}).join("")}</ol></div>
   ${!MATCHS.length?`<div class="card annonce"><b>Les matchs n'ont pas encore commencé</b>Premiers matchs vendredi à 18h. Le classement se met à jour après chaque session.</div>`:`<h3 style="font-size:20px;margin:22px 0 10px">Points par session</h3>
   <div class="card scroll"><table><thead><tr><th>Joueur</th>${SESSIONS.map((x,i)=>played[i]?`<th style="text-align:right;white-space:nowrap">${esc(x)}</th>`:"").join("")}</tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.n)}</td>${t.s.map((v,i)=>played[i]?`<td style="text-align:right;font-variant-numeric:tabular-nums">${v}</td>`:"").join("")}</tr>`).join("")}</tbody></table></div>
@@ -512,6 +555,215 @@ function infos(){
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Contacts</h3>${INFOS.contacts.map(([n,r,t,w])=>`<div class="contact"><div><b>${esc(n)}</b><div class="tag" style="display:block">${esc(r)}</div><div class="num">${esc(t)}</div></div><a class="btn wa" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>`).join("")}<div class="contact"><div><b>Urgences</b><div class="tag">Numéro européen, gratuit</div><div class="tag" style="margin-top:2px">À composer directement sur le téléphone</div></div><span class="sos">112</span></div></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">À ne pas oublier</h3><ul style="margin:0;padding-left:20px">${INFOS.rappels.map(r=>Array.isArray(r)?`<li class="hi ${r[2]||""}"><img src="masters.jpg" alt="" width="40" height="40"><span><b>${esc(r[0])}</b>${esc(r[1])}</span></li>`:`<li>${esc(r)}</li>`).join("")}</ul></div>`;
 }
+/* ================= MON NIVEAU : bilan de départ, puis bilan final ================= */
+const NIV_DEP_FIN=HP(2026,11,11,14,30); /* le bilan de départ ferme au 1er rendez-vous */
+const NIV_FINAL=HP(2026,11,13,21,0);    /* le bilan final ouvre dimanche à 21h, après les matchs */
+const NQ=[
+ ["Fond de court","Coup droit","Je joue un coup droit régulier depuis le fond, en gardant la balle basse"],
+ ["Fond de court","Revers","Je joue un revers régulier depuis le fond, sans le subir"],
+ ["Fond de court","Service","Je mets mon service en jeu en le plaçant (vitre latérale ou dans le corps)"],
+ ["Fond de court","Retour","Je retourne le service en le plaçant (dans les pieds ou en lob)"],
+ ["Les vitres","Vitre de fond","Je joue la balle après son rebond sur la vitre de fond"],
+ ["Les vitres","Double vitre","Je défends une balle qui touche deux vitres"],
+ ["Les vitres","Lob","Je joue un lob de défense assez haut et long pour reprendre le filet"],
+ ["Au filet","Volée","Je fais une volée de coup droit et de revers en contrôlant la direction"],
+ ["Au filet","Bandeja","Je joue une bandeja pour garder le filet sur un lob adverse"],
+ ["Au filet","Smash","Je finis le point en smash ou en víbora quand la balle s'y prête"],
+ ["Le jeu","Placement","Je monte et je redescends en même temps que mon partenaire"],
+ ["Le jeu","Choix du coup","Je choisis le bon coup selon la situation (défendre, construire, attaquer)"]
+];
+const NREP={0:"Je ne sais pas le faire",2:"J'essaie, mais ça rate souvent",4:"Ça passe à l'entraînement, quand la balle est facile",6:"Ça passe en match, sans pression",8:"Ça passe en match, même sous pression",10:"Je le maîtrise et je choisis comment le jouer"};
+const nrep=n=>n%2===0?NREP[n]:"Entre « "+NREP[n-1]+" » et « "+NREP[n+1]+" »";
+let ssub="classement";
+const NV={step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,sim:null,busy:false,tried:false};
+const nivLocal=()=>{try{return JSON.parse(store.get("niv")||"{}")||{}}catch(e){return {}}};
+const nivSave=L=>store.set("niv",JSON.stringify(L));
+const nNow=()=>orga&&NV.sim==="depart"?HP(2026,11,11,9,0):orga&&NV.sim==="final"?HP(2026,11,13,21,5):new Date();
+const nMoy=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length*10)/10;
+const nFr=n=>String(n).replace(".",",");
+const NPRIV=`<p class="priv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tes résultats sont privés : personne d'autre que toi et les coachs n'y a accès.</span></p>`;
+async function nApi(d){
+  const r=await fetch("niveau.php",{method:"POST",body:new URLSearchParams(d),cache:"no-store"});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const er=new Error(j.err||"Erreur");er.code=r.status;throw er}
+  return j;
+}
+const nHorsLigne=e=>!e.code||e.code===404||e.code>=500;
+function nDecide(){
+  const t=nNow(),R=NV.rec;NV.msg="";
+  if(R.final){NV.phase="final";NV.cur=R.final.slice();NV.step="r";return}
+  if(t>=NIV_FINAL){NV.phase="final";NV.step="intro";return}
+  if(R.depart){NV.phase="depart";NV.cur=R.depart.slice();NV.step="r";return}
+  if(t<NIV_DEP_FIN){NV.phase="depart";NV.step="intro";return}
+  NV.step="closed";
+}
+async function nLogin(nom,code,auto){
+  NV.busy=true;NV.msg="";nRender();
+  const L=nivLocal();let rec={depart:null,final:null};
+  try{const j=await nApi({a:"load",nom,code});rec={depart:j.depart||null,final:j.final||null}}
+  catch(e){if(!nHorsLigne(e)){NV.busy=false;NV.step="id";NV.nom=nom;NV.code=auto?"":code;NV.msg=e.message;nRender();return}}
+  if(L.nom===nom){["depart","final"].forEach(p=>{if(!rec[p]&&L[p])rec[p]=L[p]})}
+  NV.nom=nom;NV.code=code;NV.rec=rec;NV.busy=false;NV.img="";NV.blob=null;NV.note="";
+  nivSave({nom,code,depart:rec.depart,final:rec.final,pend:L.nom===nom?(L.pend||[]):[]});
+  nDecide();nRender();today();nSync();
+}
+async function nSync(){
+  const L=nivLocal();if(!L.pend||!L.pend.length||!L.nom)return;
+  for(const p of L.pend.slice()){
+    if(!L[p]){L.pend=L.pend.filter(x=>x!==p);continue}
+    try{await nApi({a:"save",nom:L.nom,code:L.code,phase:p,v:JSON.stringify(L[p])});L.pend=L.pend.filter(x=>x!==p);NV.note=""}
+    catch(e){if(nHorsLigne(e))NV.note="Ton bilan est gardé sur ton téléphone. Il sera envoyé aux coachs dès que tu auras du réseau.";else{L.pend=L.pend.filter(x=>x!==p);NV.note=e.message}}
+  }
+  nivSave(L);if(ssub==="niveau"&&NV.step==="r")nRender();
+}
+function nFinish(){
+  const p=NV.phase,v=NV.cur.slice();NV.rec[p]=v;
+  const L=nivLocal();L.nom=NV.nom;L.code=NV.code;L[p]=v;L.pend=[...new Set([...(L.pend||[]),p])];nivSave(L);
+  NV.step="r";NV.img="";NV.blob=null;NV.note="";nRender();window.scrollTo(0,0);today();nSync();
+}
+function nRadar(a,b){
+  const cx=200,cy=190,R=120,N=12,ang=i=>-Math.PI/2+i*2*Math.PI/N,pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];
+  let g="";
+  [2,4,6,8,10].forEach(l=>{g+=`<polygon points="${NQ.map((_,i)=>pt(i,l).join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>`});
+  NQ.forEach((_,i)=>{const[x,y]=pt(i,10);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+  const poly=(arr,c,op,w)=>`<polygon points="${arr.map((v,i)=>pt(i,v).join(",")).join(" ")}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  if(b){g+=poly(a,"#9a99b8",.18,1.5);g+=poly(b,"#f58021",.22,2.5)}else g+=poly(a,"#f58021",.22,2.5);
+  (b||a).forEach((v,i)=>{const[x,y]=pt(i,v);g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#f58021"/>`});
+  NQ.forEach((q,i)=>{const[x,y]=pt(i,11.6);const anc=Math.abs(x-cx)<8?"middle":x>cx?"start":"end";g+=`<text x="${x}" y="${y+4}" text-anchor="${anc}" font-size="12" fill="var(--mut)" font-family="Inter,sans-serif">${esc(q[1])}</text>`});
+  return g;
+}
+const nTop=(a,b)=>NQ.map((q,i)=>({c:q[1],a:a[i],b:b[i],d:b[i]-a[i]})).sort((u,v)=>v.d-u.d).slice(0,3).filter(u=>u.d>0);
+function nQuestions(){
+  let h="",fam="";
+  NQ.forEach(([f,c,t],i)=>{
+    if(f!==fam){fam=f;h+=`<div class="fam">${esc(f)}</div>`}
+    const v=NV.cur[i];
+    h+=`<div class="q ${v!==null?"ok":""}" id="nq${i}"><div class="qt"><div><b>${i+1}. ${esc(c)}</b><p>${esc(t)}</p></div><div class="val" id="nv${i}">${v===null?"–":v}</div></div>
+    <input type="range" min="0" max="10" step="1" value="${v===null?5:v}" data-ni="${i}" aria-label="${esc(c)}, note de 0 à 10">
+    <div class="ticks">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join("")}</div>
+    <div class="rep" id="nr${i}">${v===null?"Glisse le curseur pour te noter":esc(nrep(v))}</div></div>`;
+  });
+  return h;
+}
+function nProg(){const n=NV.cur.filter(v=>v!==null).length,b=$("#npb");if(!b)return;b.style.width=(n/12*100)+"%";$("#npt").textContent=n+" / 12";$("#nfin").disabled=n<12}
+function nView(){
+  let h="";
+  if(orga)h+=`<div class="card nvorga"><span class="tag">Mode organisateur</span><p>Tes essais sont enregistrés sous le nom « Test », sans toucher aux stagiaires. Simule le moment :</p><div class="seg3">${[["","Maintenant"],["depart","Vendredi matin"],["final","Dimanche 21h"]].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${(NV.sim||"")===k}">${l}</button>`).join("")}</div><div class="links" style="margin-top:10px"><button class="btn ghost" data-nact="pop">Voir la pop-up</button><button class="btn ghost" data-nact="wipe">Effacer le test</button></div></div>`;
+  const chg=`<button class="btn ghost" data-nact="out">Changer de prénom</button>`;
+  if(NV.step==="id"){
+    const noms=orga?["Test"]:JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
+    return h+`<div class="card"><h3 class="nvh">Évalue ton niveau</h3><p class="lead">12 questions, 2 à 3 minutes. Tu les fais au début du stage, puis à la fin, pour mesurer ta progression.</p>${NPRIV}
+    <label class="f" for="nvnom">Ton prénom</label><select id="nvnom"><option value="">Choisis ton prénom</option>${noms.map(n=>`<option${n===NV.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
+    <label class="f" for="nvcode">Ton code à 4 chiffres</label><input id="nvcode" type="text" inputmode="numeric" maxlength="4" placeholder="Par exemple 1234" autocomplete="off" value="${esc(NV.code)}">
+    <p class="lead sm">La première fois, choisis ton code et garde-le bien : il te servira à retrouver ton bilan à la fin du stage.</p>
+    ${NV.msg?`<p class="nverr" role="alert">${esc(NV.msg)}</p>`:""}
+    <button class="btn or" data-nact="login"${NV.busy?" disabled":""}>${NV.busy?"Un instant…":"Continuer"}</button></div>`;
+  }
+  if(NV.step==="intro"){
+    const fin=NV.phase==="final";
+    return h+`<div class="card"><p class="lead" style="margin:0 0 4px">${esc(NV.nom)}</p><h3 class="nvh">${fin?"Ton bilan final":"Ton bilan de départ"}</h3>
+    <p class="lead">${fin?(NV.rec.depart?"Réponds aux 12 mêmes questions qu'au début du stage. Ensuite, tu verras ta progression compétence par compétence.":"Tu n'as pas fait le bilan de départ, mais tu peux faire le bilan final pour connaître ton niveau."):"Note-toi de 0 à 10 sur 12 compétences. Sois honnête : c'est ce qui rendra ta progression parlante à la fin du stage."}</p>${NPRIV}
+    <button class="btn or" data-nact="start">Commencer</button></div>${chg}`;
+  }
+  if(NV.step==="closed")return h+`<div class="card annonce"><b>Le bilan de départ est fermé</b>Tu pourras quand même faire ton bilan final dimanche à 21h, après les matchs, pour connaître ton niveau.</div><div class="card"><span class="tag">Ouverture du bilan final dans</span><p class="score" style="margin:4px 0 0"><b class="tnum" id="nvcd" style="font-size:34px">${chrono(NIV_FINAL-nNow())}</b></p></div>${chg}`;
+  if(NV.step==="q")return h+`<div class="prog"><div class="bar"><i id="npb" style="width:0"></i></div><small><span id="npt">0 / 12</span><span>${NV.phase==="final"?"Bilan final":"Bilan de départ"}</span></small></div>${nQuestions()}<button class="btn or" id="nfin" data-nact="finish" disabled>Voir mon résultat</button>`;
+  /* résultat */
+  const fin=NV.phase==="final",A=fin?NV.rec.depart:null,B=NV.cur,s=nMoy(B);
+  const fams=[...new Set(NQ.map(q=>q[0]))];
+  const d=A?nTop(A,B):[];
+  h+=`<div class="card"><p class="lead" style="margin:0 0 6px">${fin?"Bilan final de ":"Bilan de départ de "}${esc(NV.nom)}</p>
+  <div class="score"><b>${nFr(s)}</b><span>/ 10</span></div>
+  ${A?`<span class="gain">${s-nMoy(A)>=0?"+":""}${nFr(Math.round((s-nMoy(A))*10)/10)} depuis le début du stage</span>`:""}
+  <svg class="radar" viewBox="0 0 400 380" role="img" aria-label="Toile de tes 12 compétences">${nRadar(A||B,A?B:null)}</svg>
+  ${A?`<div class="leg"><span><i style="background:#9a99b8"></i>Départ</span><span><i style="background:#f58021"></i>Fin du stage</span></div>`:""}
+  <div class="fams">${fams.map(f=>{const idx=NQ.map((q,i)=>q[0]===f?i:-1).filter(i=>i>=0);return `<div><span>${esc(f)}</span><b>${nFr(nMoy(idx.map(i=>B[i])))}</b> / 10</div>`}).join("")}</div></div>`;
+  if(A)h+=`<div class="card"><h3 style="font-size:19px">Tes plus grosses progressions</h3><ul class="top3">${d.length?d.map(x=>`<li><span>${esc(x.c)} : ${x.a} → ${x.b}</span><em>+${x.d}</em></li>`).join(""):"<li>Pas de progression notée cette fois.</li>"}</ul></div>`;
+  if(!fin)h+=`<div class="card annonce"><b>Rendez-vous dimanche à 21h</b>Ton bilan final s'ouvrira après les matchs. Tu verras alors ta progression.<span style="display:block;margin-top:8px">Ouverture dans <b class="tnum" id="nvcd" style="display:inline;font-size:inherit">${chrono(NIV_FINAL-nNow())}</b></span></div>`;
+  if(fin)h+=`<div class="card"><h3 style="font-size:19px">Partage ta progression</h3><p class="lead" style="font-size:14px">Ton image souvenir est prête à publier.</p><div class="soc">${[["instagram","Instagram"],["tiktok","TikTok"],["snapchat","Snapchat"],["whatsapp","WhatsApp"],["facebook","Facebook"]].map(([k,l])=>`<button data-net="${k}"><img src="icons/${k}.png" alt="" width="32" height="32">${l}</button>`).join("")}</div><p class="nnote" id="nsoc" hidden></p></div>`;
+  h+=`<button class="btn" data-nact="img">Mon image souvenir</button>`;
+  if(NV.img)h+=`<div class="card" id="nimg" style="margin-top:12px"><h3 style="font-size:19px">Ton image souvenir</h3><p class="lead" style="font-size:14px">Appuie longuement sur l'image pour l'enregistrer, ou utilise le bouton.</p><img src="${NV.img}" alt="Ton bilan de niveau, stage Barcelone 2026" style="width:100%;border-radius:14px;margin-top:10px;display:block"><button class="btn or" data-nact="share">Enregistrer ou partager</button><p class="nnote" id="nshare" hidden></p></div>`;
+  if(NV.note)h+=`<p class="nnote">${esc(NV.note)}</p>`;
+  return h+chg;
+}
+function nRender(){const b=document.getElementById("nvbox");if(!b)return;b.innerHTML=nView();if(NV.step==="q")nProg()}
+function nOpen(){
+  if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&(!orga||L.nom==="Test")){nLogin(L.nom,L.code,true);return}}
+  nRender();
+}
+function nivCard(){
+  const t=new Date(),L=nivLocal();let ti="",tx="",bt="";
+  if(t<NIV_DEP_FIN&&!L.depart){ti="Évalue ton niveau de départ";tx="12 questions, 3 minutes, avant le premier entraînement. Tu referas le même bilan dimanche soir pour voir ta progression.";bt="Évaluer mon niveau"}
+  else if(t>=NIV_FINAL&&!L.final){ti="C'est l'heure de ton bilan final !";tx="Réponds aux 12 mêmes questions et découvre ta progression.";bt="Faire mon bilan final"}
+  else return "";
+  return `<div class="card annonce"><div class="nivc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><div><b>${ti}</b>${tx}</div></div><p style="margin:12px 0 0"><a class="btn or" href="#scores" data-niv>${bt}</a></p></div>`;
+}
+/* image souvenir 1080 × 1920 */
+function nWrap(ctx,t,x,y,max,lh){const w=t.split(" ");let line="";for(const word of w){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);line=word;y+=lh}else line=test}ctx.fillText(line,x,y)}
+async function nImage(){
+  try{await document.fonts.ready}catch(e){}
+  const fin=NV.phase==="final",a=fin&&NV.rec.depart?NV.rec.depart:null,b=NV.cur,W=1080,H=1920;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1a17a0");g.addColorStop(.55,"#07056e");g.addColorStop(1,"#04033f");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const logo=new Image();logo.src="logo.png";try{await logo.decode();const lw=300,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(logo,(W-lw)/2,110,lw,lh)}catch(e){}
+  x.textAlign="center";x.fillStyle="#ffb27a";x.font="600 40px Inter, sans-serif";x.fillText("STAGE BARCELONE 2026",W/2,430);
+  x.fillStyle="#fff";x.font="800 84px Archivo, sans-serif";x.fillText(NV.nom,W/2,530);
+  x.font="500 40px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.8)";x.fillText(a?"Mon évolution pendant le stage":fin?"Mon niveau en fin de stage":"Mon niveau de départ",W/2,595);
+  if(a){x.font="800 150px Archivo, sans-serif";x.fillStyle="rgba(255,255,255,.55)";x.fillText(nFr(nMoy(a)),W/2-230,780);x.fillStyle="#fff";x.fillText(nFr(nMoy(b)),W/2+230,780);x.font="800 90px Archivo, sans-serif";x.fillStyle="#f58021";x.fillText("→",W/2,765);
+    x.font="500 34px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.7)";x.fillText("départ",W/2-230,835);x.fillText("fin du stage",W/2+230,835);
+    const gain=Math.round((nMoy(b)-nMoy(a))*10)/10,gt=(gain>=0?"+":"")+nFr(gain)+" point"+(Math.abs(gain)>=2?"s":"");x.font="700 44px Inter, sans-serif";const gw=x.measureText(gt).width+80;x.fillStyle="#f58021";x.beginPath();x.roundRect(W/2-gw/2,875,gw,78,39);x.fill();x.fillStyle="#fff";x.fillText(gt,W/2,929)}
+  else{x.font="800 190px Archivo, sans-serif";x.fillStyle="#fff";x.fillText(nFr(nMoy(b)),W/2,820);x.font="500 44px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.7)";x.fillText("sur 10",W/2,890)}
+  const cx=W/2,cy=1320,R=245,N=12,ang=i=>-Math.PI/2+i*2*Math.PI/N,pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];
+  x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;[2,4,6,8,10].forEach(l=>{x.beginPath();NQ.forEach((_,i)=>{const[p,q]=pt(i,l);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath();x.stroke()});
+  NQ.forEach((_,i)=>{const[p,q]=pt(i,10);x.beginPath();x.moveTo(cx,cy);x.lineTo(p,q);x.stroke()});
+  const poly=(arr,fill,stroke,w)=>{x.beginPath();arr.forEach((v,i)=>{const[p,q]=pt(i,v);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=w;x.lineJoin="round";x.stroke()};
+  if(a){poly(a,"rgba(255,255,255,.14)","rgba(255,255,255,.55)",4);poly(b,"rgba(245,128,33,.35)","#f58021",7)}else poly(b,"rgba(245,128,33,.35)","#f58021",7);
+  x.fillStyle="rgba(255,255,255,.85)";x.font="500 30px Inter, sans-serif";NQ.forEach((q,i)=>{const[p,qq]=pt(i,11.9);x.textAlign=Math.abs(p-cx)<10?"center":p>cx?"left":"right";x.fillText(q[1],p,qq+10)});
+  x.textAlign="center";
+  if(a){const d=nTop(a,b);x.font="600 36px Inter, sans-serif";x.fillStyle="#ffb27a";x.fillText("MES PLUS GROSSES PROGRESSIONS",W/2,1680);
+    x.font="500 40px Inter, sans-serif";x.fillStyle="#fff";nWrap(x,d.map(u=>u.c+" +"+u.d).join("   ·   ")||"Toujours plus fort !",W/2,1745,960,52)}
+  else if(!fin){x.font="500 40px Inter, sans-serif";x.fillStyle="#fff";nWrap(x,"Rendez-vous à la fin du stage pour voir ma progression !",W/2,1700,900,54)}
+  x.font="600 34px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.6)";x.fillText("daoudpadel.com",W/2,1860);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+async function nMakeImg(){NV.blob=await nImage();if(!NV.blob)return false;NV.img=URL.createObjectURL(NV.blob);nRender();return true}
+const nTexte=()=>{const a=NV.rec.depart;if(!a)return "Mon bilan au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com";const g=Math.round((nMoy(NV.cur)-nMoy(a))*10)/10;return `J'ai progressé de ${g>=0?"+":""}${nFr(g)} point au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com`};
+const NRES={instagram:"Instagram",tiktok:"TikTok",snapchat:"Snapchat",whatsapp:"WhatsApp",facebook:"Facebook"};
+document.addEventListener("input",e=>{
+  if(e.target.id==="nvcode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);NV.code=e.target.value;return}
+  const r=e.target.closest("input[data-ni]");if(!r)return;
+  const i=+r.dataset.ni,v=+r.value;NV.cur[i]=v;$("#nv"+i).textContent=v;$("#nr"+i).textContent=nrep(v);$("#nq"+i).classList.add("ok");nProg();
+});
+document.addEventListener("change",e=>{if(e.target.id==="nvnom")NV.nom=e.target.value});
+document.addEventListener("pointerdown",e=>{const r=e.target.closest("input[data-ni]");if(r&&NV.cur[+r.dataset.ni]===null)setTimeout(()=>r.dispatchEvent(new Event("input",{bubbles:true})),0)});
+document.addEventListener("click",async e=>{
+  const sm=e.target.closest("[data-sim]");
+  if(sm){NV.sim=sm.dataset.sim||null;if(NV.nom&&NV.step!=="id")nDecide();nRender();return}
+  const net=e.target.closest("[data-net]");
+  if(net){const k=net.dataset.net,m=$("#nsoc");m.hidden=true;
+    if(!NV.blob)await nMakeImg();
+    const f=NV.blob?new File([NV.blob],"bilan-padel-barcelone-2026.png",{type:"image/png"}):null;
+    try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:nTexte()});return}}catch(err){if(err&&err.name==="AbortError")return}
+    if(k==="whatsapp"){window.open("https://wa.me/?text="+encodeURIComponent(nTexte()),"_blank");return}
+    if(k==="facebook"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://www.daoudpadel.com"),"_blank");return}
+    const m2=$("#nsoc");m2.textContent=`Enregistre ton image souvenir (appui long sur l'image), puis publie-la depuis l'appli ${NRES[k]}.`;m2.hidden=false;
+    const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const b=e.target.closest("[data-nact]");if(!b)return;
+  const a=b.dataset.nact;
+  if(a==="login"){const nom=$("#nvnom").value,code=$("#nvcode").value;NV.nom=nom;NV.code=code;
+    if(!nom){NV.msg="Choisis ton prénom.";nRender();return}
+    if(!/^\d{4}$/.test(code)){NV.msg="Ton code doit avoir 4 chiffres.";nRender();return}
+    nLogin(nom,code,false);return}
+  if(a==="start"){NV.cur=Array(12).fill(null);NV.step="q";nRender();window.scrollTo(0,0);return}
+  if(a==="finish"){if(NV.cur.every(v=>v!==null))nFinish();return}
+  if(a==="img"){if(await nMakeImg()){const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  if(a==="share"){if(!NV.blob)return;const f=new File([NV.blob],"bilan-padel-barcelone-2026.png",{type:"image/png"});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mon bilan padel – Stage Barcelone 2026"});return}}catch(err){if(err&&err.name==="AbortError")return}
+    try{const l=document.createElement("a");l.href=NV.img;l.download=f.name;document.body.appendChild(l);l.click();l.remove()}catch(err){}
+    const m=$("#nshare");m.textContent="Si rien ne s'est passé, appuie longuement sur l'image pour l'enregistrer.";m.hidden=false;return}
+  if(a==="out"){store.set("niv","{}");Object.assign(NV,{step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null});nRender();today();window.scrollTo(0,0);return}
+  if(a==="pop"){nivPop(true);return}
+  if(a==="wipe"){try{await nApi({a:"del",nom:"Test"})}catch(err){}if(nivLocal().nom==="Test")store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:"Test",code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null});nRender();return}
+});
 function show(){
   const t=(location.hash||"#today").slice(1);
   const id=TABS.some(x=>x[0]===t)?t:"today";
@@ -525,6 +777,8 @@ $("#maj").textContent=MAJ;
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-j]");if(c){jour=c.dataset.j;render();return}
   const m=e.target.closest("[data-mine]");if(m){mine=mine===m.dataset.mine?null:m.dataset.mine;store.set("monGroupe",mine||"");render();return}
+  const ss=e.target.closest("[data-ss]");if(ss){ssub=ss.dataset.ss;scores();return}
+  const nl=e.target.closest("[data-niv]");if(nl){ssub="niveau";scores();if(location.hash==="#scores")window.scrollTo(0,0);return}
   const sb=e.target.closest("[data-sub]");if(sb){sub=sb.dataset.sub;groupes();return}
   const g=e.target.closest("[data-g]");if(g){open=open===g.dataset.g?null:g.dataset.g;groupes();if(open){const el=document.getElementById("g-"+open.replace(/\s/g,""));el&&el.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
 });
@@ -570,6 +824,18 @@ if(!document.body.classList.contains("locked"))regles();
 /* accès organisateur : 5 touches rapides sur le logo (rien n'est enregistré) */
 let taps=0,tapT=0;
 $(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0)}});
+/* ---- pop-up du bilan final (une seule fois, à la première ouverture après dimanche 21h) ---- */
+function nivPop(force){
+  if(!force&&(orga||document.body.classList.contains("locked")||!rulesOK||new Date()<NIV_FINAL||nivLocal().final||store.get("nivPop")==="1"))return;
+  if(!$("#nivpop").hidden)return;
+  $("#nivpop").hidden=false;document.body.classList.add("rlock");if(!force)store.set("nivPop","1");
+}
+const npClose=()=>{$("#nivpop").hidden=true;document.body.classList.remove("rlock")};
+$("#npno").addEventListener("click",npClose);
+$("#npgo").addEventListener("click",()=>{npClose();ssub="niveau";scores();if(location.hash==="#scores"){show();window.scrollTo(0,0)}else location.hash="#scores"});
+$("#rgo").addEventListener("click",()=>setTimeout(nivPop,400));
+nivPop();setInterval(()=>nivPop(),10000);
+nSync();
 }
 </script>
 </body>
