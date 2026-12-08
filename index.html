@@ -299,7 +299,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 12h25";
+const MAJ = "8 déc. 2026, 12h30";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Sabri"],["Badr"],["Kaïs"]]},
@@ -575,6 +575,7 @@ const NQ=[
 ];
 const NREP={0:"Je ne sais pas le faire",2:"J'essaie, mais ça rate souvent",4:"Ça passe à l'entraînement, quand la balle est facile",6:"Ça passe en match, sans pression",8:"Ça passe en match, même sous pression",10:"Je le maîtrise et je choisis comment le jouer"};
 const nrep=n=>n%2===0?NREP[n]:"Entre « "+NREP[n-1]+" » et « "+NREP[n+1]+" »";
+const NTESTS=["Djessim test","Smaail test"];
 let ssub="classement";
 const NV={step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,sim:null,busy:false,tried:false};
 const nivLocal=()=>{try{return JSON.parse(store.get("niv")||"{}")||{}}catch(e){return {}}};
@@ -649,10 +650,10 @@ function nQuestions(){
 function nProg(){const n=NV.cur.filter(v=>v!==null).length,b=$("#npb");if(!b)return;b.style.width=(n/12*100)+"%";$("#npt").textContent=n+" / 12";$("#nfin").disabled=n<12}
 function nView(){
   let h="";
-  if(orga)h+=`<div class="card nvorga"><span class="tag">Mode organisateur</span><p>Tes essais sont enregistrés sous le nom « Test », sans toucher aux stagiaires. Simule le moment :</p><div class="seg3">${[["","Maintenant"],["depart","Vendredi matin"],["final","Dimanche 21h"]].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${(NV.sim||"")===k}">${l}</button>`).join("")}</div><div class="links" style="margin-top:10px"><button class="btn ghost" data-nact="pop">Voir la pop-up</button><button class="btn ghost" data-nact="wipe">Effacer le test</button></div></div>`;
+  if(orga)h+=`<div class="card nvorga"><span class="tag">Mode organisateur</span><p>Tes essais sont enregistrés sous « Djessim test » ou « Smaail test », sans toucher aux stagiaires. Simule le moment :</p><div class="seg3">${[["","Maintenant"],["depart","Vendredi matin"],["final","Dimanche 21h"]].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${(NV.sim||"")===k}">${l}</button>`).join("")}</div><div class="links" style="margin-top:10px"><button class="btn ghost" data-nact="pop">Voir la pop-up</button><button class="btn ghost" data-nact="wipe">Effacer le test</button></div></div>`;
   const chg=`<button class="btn ghost" data-nact="out">Changer de prénom</button>`;
   if(NV.step==="id"){
-    const noms=orga?["Test"]:JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
+    const noms=orga?NTESTS:JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
     return h+`<div class="card"><h3 class="nvh">Évalue ton niveau</h3><p class="lead">12 questions, 2 à 3 minutes. Tu les fais au début du stage, puis à la fin, pour mesurer ta progression.</p>${NPRIV}
     <label class="f" for="nvnom">Ton prénom</label><select id="nvnom"><option value="">Choisis ton prénom</option>${noms.map(n=>`<option${n===NV.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
     <label class="f" for="nvcode">Ton code à 4 chiffres</label><input id="nvcode" type="text" inputmode="numeric" maxlength="4" placeholder="Par exemple 1234" autocomplete="off" value="${esc(NV.code)}">
@@ -688,7 +689,7 @@ function nView(){
 }
 function nRender(){const b=document.getElementById("nvbox");if(!b)return;b.innerHTML=nView();if(NV.step==="q")nProg();if(NV.step==="r"&&!NV.blob&&!NV.prep){NV.prep=true;nMakeImg().finally(()=>{NV.prep=false})}}
 function nOpen(){
-  if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&(!orga||L.nom==="Test")){nLogin(L.nom,L.code,true);return}}
+  if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&(!orga||NTESTS.includes(L.nom))){nLogin(L.nom,L.code,true);return}}
   nRender();
 }
 function nivCard(){
@@ -764,7 +765,7 @@ document.addEventListener("click",async e=>{
     m.textContent="Appuie longuement sur l'image, puis choisis « Enregistrer » ou « Télécharger l'image ».";m.hidden=false;return}
   if(a==="out"){store.set("niv","{}");Object.assign(NV,{step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();today();window.scrollTo(0,0);return}
   if(a==="pop"){nivPop(true);return}
-  if(a==="wipe"){try{await nApi({a:"del",nom:"Test"})}catch(err){}if(nivLocal().nom==="Test")store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:"Test",code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();return}
+  if(a==="wipe"){const tn=NTESTS.includes(NV.nom)?NV.nom:NTESTS.includes(nivLocal().nom)?nivLocal().nom:"";if(!tn){NV.msg="Choisis d'abord le prénom de test à effacer.";NV.step="id";nRender();return}try{await nApi({a:"del",nom:tn})}catch(err){}if(nivLocal().nom===tn)store.set("niv","{}");store.set("nivPop","");Object.assign(NV,{step:"id",nom:tn,code:"",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,vue:false});nRender();return}
 });
 function show(){
   const t=(location.hash||"#today").slice(1);

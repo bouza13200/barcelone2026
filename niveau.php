@@ -3,7 +3,8 @@
 // Les réponses sont dans data/niveau.json, jamais servi au public. Seuls le joueur et les coachs y ont accès.
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
-const JOUEURS = ['Hichem','Djamel','Walid','Hocine','Jad','Sabri','Badr','Kaïs','Bastien','Amine','Hafid','Dahou','Kemel','Yassine','Billel','Nel','Test'];
+const JOUEURS = ['Hichem','Djamel','Walid','Hocine','Jad','Sabri','Badr','Kaïs','Bastien','Amine','Hafid','Dahou','Kemel','Yassine','Billel','Nel','Djessim test','Smaail test'];
+const TESTS = ['Djessim test','Smaail test'];
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
 $tz = new DateTimeZone('Europe/Paris');
 $now = new DateTime('now', $tz);
@@ -21,8 +22,8 @@ if (!$h) fail(500, 'Enregistrement impossible');
 flock($h, LOCK_EX);
 $db = json_decode(stream_get_contents($h), true) ?: [];
 $put = function ($db) use ($h) { ftruncate($h, 0); rewind($h); fwrite($h, json_encode($db, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)); fflush($h); };
-// le joueur « Test » (organisateur) peut être effacé à tout moment
-if ($a === 'del') { if ($nom !== 'Test') fail(403, 'Non autorisé'); unset($db[$nom]); $put($db); echo '{"ok":1}'; exit; }
+// les joueurs de test (organisateurs) peut être effacé à tout moment
+if ($a === 'del') { if (!in_array($nom, TESTS, true)) fail(403, 'Non autorisé'); unset($db[$nom]); $put($db); echo '{"ok":1}'; exit; }
 if (!preg_match('/^\d{4}$/', $code)) fail(400, 'Le code doit avoir 4 chiffres');
 $r = $db[$nom] ?? ['code' => null, 'err' => 0, 'depart' => null, 'final' => null];
 if ($r['code']) {
@@ -36,7 +37,7 @@ if ($a === 'save') {
   $v = json_decode($_POST['v'] ?? '', true);
   if (!is_array($v) || count($v) !== 12) fail(400, 'Données invalides');
   foreach ($v as $x) if (!is_int($x) || $x < 0 || $x > 10) fail(400, 'Données invalides');
-  if ($nom !== 'Test') {
+  if (!in_array($nom, TESTS, true)) {
     if ($ph === 'depart' && ($now < $OUV || $now >= $DEPFIN)) fail(409, 'Le bilan de départ est fermé : il n\'a pas pu être envoyé aux coachs.');
     if ($ph === 'final' && $now < $FINAL) fail(409, 'Le bilan final n\'est pas encore ouvert.');
     if ($r[$ph]) fail(409, 'Ce bilan était déjà enregistré.');
