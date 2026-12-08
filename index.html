@@ -207,8 +207,16 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 #rgo{justify-content:center;width:100%}#rgo:disabled{opacity:.4;cursor:not-allowed}
 .upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .upd[hidden]{display:none}
+/* ---- fenêtres : place de la finale, restaurants ---- */
+#sheet[hidden]{display:none}#sheet .rbox{max-width:460px}#sheet .sbody{padding:4px 20px 16px;overflow:auto}
+#sheet .sbody p{color:var(--mut);margin:0 0 10px}#sheet label{display:block;font-weight:600;margin:12px 0 6px}
+#sheet select,#sheet input{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#sheet .btn{display:flex;width:100%;justify-content:center;min-height:52px;margin-top:14px;font-size:16px}
+#sheet .serr{color:#c92a2a;font-weight:600;margin:12px 0 0}
+.resto{padding:14px 0;border-top:1px solid var(--line)}.resto:first-child{border-top:0;padding-top:4px}.resto .tag{display:block}.resto h3{font-size:18px;margin:2px 0 2px}.resto p{font-size:14px;margin:0!important}.resto .btn{min-height:44px!important;margin-top:10px!important;font-size:15px!important}
+.ticket{display:flex;gap:12px;align-items:center}.ticket svg{flex:none;color:var(--acc)}
 /* ---- Mon niveau ---- */
-#rules,#nivpop{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#rules,#nivpop,#sheet{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #nivpop[hidden]{display:none}#nivpop .rbox{max-width:440px}#nivpop .rtxt{padding:4px 20px 14px;margin:0;color:var(--mut)}#nivpop .btn{justify-content:center}
 .nv .nvh{font-size:24px}.nv .lead{color:var(--mut);margin:6px 0 0}.nv .lead.sm{font-size:13px}
 .nv label.f{display:block;font-weight:600;margin:14px 0 6px}
@@ -262,6 +270,13 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
     <div class="rfoot"><button class="btn or" id="npgo">Découvrir ma progression</button><button class="btn ghost" id="npno">Plus tard</button></div>
   </div>
 </div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht" hidden>
+  <div class="rbox">
+    <div class="rhead"><span class="tag" id="shtag"></span><h2 id="sht"></h2></div>
+    <div class="sbody" id="shb"></div>
+    <div class="rfoot"><button class="btn ghost" id="shx">Fermer</button></div>
+  </div>
+</div>
 <div id="gate" role="dialog" aria-label="Ouverture de l'appli">
   <svg class="gcourt" viewBox="0 0 200 100" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="192" height="92" rx="2"/><line x1="100" y1="4" x2="100" y2="96" stroke-width="3"/><line x1="40" y1="4" x2="40" y2="96"/><line x1="160" y1="4" x2="160" y2="96"/><line x1="40" y1="50" x2="160" y2="50"/></svg>
   <div class="gin">
@@ -299,7 +314,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "8 déc. 2026, 15h20";
+const MAJ = "8 déc. 2026, 17h05";
 const GROUPES = [
   {n:"Groupe 1", c:"#e8590c", membres:[["Hichem"],["Djamel"],["Walid"],["Hocine"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Jad"],["Badr"],["Kaïs"]]},
@@ -334,13 +349,13 @@ const VOL_NOTE = "Se présenter à l'aéroport 2 heures avant le vol.";
 const JOURS = [
   {id:"j1", court:"Ven. 11", long:"Vendredi 11 décembre",
    annonce:{t:"Bienvenue à Barcelone !", d:"Premiers entraînements cet après-midi au Vila Padel Indoor Club."},
-   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""]]},
+   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:0"]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Saluka Restaurant & Lounge · pour partager un bon moment et débriefer la journée","resto:1"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Habib's Village · pour partager un bon moment et débriefer la journée","resto:2"]]},
   {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
    annonce:null,
    prog:[]}
@@ -385,6 +400,9 @@ const INFOS = {
   club:["Vila Padel Indoor Club","Entraînements","https://maps.app.goo.gl/KMJaS8Z1JXx61kD97"],
   distance:"5 min à pied · 400 m",
   contacts:[["Smaail","Coordinateur","+33 6 17 39 93 33","33617399333"],["Djessim","Responsable padel","+33 7 68 38 61 58","33768386158"]],
+  restos:[["Vendredi soir","Steak House Barcelona","Carrer de Mallorca, 266 · Eixample","https://maps.app.goo.gl/3Db4vDnRFi7dDq1P6"],
+           ["Samedi soir","Saluka Restaurant & Lounge","Arenas de Barcelona, 5e étage · Gran Via de les Corts Catalanes, 373","https://maps.app.goo.gl/LRUB7WuWkq2aHsi17"],
+           ["Dimanche soir","Habib's Village","Carrer de l'Arquitecte Sert, 17-19 · Sant Martí","https://maps.app.goo.gl/KyAnJwERYUd5RAqv9"]],
   masters:["Premier Padel Finals – Palau Sant Jordi","Demi-finales (samedi) et finales (dimanche)","https://maps.app.goo.gl/4Myf6f2VTTbpQXRp7"],
   site:"https://www.daoudpadel.com",
   insta:["@djessimcoachpadel","https://www.instagram.com/djessimcoachpadel/"],
@@ -428,11 +446,11 @@ function today(){
   const j=JOURS.find(x=>x.id===jour);
   if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${nivCard()}${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
   $("#today").innerHTML=`<h2>${esc(j.long)}</h2>
-  ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p></div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
+  ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p>${jour==="j3"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet">Récupère ta place pour la finale →</a></p>`:""}</div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
   ${nivCard()}
   ${vols()}
   ${duo()}
-  ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:""}</div></li>`).join("")}</ul></div>`:""}
+  ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:lk==="billet"?`<a class="tlink" href="#" data-sheet="billet">Récupère ta place →</a>`:lk&&lk.startsWith("resto:")?`<a class="tlink" href="${esc(INFOS.restos[+lk.slice(6)][3])}" target="_blank" rel="noopener">Itinéraire du restaurant →</a>`:""}</div></li>`).join("")}</ul></div>`:""}
   ${COACH[jour]?`<div class="card coach"><span class="tag">Le conseil du coach</span><p>${esc(COACH[jour])}</p><span class="tag">Djessim</span></div>`:""}
   ${photos()}
   <div class="links"><a class="btn or" href="#planning">Voir le planning</a><a class="btn or" href="#groupes">Voir les groupes</a><a class="btn ghost" href="${esc(INFOS.club[2])}" target="_blank" rel="noopener">Itinéraire vers ${esc(INFOS.club[0])}</a></div>`;
@@ -547,7 +565,9 @@ function infos(){
   $("#infos").innerHTML=`<h2>Infos pratiques</h2>
   <div class="card regles"><span class="tag">À lire avant de partir</span><h3>Les règles du stage</h3><p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol>${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p></div>
   ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card"><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0&&INFOS.hotelInfo.adresse?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
-  <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
+  <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p><a class="tlink" href="#" data-sheet="billet">Récupère ta place pour la finale →</a></div></div>
+  <div class="card annonce"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Chaque soir à 22h30, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Traducteur</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Pour toutes les autres phrases.</p><a class="btn or" href="https://translate.google.com/?sl=fr&amp;tl=es&amp;op=translate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.6-3.4 6.4-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>Ouvrir Google Traduction</a></div>
@@ -556,6 +576,46 @@ function infos(){
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Contacts</h3>${INFOS.contacts.map(([n,r,t,w])=>`<div class="contact"><div><b>${esc(n)}</b><div class="tag" style="display:block">${esc(r)}</div><div class="num">${esc(t)}</div></div><a class="btn wa" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>`).join("")}<div class="contact"><div><b>Urgences</b><div class="tag">Numéro européen, gratuit</div><div class="tag" style="margin-top:2px">À composer directement sur le téléphone</div></div><span class="sos">112</span></div></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">À ne pas oublier</h3><ul style="margin:0;padding-left:20px">${INFOS.rappels.map(r=>Array.isArray(r)?`<li class="hi ${r[2]||""}"><img src="masters.jpg" alt="" width="40" height="40"><span><b>${esc(r[0])}</b>${esc(r[1])}</span></li>`:`<li>${esc(r)}</li>`).join("")}</ul></div>`;
 }
+/* ================= FENÊTRES : place de la finale, restaurants ================= */
+const IC_TICKET=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`;
+const BILLET_NOMS=["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Billel","Nel"];
+const B={msg:"",busy:false};
+const bLocal=()=>{try{return JSON.parse(store.get("billet")||"{}")||{}}catch(e){return {}}};
+function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
+function sheetClose(){$("#sheet").hidden=true;document.body.classList.remove("rlock")}
+function billetVue(){
+  const L=bLocal();
+  if(L.url)return `<p>Ta place est prête, ${esc(L.nom)} !</p><a class="btn or" href="${esc(L.url)}" download>Télécharger ma place (PDF)</a><p style="margin:12px 0 0;font-size:14px">Garde-la sur ton téléphone : elle te sera demandée à l'entrée du Palau Sant Jordi.</p><button class="btn ghost" data-bact="out">Ce n'est pas moi</button>`;
+  return `<p>Choisis ton prénom et tape le code reçu sur WhatsApp. Ce code est personnel : personne d'autre ne peut récupérer ta place.</p>
+  <label for="bnom">Ton prénom</label><select id="bnom"><option value="">Choisis ton prénom</option>${BILLET_NOMS.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option${n===B.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
+  <label for="bcode">Ton code</label><input id="bcode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Le code reçu sur WhatsApp" value="${esc(B.code||"")}">
+  ${B.msg?`<p class="serr" role="alert">${esc(B.msg)}</p>`:""}
+  <button class="btn or" data-bact="get"${B.busy?" disabled":""}>${B.busy?"Un instant…":"Récupérer ma place"}</button>`;
+}
+const billetOpen=()=>sheetOpen("Finale du Masters · dimanche 15h","Récupère ta place",billetVue());
+const billetMaj=()=>{$("#shb").innerHTML=billetVue()};
+function restosOpen(){
+  sheetOpen("Chaque soir à 22h30","Nos restaurants",`<p>On se retrouve au resto pour partager un bon moment et débriefer la journée.</p>${INFOS.restos.map(([j,n,a,u])=>`<div class="resto"><span class="tag">${esc(j)}</span><h3>${esc(n)}</h3><p>${esc(a)}</p><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></div>`).join("")}`);
+}
+$("#shx").addEventListener("click",sheetClose);
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")sheetClose()});
+document.addEventListener("click",async e=>{
+  const o=e.target.closest("[data-sheet]");
+  if(o){e.preventDefault();o.dataset.sheet==="billet"?billetOpen():restosOpen();return}
+  const b=e.target.closest("[data-bact]");if(!b)return;
+  if(b.dataset.bact==="out"){store.set("billet","{}");B.msg="";billetMaj();return}
+  B.nom=$("#bnom").value;B.code=$("#bcode").value.trim();
+  if(!B.nom){B.msg="Choisis ton prénom.";billetMaj();return}
+  if(!B.code){B.msg="Tape ton code.";billetMaj();return}
+  B.busy=true;B.msg="";billetMaj();
+  try{
+    const r=await fetch("billet.php",{method:"POST",body:new URLSearchParams({nom:B.nom,code:B.code}),cache:"no-store"});
+    let j={};try{j=await r.json()}catch(err){}
+    if(!r.ok||!j.url)B.msg=j.err||"Impossible de récupérer ta place pour le moment. Vérifie ta connexion et réessaie.";
+    else{store.set("billet",JSON.stringify({nom:B.nom,url:j.url}));B.code=""}
+  }catch(err){B.msg="Pas de connexion. Réessaie dans un instant."}
+  B.busy=false;billetMaj();
+});
 /* ================= MON NIVEAU : bilan de départ, puis bilan final ================= */
 const NIV_DEP_FIN=HP(2026,11,11,14,30); /* le bilan de départ ferme au 1er rendez-vous */
 const NIV_FINAL=HP(2026,11,13,21,0);    /* le bilan final ouvre dimanche à 21h, après les matchs */

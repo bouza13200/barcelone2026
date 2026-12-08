@@ -1,0 +1,31 @@
+<?php
+// Récupération d'une place : POST nom + code -> lien de téléchargement ; GET d=<jeton> -> le PDF.
+require __DIR__ . '/billets-lib.php';
+header('Cache-Control: no-store');
+if (isset($_GET['d'])) {
+  $t = $_GET['d'];
+  if (!preg_match('/^[a-f0-9]{32}$/', $t)) { http_response_code(404); exit('Lien invalide'); }
+  $h = b_ouvrir(); $db = b_lire($h); flock($h, LOCK_UN); fclose($h);
+  foreach ($db as $nom => $r) {
+    if (($r['jeton'] ?? '') === $t && !empty($r['fichier'])) {
+      $f = b_dir() . '/' . basename($r['fichier']);
+      if (!is_file($f)) break;
+      header('Content-Type: application/pdf');
+      header('Content-Length: ' . filesize($f));
+      header('Content-Disposition: attachment; filename="place-finale-' . b_slug($nom) . '.pdf"');
+      readfile($f); exit;
+    }
+  }
+  http_response_code(404); exit('Place introuvable');
+}
+header('Content-Type: application/json; charset=utf-8');
+function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
+$nom = $_POST['nom'] ?? ''; $code = trim($_POST['code'] ?? '');
+if (!in_array($nom, BILLETS_NOMS, true)) fail(400, 'Choisis ton prénom.');
+if ($code === '') fail(400, 'Entre ton code.');
+$h = b_ouvrir(); $db = b_lire($h); $r = $db[$nom] ?? null;
+if (!$r || empty($r['fichier']) || empty($r['code'])) fail(404, 'Ta place n\'est pas encore disponible. Réessaie un peu plus tard.');
+if (($r['err'] ?? 0) >= 10) fail(429, 'Trop d\'essais. Demande ton code à Smaïl ou à Djessim.');
+if (!hash_equals((string)$r['code'], $code)) { $db[$nom]['err'] = ($r['err'] ?? 0) + 1; b_ecrire($h, $db); fail(403, 'Code incorrect. Vérifie le code reçu sur WhatsApp.'); }
+if (!empty($r['err'])) { $db[$nom]['err'] = 0; b_ecrire($h, $db); }
+echo json_encode(['url' => 'billet.php?d=' . $r['jeton']]);
