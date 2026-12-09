@@ -145,6 +145,7 @@ li.hi.lite b{color:light-dark(#64003c,#f3c26b);font-size:16px}li.hi.lite img{opa
 .vols>h3{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--brand2);margin-bottom:4px}
 .arr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}.arr b{font-size:17px}
 .term{color:var(--ink)}.tlink{display:inline-block;margin-top:6px;padding:6px 0;color:var(--acc);font-weight:700;font-size:15px;text-decoration:none}
+.vwarn{display:flex;gap:10px;align-items:flex-start;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fff0f0;border:1.5px solid #ffc9c9;color:#c92a2a;font-weight:600;font-size:15px}.vwarn svg{flex:none;margin-top:1px}.vwarn b{color:#c92a2a}
 .vnote{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);font-weight:600;font-size:15px}
 .ctype{display:block;width:max-content;max-width:100%;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;margin-bottom:8px}
 .ctype.e{background:light-dark(#e8eefc,#1d2a66);color:var(--brand2)}
@@ -315,7 +316,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 19h40";
+const MAJ = "9 déc. 2026, 19h55";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -441,7 +442,7 @@ function days(){
 }
 function vols(){
   const V=VOLS[jour]||[];if(!V.length)return "";
-  return `<div class="card vols"><h3><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>${jour==="j1"?"Vols aller":"Vols retour"}</h3><ul class="sched">${V.map(([h,t,c,tm,u])=>`<li><time>${esc(h)}</time><div><h3>${esc(t)}</h3><p>${esc(c)}${tm?` · <b class="term">${esc(tm)}</b>`:""}</p>${u?`<a class="tlink" href="${esc(u)}" target="_blank" rel="noopener">Itinéraire vers le ${esc(tm)} →</a>`:""}</div></li>`).join("")}</ul><p class="vnote">${esc(VOL_NOTE)}</p>${jour==="j1"?`<div class="arr"><span class="tag" style="display:block">Dès l'arrivée à Barcelone</span><b>Direction l'hôtel : ${esc(INFOS.hotel[0])}</b><a class="btn" href="${esc(INFOS.hotel[2])}" target="_blank" rel="noopener">Itinéraire vers l'hôtel</a></div>`:""}</div>`;
+  return `<div class="card vols"><h3><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>${jour==="j1"?"Vols aller":"Vols retour"}</h3><ul class="sched">${V.map(([h,t,c,tm,u])=>`<li><time>${esc(h)}</time><div><h3>${esc(t)}</h3><p>${esc(c)}${tm?` · <b class="term">${esc(tm)}</b>`:""}</p>${u?`<a class="tlink" href="${esc(u)}" target="_blank" rel="noopener">Itinéraire vers le ${esc(tm)} →</a>`:""}</div></li>`).join("")}</ul><p class="vnote">${esc(VOL_NOTE)}</p><p class="vwarn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 1.5 21h21z" fill="#e03131" stroke="#e03131" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#fff"/></svg><span>N'oublie pas de faire ton <b>enregistrement en ligne</b> (check-in) avant le vol.</span></p>${jour==="j1"?`<div class="arr"><span class="tag" style="display:block">Dès l'arrivée à Barcelone</span><b>Direction l'hôtel : ${esc(INFOS.hotel[0])}</b><a class="btn" href="${esc(INFOS.hotel[2])}" target="_blank" rel="noopener">Itinéraire vers l'hôtel</a></div>`:""}</div>`;
 }
 function today(){
   const j=JOURS.find(x=>x.id===jour);
