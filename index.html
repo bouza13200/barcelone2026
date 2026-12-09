@@ -315,7 +315,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 19h50";
+const MAJ = "9 déc. 2026, 19h40";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -564,7 +564,7 @@ function scores(){
 }
 function infos(){
   $("#infos").innerHTML=`<h2>Infos pratiques</h2>
-  <div class="card regles"><span class="tag">À lire avant de partir</span><h3>Les règles du stage</h3><p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol>${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p><p style="font-size:12px;color:var(--mut);margin:10px 0 0">Pour ses statistiques, l'appli note la ville approximative de connexion de chaque téléphone, sans garder l'adresse IP ni aucune donnée personnelle.</p></div>
+  <div class="card regles"><span class="tag">À lire avant de partir</span><h3>Les règles du stage</h3><p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol>${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p></div>
   ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card mcard2">${i===0?`<img src="ibis.png" alt="ibis Hotels" width="56" height="56">`:`<img src="padel.png" alt="" width="56" height="56" style="border:1.5px solid var(--line)">`}<div><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0&&INFOS.hotelInfo.adresse?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
   <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
   <div class="card annonce" id="carte-place"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
@@ -871,7 +871,7 @@ let rulesOK=store.get("reglesOK")==="1";
 function regles(){
   if(rulesOK)return;
   const box=$("#rscroll");
-  box.innerHTML=`<p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol class="rl">${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p><p style="font-size:12px;color:var(--mut);margin:10px 0 0">Pour ses statistiques, l'appli note la ville approximative de connexion de chaque téléphone, sans garder l'adresse IP ni aucune donnée personnelle.</p>`;
+  box.innerHTML=`<p class="rint">Un stage réussi, c'est un groupe complet et à l'heure.</p><ol class="rl">${REGLES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ol><p class="rend">Par respect pour le groupe, merci à tous !</p>`;
   $("#rules").hidden=false;document.body.classList.add("rlock");box.scrollTop=0;
   const chk=()=>{if(box.scrollTop+box.clientHeight>=box.scrollHeight-8){$("#rok").disabled=false;$("#rhint").textContent="Merci d'avoir tout lu !"}};
   box.onscroll=chk;setTimeout(chk,50);
