@@ -316,7 +316,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 19h55";
+const MAJ = "9 déc. 2026, 21h55";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -357,7 +357,7 @@ const JOURS = [
    prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Saluka Restaurant & Lounge · pour partager un bon moment et débriefer la journée","resto:1"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finales du Masters","Place incluse dans le stage","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Habib's Village · pour partager un bon moment et débriefer la journée","resto:2"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Habib's Village · pour partager un bon moment et débriefer la journée","resto:2"]]},
   {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
    annonce:null,
    prog:[]}
@@ -643,7 +643,7 @@ const NREP={0:"Je ne sais pas le faire",2:"J'essaie, mais ça rate souvent",4:"�
 const nrep=n=>n%2===0?NREP[n]:"Entre « "+NREP[n-1]+" » et « "+NREP[n+1]+" »";
 const NTESTS=["Djessim test","Smaail test"];
 let ssub="classement";
-const NV={step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,sim:"depart",busy:false,tried:false};
+const NV={step:"id",nom:"",code:"",phase:"depart",cur:Array(12).fill(null),rec:{depart:null,final:null},msg:"",note:"",img:"",blob:null,sim:null,busy:false,tried:false};
 const nivLocal=()=>{try{return JSON.parse(store.get("niv")||"{}")||{}}catch(e){return {}}};
 const nivSave=L=>store.set("niv",JSON.stringify(L));
 const nNow=()=>orga&&NV.sim==="depart"?HP(2026,11,10,10,5):orga&&NV.sim==="final"?HP(2026,11,13,21,5):new Date();
@@ -716,10 +716,9 @@ function nQuestions(){
 function nProg(){const n=NV.cur.filter(v=>v!==null).length,b=$("#npb");if(!b)return;b.style.width=(n/12*100)+"%";$("#npt").textContent=n+" / 12";$("#nfin").disabled=n<12}
 function nView(){
   let h="";
-  if(orga)h+=`<div class="card nvorga"><span class="tag">Mode organisateur</span><p>Tes essais sont enregistrés sous « Djessim test » ou « Smaail test », sans toucher aux stagiaires. Choisis le test :</p><div class="seg3">${[["depart","Test départ · jeudi 10h"],["final","Test final · dimanche 21h"]].map(([k,l])=>`<button data-sim="${k}" aria-pressed="${(NV.sim||"")===k}">${l}</button>`).join("")}</div><div class="links" style="margin-top:10px"><button class="btn ghost" data-nact="pop">Voir la pop-up</button><button class="btn ghost" data-nact="wipe">Effacer le test</button></div></div>`;
   const chg=`<button class="btn ghost" data-nact="out">Changer de prénom</button>`;
   if(NV.step==="id"){
-    const noms=orga?NTESTS:JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
+    const noms=JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
     return h+`<div class="card"><h3 class="nvh">Évalue ton niveau</h3><p class="lead">12 questions, 2 à 3 minutes. Tu les fais au début du stage, puis à la fin, pour mesurer ta progression.</p>${NPRIV}
     <label class="f" for="nvnom">Ton prénom</label><select id="nvnom"><option value="">Choisis ton prénom</option>${noms.map(n=>`<option${n===NV.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
     <label class="f" for="nvcode">Ton code à 4 chiffres</label><input id="nvcode" type="text" inputmode="numeric" maxlength="4" placeholder="Par exemple 1234" autocomplete="off" value="${esc(NV.code)}">
@@ -755,7 +754,7 @@ function nView(){
 }
 function nRender(){const b=document.getElementById("nvbox");if(!b)return;b.innerHTML=nView();if(NV.step==="q")nProg();if(NV.step==="r"&&!NV.blob&&!NV.prep){NV.prep=true;nMakeImg().finally(()=>{NV.prep=false})}}
 function nOpen(){
-  if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&(!orga||NTESTS.includes(L.nom))){nLogin(L.nom,L.code,true);return}}
+  if(NV.step==="id"&&!NV.tried){NV.tried=true;const L=nivLocal();if(L.nom&&L.code&&true){nLogin(L.nom,L.code,true);return}}
   nRender();
 }
 function nivCard(){
