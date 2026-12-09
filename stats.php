@@ -32,5 +32,12 @@ $totR = []; foreach ($days as $s) $totR += $s['reglement'];
 <?php if ($s['onglets']): arsort($s['onglets']); ?><tr><td colspan="4" class="o">Onglets : <?= $esc(implode(' · ', array_map(fn($k, $n) => ($noms[$k] ?? $k) . ' ' . $n, array_keys($s['onglets']), $s['onglets']))) ?></td></tr><?php endif; ?>
 <?php endforeach; if (!$days): ?><tr><td colspan="4" class="o">Aucune visite enregistrée pour l'instant.</td></tr><?php endif; ?>
 </tbody></table>
-<p class="n">Visites = ouvertures de l'appli. Appareils = téléphones différents ce jour-là. Sans cookies ni données personnelles.</p>
+<?php $geo = json_decode(@file_get_contents(__DIR__ . '/data/geo.json') ?: '[]', true) ?: []; uasort($geo, fn($a, $b) => strcmp(array_key_last($b['jours'] ?? []) . ($b['vu'] ?? ''), array_key_last($a['jours'] ?? []) . ($a['vu'] ?? ''))); ?>
+<h2 style="font-size:19px;margin:22px 0 8px">D'où se connectent les appareils</h2>
+<table><thead><tr><th>Appareil</th><th style="text-align:left">Lieu (ville approximative)</th><th>Dernière visite</th></tr></thead><tbody>
+<?php $i = 0; foreach ($geo as $vid => $r): $i++; $lieux = []; foreach (array_reverse($r['jours'] ?? [], true) as $d => $l) { $dt = DateTime::createFromFormat('Y-m-d', $d); $lieux[] = $esc($l) . ' <span class="o">(' . $esc($dt ? $dt->format('d/m') : $d) . ')</span>'; } ?>
+<tr><td><?= $esc(($r['appareil'] ?? '') ?: 'Appareil') ?> <span class="o">n°<?= $i ?></span></td><td style="text-align:left"><?= implode('<br>', $lieux) ?></td><td><?= $esc($r['vu'] ?? '') ?></td></tr>
+<?php endforeach; if (!$geo): ?><tr><td colspan="3" class="o">Les lieux apparaîtront à partir des prochaines visites.</td></tr><?php endif; ?>
+</tbody></table>
+<p class="n">Visites = ouvertures de l'appli. Appareils = téléphones différents ce jour-là. Sans cookies. La ville est déduite de l'adresse IP une fois par jour et par appareil, puis l'adresse IP est oubliée ; sur réseau mobile, elle peut être à plusieurs dizaines de kilomètres. Les visites d'avant le 9 décembre au soir n'ont pas de lieu.</p>
 </main></body></html>
