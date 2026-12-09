@@ -24,12 +24,27 @@ $db = json_decode(stream_get_contents($h), true) ?: [];
 $put = function ($db) use ($h) { ftruncate($h, 0); rewind($h); fwrite($h, json_encode($db, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)); fflush($h); };
 // les joueurs de test (organisateurs) peut être effacé à tout moment
 if ($a === 'del') { if (!in_array($nom, TESTS, true)) fail(403, 'Non autorisé'); unset($db[$nom]); $put($db); echo '{"ok":1}'; exit; }
-if (!preg_match('/^\d{4}$/', $code)) fail(400, 'Le code doit avoir 4 chiffres');
+$norm = fn($x) => strtolower(preg_replace('/[^A-Za-z]/', '', iconv('UTF-8', 'ASCII//TRANSLIT', $x)));
+$code = trim($code);
 $r = $db[$nom] ?? ['code' => null, 'err' => 0, 'depart' => null, 'final' => null];
+if (($r['err'] ?? 0) >= 10) fail(429, 'Trop d\'essais. Demande à Djessim ou à Smaïl de réinitialiser ton code.');
 if ($r['code']) {
-  if (($r['err'] ?? 0) >= 10) fail(429, 'Trop d\'essais. Demande à Djessim ou à Smaïl de réinitialiser ton code.');
-  if (!password_verify($code, $r['code'])) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'Code incorrect pour ce prénom'); }
-  if (!empty($r['err'])) { $r['err'] = 0; $db[$nom] = $r; $put($db); }
+  // code personnel déjà choisi : le prénom ne suffit plus
+  if (!preg_match('/^\d{4}$/', $code) || !password_verify($code, $r['code'])) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'Code incorrect pour ce prénom.'); }
+} else {
+  // première connexion : le code est le prénom
+  if ($norm($code) === '' || $norm($code) !== $norm($nom)) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'La première fois, ton code est ton prénom.'); }
+}
+if (!empty($r['err'])) { $r['err'] = 0; $db[$nom] = $r; $put($db); }
+if ($a === 'setcode') {
+  $nv = $_POST['nouveau'] ?? '';
+  if (!preg_match('/^\d{4}$/', $nv)) fail(400, 'Ton nouveau code doit avoir 4 chiffres.');
+  $r['code'] = password_hash($nv, PASSWORD_DEFAULT); $r['err'] = 0; $db[$nom] = $r; $put($db);
+  echo '{"ok":1}'; exit;
+}
+if (!$r['code']) {
+  if ($a === 'save') fail(403, 'Choisis d\'abord ton code personnel.');
+  echo '{"nouveau":1,"depart":null,"final":null}'; exit;
 }
 if ($a === 'save') {
   $ph = $_POST['phase'] ?? '';
@@ -42,7 +57,6 @@ if ($a === 'save') {
     if ($ph === 'final' && $now < $FINAL) fail(409, 'Le bilan final n\'est pas encore ouvert.');
     if ($r[$ph]) fail(409, 'Ce bilan était déjà enregistré.');
   }
-  if (!$r['code']) $r['code'] = password_hash($code, PASSWORD_DEFAULT);
   $r[$ph] = ['v' => $v, 't' => $now->format('Y-m-d H:i')];
   $db[$nom] = $r; $put($db);
 }

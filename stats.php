@@ -19,7 +19,7 @@ foreach (glob(__DIR__ . '/data/*.log') ?: [] as $f) {
 }
 krsort($days);
 $esc = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
-$noms = ['today' => "Aujourd'hui", 'planning' => 'Planning', 'groupes' => 'Groupes', 'scores' => 'Scores', 'infos' => 'Infos'];
+$noms = ['today' => 'Planning', 'planning' => 'Entraînements', 'groupes' => 'Groupes', 'scores' => 'Scores', 'infos' => 'Infos'];
 $totU = []; foreach ($days as $s) $totU += $s['uniques'];
 $totR = []; foreach ($days as $s) $totR += $s['reglement'];
 ?><!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Statistiques – Barcelone 2026</title>

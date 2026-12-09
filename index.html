@@ -316,7 +316,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 21h55";
+const MAJ = "9 déc. 2026, 22h10";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -434,7 +434,7 @@ let jour=dd>=11&&dd<=14?"j"+(dd-10):"j1";
 let mine=store.get("monGroupe")||null;
 let open=null, sub="padel";
 
-const TABS=[["today","Aujourd'hui",'<path d="M4 6h16M4 12h16M4 18h10"/>'],["planning","Planning",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["groupes","Groupes",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-4 4-4"/>'],["scores","Scores",'<path d="M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M8 21h8M5 5H3v1a3 3 0 0 0 4 3M19 5h2v1a3 3 0 0 1-4 3"/>'],["infos","Infos",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>']];
+const TABS=[["today","Planning",'<path d="M4 6h16M4 12h16M4 18h10"/>'],["planning","Entraînements",'<circle cx="12" cy="12" r="8.5"/><path d="M5.5 6.5c3.5 2.5 3.5 8.5 0 11M18.5 6.5c-3.5 2.5-3.5 8.5 0 11"/>'],["groupes","Groupes",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-4 4-4"/>'],["scores","Scores",'<path d="M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M8 21h8M5 5H3v1a3 3 0 0 0 4 3M19 5h2v1a3 3 0 0 1-4 3"/>'],["infos","Infos",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>']];
 $("#tabs").innerHTML=TABS.map(([id,l,ic])=>`<a href="#${id}" data-t="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</a>`).join("");
 
 function days(){
@@ -455,7 +455,7 @@ function today(){
   ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:lk==="billet"?`<a class="tlink" href="#" data-sheet="billet">Récupère ta place →</a>`:lk&&lk.startsWith("resto:")?`<a class="tlink" href="${esc(INFOS.restos[+lk.slice(6)][3])}" target="_blank" rel="noopener">Itinéraire du restaurant →</a>`:""}</div></li>`).join("")}</ul></div>`:""}
   ${COACH[jour]?`<div class="card coach"><span class="tag">Le conseil du coach</span><p>${esc(COACH[jour])}</p><span class="tag">Djessim</span></div>`:""}
   ${photos()}
-  <div class="links"><a class="btn or" href="#planning">Voir le planning</a><a class="btn or" href="#groupes">Voir les groupes</a><a class="btn ghost" href="${esc(INFOS.club[2])}" target="_blank" rel="noopener">Itinéraire vers ${esc(INFOS.club[0])}</a></div>`;
+  <div class="links"><a class="btn or" href="#planning">Voir les entraînements</a><a class="btn or" href="#groupes">Voir les groupes</a><a class="btn ghost" href="${esc(INFOS.club[2])}" target="_blank" rel="noopener">Itinéraire vers ${esc(INFOS.club[0])}</a></div>`;
 }
 /* duo du jour = meilleure équipe de la session de la veille */
 function duo(){
@@ -511,7 +511,7 @@ function merci(){
 function planning(){
   const rows=PLANNING[jour];
   const j=JOURS.find(x=>x.id===jour);
-  $("#planning").innerHTML=`<h2>Planning · ${esc(j.court)}</h2>${vols()}`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
+  $("#planning").innerHTML=`<h2>Entraînements · ${esc(j.court)}</h2>`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
 }
 function groupes(){
   const detail=g=>{
@@ -668,7 +668,7 @@ function nDecide(){
 async function nLogin(nom,code,auto){
   NV.busy=true;NV.msg="";nRender();
   const L=nivLocal();let rec={depart:null,final:null};
-  try{const j=await nApi({a:"load",nom,code});rec={depart:j.depart||null,final:j.final||null}}
+  try{const j=await nApi({a:"load",nom,code});if(j.nouveau){NV.busy=false;NV.nom=nom;NV.code=code;NV.msg="";NV.step="newcode";nRender();return}rec={depart:j.depart||null,final:j.final||null}}
   catch(e){if(!nHorsLigne(e)){NV.busy=false;NV.step="id";NV.nom=nom;NV.code=auto?"":code;NV.msg=e.message;nRender();return}}
   if(L.nom===nom){["depart","final"].forEach(p=>{if(!rec[p]&&L[p])rec[p]=L[p]})}
   NV.nom=nom;NV.code=code;NV.rec=rec;NV.busy=false;NV.img="";NV.blob=null;NV.vue=false;NV.note="";
@@ -721,11 +721,17 @@ function nView(){
     const noms=JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
     return h+`<div class="card"><h3 class="nvh">Évalue ton niveau</h3><p class="lead">12 questions, 2 à 3 minutes. Tu les fais au début du stage, puis à la fin, pour mesurer ta progression.</p>${NPRIV}
     <label class="f" for="nvnom">Ton prénom</label><select id="nvnom"><option value="">Choisis ton prénom</option>${noms.map(n=>`<option${n===NV.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
-    <label class="f" for="nvcode">Ton code à 4 chiffres</label><input id="nvcode" type="text" inputmode="numeric" maxlength="4" placeholder="Par exemple 1234" autocomplete="off" value="${esc(NV.code)}">
-    <p class="lead sm">La première fois, choisis ton code et garde-le bien : il te servira à retrouver ton bilan à la fin du stage.</p>
+    <label class="f" for="nvcode">Ton code</label><input id="nvcode" type="text" maxlength="20" placeholder="Ton prénom ou ton code à 4 chiffres" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(NV.code)}">
+    <p class="lead sm"><b>La première fois, ton code est ton prénom.</b> Tu choisiras ensuite ton code personnel à 4 chiffres, pour que personne d'autre ne puisse entrer à ta place.</p>
     ${NV.msg?`<p class="nverr" role="alert">${esc(NV.msg)}</p>`:""}
     <button class="btn or" data-nact="login"${NV.busy?" disabled":""}>${NV.busy?"Un instant…":"Continuer"}</button></div>`;
   }
+  if(NV.step==="newcode")return h+`<div class="card"><p class="lead" style="margin:0 0 4px">${esc(NV.nom)}</p><h3 class="nvh">Choisis ton code personnel</h3>
+    <p class="lead">4 chiffres que toi seul connais. Garde-le bien : il te servira pour ton bilan final, dimanche soir.</p>
+    <label class="f" for="nvn1">Ton nouveau code</label><input id="nvn1" class="nvdig" type="text" inputmode="numeric" maxlength="4" placeholder="4 chiffres" autocomplete="off">
+    <label class="f" for="nvn2">Confirme ton code</label><input id="nvn2" class="nvdig" type="text" inputmode="numeric" maxlength="4" placeholder="Les mêmes 4 chiffres" autocomplete="off">
+    ${NV.msg?`<p class="nverr" role="alert">${esc(NV.msg)}</p>`:""}
+    <button class="btn or" data-nact="setcode"${NV.busy?" disabled":""}>${NV.busy?"Un instant…":"Valider mon code"}</button></div>`;
   if(NV.step==="intro"){
     const fin=NV.phase==="final";
     return h+`<div class="card"><p class="lead" style="margin:0 0 4px">${esc(NV.nom)}</p><h3 class="nvh">${fin?"Ton bilan final":"Ton bilan de départ"}</h3>
@@ -803,7 +809,8 @@ async function nPartage(withText){
 }
 const nTexte=()=>{const a=NV.rec.depart;if(!a)return "Mon bilan au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com";const g=Math.round((nMoy(NV.cur)-nMoy(a))*10)/10;return `J'ai progressé de ${g>=0?"+":""}${nFr(g)} point au stage de padel Daoud Padel à Barcelone ! 🎾 daoudpadel.com`};
 document.addEventListener("input",e=>{
-  if(e.target.id==="nvcode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);NV.code=e.target.value;return}
+  if(e.target.id==="nvcode"){NV.code=e.target.value;return}
+  if(e.target.classList.contains("nvdig")){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);return}
   const r=e.target.closest("input[data-ni]");if(!r)return;
   const i=+r.dataset.ni,v=+r.value;NV.cur[i]=v;$("#nv"+i).textContent=v;$("#nr"+i).textContent=nrep(v);$("#nq"+i).classList.add("ok");nProg();
 });
@@ -816,8 +823,14 @@ document.addEventListener("click",async e=>{
   const a=b.dataset.nact;
   if(a==="login"){const nom=$("#nvnom").value,code=$("#nvcode").value;NV.nom=nom;NV.code=code;
     if(!nom){NV.msg="Choisis ton prénom.";nRender();return}
-    if(!/^\d{4}$/.test(code)){NV.msg="Ton code doit avoir 4 chiffres.";nRender();return}
-    nLogin(nom,code,false);return}
+    if(!code.trim()){NV.msg="Tape ton code. La première fois, c'est ton prénom.";nRender();return}
+    nLogin(nom,code.trim(),false);return}
+  if(a==="setcode"){const c1=$("#nvn1").value,c2=$("#nvn2").value;
+    if(!/^\d{4}$/.test(c1)){NV.msg="Ton code doit avoir 4 chiffres.";nRender();return}
+    if(c1!==c2){NV.msg="Les deux codes ne sont pas identiques.";nRender();return}
+    NV.busy=true;NV.msg="";nRender();
+    try{await nApi({a:"setcode",nom:NV.nom,code:NV.code,nouveau:c1})}catch(err){NV.busy=false;NV.msg=nHorsLigne(err)?"Pas de connexion. Réessaie dans un instant.":err.message;nRender();return}
+    NV.busy=false;nLogin(NV.nom,c1,false);return}
   if(a==="start"){NV.cur=Array(12).fill(null);NV.step="q";nRender();window.scrollTo(0,0);return}
   if(a==="finish"){if(NV.cur.every(v=>v!==null))nFinish();return}
   if(a==="img"){NV.vue=true;if(await nMakeImg()){nRender();const im=$("#nimg");im&&im.scrollIntoView({behavior:"smooth",block:"start"})}return}
