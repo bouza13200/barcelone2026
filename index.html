@@ -429,8 +429,8 @@ const col=n=>(GROUPES.find(g=>g.n===n)||{}).c||"#888";
 /* jour par défaut : aujourd'hui si on est pendant le stage, sinon J1 */
 /* heure de Paris/Barcelone (UTC+1 en décembre), quel que soit le pays du téléphone */
 const HP=(y,mo,d,h=0,mi=0)=>new Date(Date.UTC(y,mo,d,h-1,mi));
-const now=new Date(), dd=now.getFullYear()===2026&&now.getMonth()===11?now.getDate():0;
-let jour=dd>=11&&dd<=14?"j"+(dd-10):"j1";
+const jourAuto=()=>{const p=new Date(Date.now()+3600000);const d=p.getUTCFullYear()===2026&&p.getUTCMonth()===11?p.getUTCDate():0;return d>=11&&d<=14?"j"+(d-10):"j1"};
+let jour=jourAuto(), jourVu=jour;
 let mine=store.get("monGroupe")||null;
 let open=null, sub="padel";
 
@@ -878,7 +878,8 @@ async function nouvelleVersion(){
 async function verifier(auto){if(await nouvelleVersion()){if(auto)location.reload();else $("#upd").hidden=false}}
 $("#upd").addEventListener("click",()=>location.reload());
 const vt=setInterval(()=>{if(document.visibilityState==="visible")verifier(false)},60000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verifier(true)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const j=jourAuto();if(j!==jourVu){jourVu=j;jour=j;render()}verifier(true)}});
+setInterval(()=>{const j=jourAuto();if(j!==jourVu){jourVu=j;jour=j;render()}},60000);
 /* ---- règlement à valider une fois ---- */
 let rulesOK=store.get("reglesOK")==="1";
 function regles(){
