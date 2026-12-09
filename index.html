@@ -316,7 +316,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 22h10";
+const MAJ = "9 déc. 2026, 22h15";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -721,8 +721,8 @@ function nView(){
     const noms=JOUEURS.slice().sort((a,b)=>a.localeCompare(b));
     return h+`<div class="card"><h3 class="nvh">Évalue ton niveau</h3><p class="lead">12 questions, 2 à 3 minutes. Tu les fais au début du stage, puis à la fin, pour mesurer ta progression.</p>${NPRIV}
     <label class="f" for="nvnom">Ton prénom</label><select id="nvnom"><option value="">Choisis ton prénom</option>${noms.map(n=>`<option${n===NV.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
-    <label class="f" for="nvcode">Ton code</label><input id="nvcode" type="text" maxlength="20" placeholder="Ton prénom ou ton code à 4 chiffres" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(NV.code)}">
-    <p class="lead sm"><b>La première fois, ton code est ton prénom.</b> Tu choisiras ensuite ton code personnel à 4 chiffres, pour que personne d'autre ne puisse entrer à ta place.</p>
+    <label class="f" for="nvcode">Ton code</label><input id="nvcode" type="text" maxlength="20" placeholder="Ton code" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(NV.code)}">
+    <p class="lead sm">Tape le code donné par l'organisation. La première fois, tu choisiras ensuite ton code personnel à 4 chiffres.</p>
     ${NV.msg?`<p class="nverr" role="alert">${esc(NV.msg)}</p>`:""}
     <button class="btn or" data-nact="login"${NV.busy?" disabled":""}>${NV.busy?"Un instant…":"Continuer"}</button></div>`;
   }
@@ -823,7 +823,7 @@ document.addEventListener("click",async e=>{
   const a=b.dataset.nact;
   if(a==="login"){const nom=$("#nvnom").value,code=$("#nvcode").value;NV.nom=nom;NV.code=code;
     if(!nom){NV.msg="Choisis ton prénom.";nRender();return}
-    if(!code.trim()){NV.msg="Tape ton code. La première fois, c'est ton prénom.";nRender();return}
+    if(!code.trim()){NV.msg="Tape ton code.";nRender();return}
     nLogin(nom,code.trim(),false);return}
   if(a==="setcode"){const c1=$("#nvn1").value,c2=$("#nvn2").value;
     if(!/^\d{4}$/.test(c1)){NV.msg="Ton code doit avoir 4 chiffres.";nRender();return}

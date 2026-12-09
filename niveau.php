@@ -33,7 +33,7 @@ if ($r['code']) {
   if (!preg_match('/^\d{4}$/', $code) || !password_verify($code, $r['code'])) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'Code incorrect pour ce prénom.'); }
 } else {
   // première connexion : le code est le prénom
-  if ($norm($code) === '' || $norm($code) !== $norm($nom)) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'La première fois, ton code est ton prénom.'); }
+  if ($norm($code) === '' || $norm($code) !== $norm($nom)) { $r['err'] = ($r['err'] ?? 0) + 1; $db[$nom] = $r; $put($db); fail(403, 'Code incorrect pour ce prénom.'); }
 }
 if (!empty($r['err'])) { $r['err'] = 0; $db[$nom] = $r; $put($db); }
 if ($a === 'setcode') {
