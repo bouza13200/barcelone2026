@@ -5,7 +5,7 @@ $k = $_GET['k'] ?? '';
 if (!hash_equals($h, hash('sha256', $k))) { http_response_code(403); exit('Accès refusé'); }
 header('Cache-Control: no-store');
 $f = __DIR__ . '/data/niveau.json';
-$Q = ['Coup droit','Revers','Jeu','Retour','Vitre de fond','Double vitres','Lob','Volée','Bandeja ou víbora','Finition','Placement','Choix du coup'];
+$Q = ['Coup droit','Revers','Retour','Vitre de fond','Double vitres','Lob','Volée','Bandeja ou víbora','Finition','Jeu','Placement','Choix du coup'];
 $fh = @fopen($f, 'c+');
 $db = [];
 if ($fh) {
