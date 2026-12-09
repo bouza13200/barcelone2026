@@ -315,7 +315,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 19h45";
+const MAJ = "9 déc. 2026, 19h50";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -589,7 +589,7 @@ function billetVue(){
   if(L.url)return `<p>Ta place est prête, ${esc(L.nom)} !</p>${L.place?`<p style="font-weight:700;color:var(--ink)">${esc(L.place)}</p>`:""}<a class="btn or" href="${esc(L.url)}" download>Télécharger ma place (PDF)</a><p style="margin:12px 0 0;font-size:14px">Garde-la sur ton téléphone : elle te sera demandée à l'entrée du Palau Sant Jordi.</p><button class="btn ghost" data-bact="out">Ce n'est pas moi</button>`;
   return `<p>Choisis ton prénom et tape le code reçu sur WhatsApp. Ce code est personnel : personne d'autre ne peut récupérer ta place.</p>
   <label for="bnom">Ton prénom</label><select id="bnom"><option value="">Choisis ton prénom</option>${BILLET_NOMS.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option${n===B.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
-  <label for="bcode">Ton code</label><input id="bcode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Le code reçu sur WhatsApp" value="${esc(B.code||"")}">
+  <label for="bcode">Ton code</label><input id="bcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Ex. : A12345678" style="text-transform:uppercase;letter-spacing:.06em" value="${esc(B.code||"")}">
   ${B.msg?`<p class="serr" role="alert">${esc(B.msg)}</p>`:""}
   <button class="btn or" data-bact="get"${B.busy?" disabled":""}>${B.busy?"Un instant…":"Récupérer ma place"}</button>`;
 }

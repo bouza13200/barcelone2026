@@ -20,12 +20,12 @@ if (isset($_GET['d'])) {
 }
 header('Content-Type: application/json; charset=utf-8');
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
-$nom = $_POST['nom'] ?? ''; $code = trim($_POST['code'] ?? '');
+$nom = $_POST['nom'] ?? ''; $code = strtoupper(preg_replace('/\s+/', '', $_POST['code'] ?? ''));
 if (!in_array($nom, BILLETS_NOMS, true)) fail(400, 'Choisis ton prénom.');
 if ($code === '') fail(400, 'Entre ton code.');
 $h = b_ouvrir(); $db = b_lire($h); $r = $db[$nom] ?? null;
 if (!$r || empty($r['fichier']) || empty($r['code'])) fail(404, 'Ta place n\'est pas encore disponible. Réessaie un peu plus tard.');
 if (($r['err'] ?? 0) >= 10) fail(429, 'Trop d\'essais. Demande ton code à Smaïl ou à Djessim.');
-if (!hash_equals((string)$r['code'], $code)) { $db[$nom]['err'] = ($r['err'] ?? 0) + 1; b_ecrire($h, $db); fail(403, 'Code incorrect. Vérifie le code reçu sur WhatsApp.'); }
+if (!hash_equals(strtoupper((string)$r['code']), $code)) { $db[$nom]['err'] = ($r['err'] ?? 0) + 1; b_ecrire($h, $db); fail(403, 'Code incorrect. Vérifie le code reçu sur WhatsApp.'); }
 if (!empty($r['err'])) { $db[$nom]['err'] = 0; b_ecrire($h, $db); }
 echo json_encode(['url' => 'billet.php?d=' . $r['jeton'], 'place' => $r['place'] ?? ''], JSON_UNESCAPED_UNICODE);
