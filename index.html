@@ -253,6 +253,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .nv .nvorga .links .btn{flex:1;min-height:44px;margin-top:0;font-size:14px}
 .nivc{display:flex;gap:12px;align-items:center}.nivc svg{flex:none;color:var(--acc)}
 .mcard2 .ico.light{background:#fff;border:1.5px solid var(--line)}.mcard2 .ico{width:56px;height:56px;border-radius:12px;background:var(--brand2);display:flex;align-items:center;justify-content:center;color:#fff}
+.note.credit{margin-top:2px;font-size:11px;opacity:.8}.note.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body class="locked">
@@ -313,13 +314,14 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
   <section id="scores"></section>
   <section id="infos"></section>
   <p class="note">Dernière mise à jour : <span id="maj"></span>.</p>
+  <p class="note credit">Réalisation <a href="https://is-websolution.fr/" target="_blank" rel="noopener">IS Web Solution</a></p>
 </main>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "9 déc. 2026, 22h15";
+const MAJ = "10 déc. 2026, 10h45";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
