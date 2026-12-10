@@ -5,23 +5,25 @@ header('Cache-Control: no-store');
 if (isset($_GET['d'])) {
   $t = $_GET['d'];
   if (!preg_match('/^[a-f0-9]{32}$/', $t)) { http_response_code(404); exit('Lien invalide'); }
-  $h = b_ouvrir(); $db = b_lire($h); flock($h, LOCK_UN); fclose($h);
+  foreach (['finale', 'demi'] as $ev) {
+  $h = b_ouvrir($ev); $db = b_lire($h); flock($h, LOCK_UN); fclose($h);
   foreach ($db as $nom => $r) {
     if (($r['jeton'] ?? '') === $t && !empty($r['fichier'])) {
       $f = b_dir() . '/' . basename($r['fichier']);
       if (!is_file($f)) break;
       header('Content-Type: application/pdf');
       header('Content-Length: ' . filesize($f));
-      header('Content-Disposition: attachment; filename="place-finale-' . b_slug($nom) . '.pdf"');
+      header('Content-Disposition: attachment; filename="place-' . ($ev === 'demi' ? 'demi-finale' : 'finale') . '-' . b_slug($nom) . '.pdf"');
       readfile($f); exit;
     }
+  }
   }
   http_response_code(404); exit('Place introuvable');
 }
 header('Content-Type: application/json; charset=utf-8');
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
 $nom = $_POST['nom'] ?? ''; $code = strtoupper(preg_replace('/\s+/', '', $_POST['code'] ?? ''));
-if (!in_array($nom, BILLETS_NOMS, true)) fail(400, 'Choisis ton prénom.');
+if (!in_array($nom, b_noms(), true)) fail(400, 'Choisis ton prénom.');
 if ($code === '') fail(400, 'Entre ton code.');
 $h = b_ouvrir(); $db = b_lire($h); $r = $db[$nom] ?? null;
 if (!$r || empty($r['fichier']) || empty($r['code'])) fail(404, 'Ta place n\'est pas encore disponible. Réessaie un peu plus tard.');

@@ -321,7 +321,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "10 déc. 2026, 10h45";
+const MAJ = "10 déc. 2026, 21h45";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Badr"],["Kaïs"],["Hocine"]]},
@@ -359,7 +359,7 @@ const JOURS = [
    prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""],["20h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:0"]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont pris leur billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:1"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:1"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
    prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Habib's Village · pour partager un bon moment et débriefer la journée","resto:2"]]},
@@ -453,11 +453,11 @@ function today(){
   const j=JOURS.find(x=>x.id===jour);
   if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${nivCard()}${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
   $("#today").innerHTML=`<h2>${esc(j.long)}</h2>
-  ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p>${jour==="j3"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet">Récupère ta place pour la finale →</a></p>`:""}</div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
+  ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p>${jour==="j3"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet">Récupère ta place pour la finale →</a></p>`:jour==="j2"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet-demi">Récupère ta place pour la demi-finale →</a></p>`:""}</div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
   ${nivCard()}
   ${vols()}
   ${duo()}
-  ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:lk==="billet"?`<a class="tlink" href="#" data-sheet="billet">Récupère ta place →</a>`:lk&&lk.startsWith("resto:")?`<a class="tlink" href="${esc(INFOS.restos[+lk.slice(6)][3])}" target="_blank" rel="noopener">Itinéraire du restaurant →</a>`:""}</div></li>`).join("")}</ul></div>`:""}
+  ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:lk==="billet"?`<a class="tlink" href="#" data-sheet="billet">Récupère ta place →</a>`:lk==="billet-demi"?`<a class="tlink" href="#" data-sheet="billet-demi">Récupère ta place →</a>`:lk&&lk.startsWith("resto:")?`<a class="tlink" href="${esc(INFOS.restos[+lk.slice(6)][3])}" target="_blank" rel="noopener">Itinéraire du restaurant →</a>`:""}</div></li>`).join("")}</ul></div>`:""}
   ${COACH[jour]?`<div class="card coach"><span class="tag">Le conseil du coach</span><p>${esc(COACH[jour])}</p><span class="tag">Djessim</span></div>`:""}
   ${photos()}
   <div class="links"><a class="btn or" href="#planning">Voir les entraînements</a><a class="btn or" href="#groupes">Voir les groupes</a><a class="btn ghost" href="${esc(INFOS.club[2])}" target="_blank" rel="noopener">Itinéraire vers ${esc(INFOS.club[0])}</a></div>`;
@@ -574,6 +574,7 @@ function infos(){
   ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card mcard2">${i===0?`<img src="ibis.png" alt="ibis Hotels" width="56" height="56">`:`<img src="padel.png" alt="" width="56" height="56" style="border:1.5px solid var(--line)">`}<div><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0&&INFOS.hotelInfo.adresse?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
   <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
   <div class="card annonce" id="carte-place"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
+  <div class="card annonce" id="carte-demi"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la demi-finale (samedi)</b>Pour Djessim, Bastien, Dahou, Amine et Kemel : choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet-demi">Récupère ta place</button></p></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Chaque soir, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
@@ -585,25 +586,27 @@ function infos(){
 }
 /* ================= FENÊTRES : place de la finale, restaurants ================= */
 const IC_TICKET=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`;
+const BILLET_DEMI=["Djessim","Bastien","Dahou","Amine","Kemel"];
 const BILLET_NOMS=["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Badr","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Billel","Nel","Smaïl","Djessim","Mohand"];
 const B={msg:"",busy:false};
-const bLocal=()=>{try{return JSON.parse(store.get("billet")||"{}")||{}}catch(e){return {}}};
+let BEV="finale";const bKey=()=>BEV==="demi"?"billetDemi":"billet";
+const bLocal=()=>{try{return JSON.parse(store.get(bKey())||"{}")||{}}catch(e){return {}}};
 function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
 function sheetClose(){$("#sheet").hidden=true;document.body.classList.remove("rlock")}
 function billetVue(){
   const L=bLocal();
   if(L.url)return `<p>Ta place est prête, ${esc(L.nom)} !</p>${L.place?`<p style="font-weight:700;color:var(--ink)">${esc(L.place)}</p>`:""}<a class="btn or" href="${esc(L.url)}" download>Télécharger ma place (PDF)</a><p style="margin:12px 0 0;font-size:14px">Garde-la sur ton téléphone : elle te sera demandée à l'entrée du Palau Sant Jordi.</p><button class="btn ghost" data-bact="out">Ce n'est pas moi</button>`;
   return `<p>Choisis ton prénom et tape le code reçu sur WhatsApp. Ce code est personnel : personne d'autre ne peut récupérer ta place.</p>
-  <label for="bnom">Ton prénom</label><select id="bnom"><option value="">Choisis ton prénom</option>${BILLET_NOMS.slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option${n===B.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
+  <label for="bnom">Ton prénom</label><select id="bnom"><option value="">Choisis ton prénom</option>${(BEV==="demi"?BILLET_DEMI:BILLET_NOMS).slice().sort((a,b)=>a.localeCompare(b)).map(n=>`<option${n===B.nom?" selected":""}>${esc(n)}</option>`).join("")}</select>
   <label for="bcode">Ton code</label><input id="bcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Ex. : A12345678" style="text-transform:uppercase;letter-spacing:.06em" value="${esc(B.code||"")}">
   ${B.msg?`<p class="serr" role="alert">${esc(B.msg)}</p>`:""}
   <button class="btn or" data-bact="get"${B.busy?" disabled":""}>${B.busy?"Un instant…":"Récupérer ma place"}</button>`;
 }
 try{history.scrollRestoration="manual"}catch(e){}
-function versPlace(n=0){const c=document.getElementById("carte-place"),inf=document.getElementById("infos");
-  if(!c||document.body.classList.contains("locked")||!$("#rules").hidden||!inf.classList.contains("on")){if(n<60)setTimeout(()=>versPlace(n+1),250);return}
+function versPlace(n=0,id="carte-place"){const c=document.getElementById(id),inf=document.getElementById("infos");
+  if(!c||document.body.classList.contains("locked")||!$("#rules").hidden||!inf.classList.contains("on")){if(n<60)setTimeout(()=>versPlace(n+1,id),250);return}
   const go=()=>c.scrollIntoView({block:"center"});go();setTimeout(go,400);setTimeout(go,1200)}
-const billetOpen=()=>sheetOpen("Finale du Masters · dimanche 15h","Récupère ta place",billetVue());
+const billetOpen=(ev="finale")=>{if(BEV!==ev){BEV=ev;B.msg="";B.nom="";B.code=""}sheetOpen(ev==="demi"?"Demi-finale du Masters · samedi 12":"Finale du Masters · dimanche 15h",ev==="demi"?"Ta place pour la demi-finale":"Récupère ta place",billetVue())};
 const billetMaj=()=>{$("#shb").innerHTML=billetVue()};
 function restosOpen(){
   sheetOpen("Chaque soir","Nos restaurants",`<p>On se retrouve au resto pour partager un bon moment et débriefer la journée.</p>${INFOS.restos.map(([j,n,a,u])=>`<div class="resto"><span class="tag">${esc(j)}</span><h3>${esc(n)}</h3><p>${esc(a)}</p><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></div>`).join("")}`);
@@ -612,18 +615,18 @@ $("#shx").addEventListener("click",sheetClose);
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")sheetClose()});
 document.addEventListener("click",async e=>{
   const o=e.target.closest("[data-sheet]");
-  if(o){e.preventDefault();o.dataset.sheet==="billet"?billetOpen():restosOpen();return}
+  if(o){e.preventDefault();o.dataset.sheet==="restos"?restosOpen():billetOpen(o.dataset.sheet==="billet-demi"?"demi":"finale");return}
   const b=e.target.closest("[data-bact]");if(!b)return;
-  if(b.dataset.bact==="out"){store.set("billet","{}");B.msg="";billetMaj();return}
+  if(b.dataset.bact==="out"){store.set(bKey(),"{}");B.msg="";billetMaj();return}
   B.nom=$("#bnom").value;B.code=$("#bcode").value.trim();
   if(!B.nom){B.msg="Choisis ton prénom.";billetMaj();return}
   if(!B.code){B.msg="Tape ton code.";billetMaj();return}
   B.busy=true;B.msg="";billetMaj();
   try{
-    const r=await fetch("billet.php",{method:"POST",body:new URLSearchParams({nom:B.nom,code:B.code}),cache:"no-store"});
+    const r=await fetch("billet.php",{method:"POST",body:new URLSearchParams({ev:BEV,nom:B.nom,code:B.code}),cache:"no-store"});
     let j={};try{j=await r.json()}catch(err){}
     if(!r.ok||!j.url)B.msg=j.err||"Impossible de récupérer ta place pour le moment. Vérifie ta connexion et réessaie.";
-    else{store.set("billet",JSON.stringify({nom:B.nom,url:j.url,place:j.place||""}));B.code=""}
+    else{store.set(bKey(),JSON.stringify({nom:B.nom,url:j.url,place:j.place||""}));B.code=""}
   }catch(err){B.msg="Pas de connexion. Réessaie dans un instant."}
   B.busy=false;billetMaj();
 });
@@ -853,6 +856,7 @@ document.addEventListener("click",async e=>{
 function show(){
   let t=(location.hash||"#today").slice(1);
   if(t==="place"){t="infos";setTimeout(versPlace,150)}
+  if(t==="place-demi"){t="infos";setTimeout(()=>versPlace(0,"carte-demi"),150)}
   if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
   const id=TABS.some(x=>x[0]===t)?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -912,7 +916,7 @@ const gt=setInterval(gate,1000);gate();
 if(!document.body.classList.contains("locked"))regles();
 /* accès organisateur : 5 touches rapides sur le logo (rien n'est enregistré) */
 let taps=0,tapT=0;
-$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0);if(location.hash==="#place")versPlace()}});
+$(".glogo").addEventListener("click",()=>{const n=Date.now();taps=n-tapT<1200?taps+1:1;tapT=n;if(taps>=5){taps=0;orga=true;try{sessionStorage.setItem("orga","1")}catch(e){}document.body.classList.remove("locked");regles();window.scrollTo(0,0);if(location.hash==="#place")versPlace();if(location.hash==="#place-demi")versPlace(0,"carte-demi")}});
 /* ---- pop-up du bilan final (une seule fois, à la première ouverture après dimanche 21h) ---- */
 function nivPop(force){
   if(!force&&(orga||document.body.classList.contains("locked")||!rulesOK||new Date()<NIV_FINAL||nivLocal().final||store.get("nivPop")==="1"))return;
@@ -923,7 +927,7 @@ const npClose=()=>{$("#nivpop").hidden=true;document.body.classList.remove("rloc
 $("#npno").addEventListener("click",npClose);
 $("#npgo").addEventListener("click",()=>{npClose();ssub="niveau";scores();if(location.hash==="#scores"){show();window.scrollTo(0,0)}else location.hash="#scores"});
 $("#rgo").addEventListener("click",()=>setTimeout(nivPop,400));
-$("#rgo").addEventListener("click",()=>{if(location.hash==="#place")setTimeout(versPlace,300)});
+$("#rgo").addEventListener("click",()=>{if(location.hash==="#place")setTimeout(versPlace,300);if(location.hash==="#place-demi")setTimeout(()=>versPlace(0,"carte-demi"),300)});
 nivPop();setInterval(()=>nivPop(),10000);
 nSync();
 }
