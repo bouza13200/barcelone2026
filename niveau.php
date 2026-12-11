@@ -3,7 +3,7 @@
 // Les réponses sont dans data/niveau.json, jamais servi au public. Seuls le joueur et les coachs y ont accès.
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
-const JOUEURS = ['Hichem','Djamel','Walid','Hocine','Jad','Badr','Kaïs','Bastien','Amine','Hafid','Dahou','Kemel','Yassine','Billel','Nel','Kader'];
+const JOUEURS = ['Hichem','Djamel','Walid','Hocine','Jad','Badr','Kaïs','Bastien','Amine','Hafid','Dahou','Kemel','Yassine','Billel','Nel','Mokhtar'];
 const TESTS = ['Djessim test','Smaail test'];
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
 $tz = new DateTimeZone('Europe/Paris');
