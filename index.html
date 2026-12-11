@@ -280,6 +280,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .carhint{text-align:center;color:var(--mut);font-size:12px;margin:8px 0 0}
 #zoom{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column}.zoomtop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font:600 15px Inter,sans-serif}#zoomx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
 .zoomtrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.zoomtrack::-webkit-scrollbar{display:none}.zsl{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}.zsl img{max-width:100%;max-height:100%;object-fit:contain}
+.cnote{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff1e6;color:#9a3d00;font-size:14px;font-weight:600;line-height:1.35}
 </style>
 </head>
 <body class="locked">
@@ -348,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "12 déc. 2026, 00h25";
+const MAJ = "12 déc. 2026, 00h45";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -357,10 +358,10 @@ const GROUPES_J = { /* groupes de chaque jour */
   {n:"Groupe 4", c:"#2b8a3e", membres:[["Kemel"],["Hichem"],["Dahou"],["Amine"]]}
  ],
  j2:[ /* samedi 12 */
-  {n:"Groupe 1", c:"#e8590c", membres:[["Bastien"],["Kemel"],["Djamel"],["Hichem"]]},
-  {n:"Groupe 2", c:"#1c7ed6", membres:[["Abdallah"],["Kaïs"],["Amine"],["Dahou"]]},
+  {n:"Groupe 1", c:"#e8590c", membres:[["Bastien"],["Kemel"],["Jad"],["Nel"]], note:"Prenez vos affaires de douche : douche au club de padel, puis vamos à la demi-finale !"},
+  {n:"Groupe 2", c:"#1c7ed6", membres:[["Abdallah"],["Kaïs"],["Amine"],["Dahou"]], note:"Prenez vos affaires de douche : douche au club de padel, puis vamos à la demi-finale !"},
   {n:"Groupe 3", c:"#c2255c", membres:[["Hafid"],["Mokhtar"],["Hocine"],["Billel"]]},
-  {n:"Groupe 4", c:"#2b8a3e", membres:[["Jad"],["Nel"],["Walid"],["Yassine"]]}
+  {n:"Groupe 4", c:"#2b8a3e", membres:[["Hichem"],["Djamel"],["Walid"],["Yassine"]]}
  ]
 };
 const GROUPES = GROUPES_J.j1;
@@ -397,7 +398,7 @@ const JOURS = [
    prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["15h00","18h00","Suite entraînements et matchs libres","Tous les groupes"],["21h30","","Matchs supervisés","Nouvel horaire : les terrains de 18h n'étaient pas disponibles"]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
-   prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:0"]]},
+   prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","13h45","Entraînements collectifs","Groupes 1 et 2 : 10h – 11h45 (prenez vos affaires de douche pour la demi-finale) · Groupes 3 et 4 : 11h45 – 13h45"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:0"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
    prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:1"]]},
@@ -408,7 +409,7 @@ const JOURS = [
 const TYPE_CRENEAU = {e:"Entraînement", m:"Matchs supervisés et coachés"};
 const PLANNING = { /* créneaux par groupe ; 3e valeur "m" = matchs, sinon entraînement */
   j1:[["15h00 – 18h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"]],["21h30 – 23h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
-  j2:[["10h00 – 12h00",["Groupe 1","Groupe 2"]],["12h00 – 14h00",["Groupe 3","Groupe 4"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j2:[["10h00 – 11h45",["Groupe 1","Groupe 2"],"e","🚿 Prenez vos affaires de douche : douche au club de padel, puis vamos à la demi-finale !"],["11h45 – 13h45",["Groupe 3","Groupe 4"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j4:[]
 };
@@ -587,14 +588,14 @@ function merci(){
 function planning(){
   const rows=PLANNING[jour];
   const j=JOURS.find(x=>x.id===jour);
-  $("#planning").innerHTML=`<h2>Entraînements · ${esc(j.court)}</h2>`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
+  $("#planning").innerHTML=`<h2>Entraînements · ${esc(j.court)}</h2>`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty,nt])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}${nt?`<p class="cnote">${esc(nt)}</p>`:""}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
 }
 function groupes(){
   const GJ=grpJour(jour),JG=JOURS.find(x=>x.id===GJ.jid);
   const detail=g=>{
     const cr=(PLANNING[GJ.jid]||[]).filter(r=>r[1].includes(g.n)).map(r=>[JG.court,r[0],r[2]]);
     return `<div class="gbody fade">
-    <ul class="members">${g.membres.map(([n])=>`<li>${esc(n)}</li>`).join("")}</ul>
+    <ul class="members">${g.membres.map(([n])=>`<li>${esc(n)}</li>`).join("")}</ul>${g.note?`<p class="cnote">🚿 ${esc(g.note)}</p>`:""}
     <h3 style="font-size:17px;margin:18px 0 6px">Créneaux</h3>
     <table><tbody>${cr.map(([d,s,ty])=>`<tr><td>${esc(d)}<br><span class="ctype ${ty==="m"?"m":"e"}" style="margin:4px 0 0">${ty==="m"?"Matchs":"Entraînement"}</span></td><td style="text-align:right;white-space:nowrap">${esc(s)}</td></tr>`).join("")}</tbody></table>
     <p style="margin:14px 0 0"><button class="btn ${g.n===mine?"ghost":""}" data-mine="${esc(g.n)}">${g.n===mine?"Ce n'est pas mon groupe":"C'est mon groupe"}</button></p></div>`;
