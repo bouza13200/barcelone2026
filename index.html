@@ -262,6 +262,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .avch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.avch button{min-height:42px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}.avch button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
 .avpriv{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);font-size:14px}.avpriv svg{flex:none;margin-top:2px;color:var(--acc)}
 .avsend{display:flex;width:100%;justify-content:center;min-height:54px;font-size:17px;margin-top:6px}.avsend:disabled{opacity:.5}
+.avbud{display:flex;align-items:center;gap:8px;margin-top:8px}.avitem .avbud input{width:140px;margin-top:0;font:600 18px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.avbud span{font-weight:700;font-size:18px}
 </style>
 </head>
 <body class="locked">
@@ -330,7 +331,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "11 déc. 2026, 13h45";
+const MAJ = "11 déc. 2026, 13h35";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
@@ -597,9 +598,9 @@ const AVIS_OUV=HP(2026,11,13,21,0); /* ouverture : dimanche 21h, avec le bilan f
 const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Aeropuerto Viladecans"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'appli du stage",""],["prix","Le rapport qualité / prix",""]];
 const AV_CHOIX=[
  ["revenir","Reviendrais-tu à un prochain stage Daoud Padel ?",["Oui, c'est sûr","Probablement","Je ne sais pas","Non"],0],
- ["hotel4","Serais-tu prêt à payer plus pour un hôtel 4 étoiles ?",["Non, l'hôtel actuel me va","Oui, jusqu'à +50 €","Oui, jusqu'à +100 €","Oui, +150 € ou plus"],0],
- ["plus","Qu'aimerais-tu en plus au prochain stage ?",["Hôtel 4 étoiles","Plus d'heures d'entraînement","Analyse vidéo de mon jeu","Tenue / kit du stage","Transferts aéroport organisés","Repas inclus (tout compris)","Une activité ou sortie de groupe","Groupes de niveau plus homogènes","Un tournoi interne avec lots"],1],
- ["supp","Pour ces options, serais-tu prêt à payer un supplément ?",["Non","Oui, si ça en vaut la peine","Oui, sans problème"],0],
+ ["servplus","Serais-tu prêt à payer plus pour avoir davantage de services ?",["Oui","Peut-être","Non"],0],
+ ["services","Lesquels t'intéresseraient ?",["Hôtel 4 étoiles","Pension complète","Séances de kiné"],1],
+ ["plus","Qu'aimerais-tu d'autre au prochain stage ?",["Plus d'heures d'entraînement","Analyse vidéo de mon jeu","Tenue / kit du stage","Transferts aéroport organisés","Une activité ou sortie de groupe","Groupes de niveau plus homogènes","Un tournoi interne avec lots"],1],
  ["duree","La durée idéale d'un stage pour toi ?",["2 jours","3 jours","4 jours","5 jours ou plus"],0]
 ];
 const AV_TEXTES=[["aime","Ce que tu as préféré pendant ce stage"],["ameliorer","Ce qu'on doit améliorer en priorité (sois honnête !)"],["envie","Une destination ou une période qui te ferait envie pour le prochain stage"],["libre","Un dernier mot ?"]];
@@ -619,7 +620,7 @@ function avis(){
   <h3 class="avq" style="margin-top:18px">Recommanderais-tu ce stage à un ami ?</h3><p class="avsub">0 = pas du tout, 10 = sans hésiter</p><div class="avnps">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<button type="button" data-avnps="${i}" aria-pressed="${AV.n.nps===i}">${i}</button>`).join("")}</div></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ta note, point par point</h3><p class="avsub" style="margin-bottom:6px">Tu peux ajouter un commentaire sur chaque point.</p>
   ${AV_NOTES.map(([k,l,s])=>`<div class="avitem"><b>${esc(l)}</b>${s?`<span class="avsub">${esc(s)}</span>`:""}${avStars(k,AV.n[k])}<textarea data-avc="${k}" rows="1" maxlength="600" placeholder="Un commentaire ? (facultatif)">${esc(AV.c[k]||"")}</textarea></div>`).join("")}</div>
-  <div class="card">${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}</div>`).join("")}</div>
+  <div class="card">${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}</div>${k==="services"?`<div class="avitem"><b>Quel budget maximum serais-tu prêt à mettre pour un stage haut de gamme ?</b><span class="avsub">Pour un stage de 4 jours comme celui-ci, avec ces services</span><div class="avbud"><input type="text" inputmode="numeric" data-avbud maxlength="5" placeholder="Ex. : 900" value="${AV.budget||""}"><span>€</span></div></div>`:""}`).join("")}</div>
   <div class="card">${AV_TEXTES.map(([k,l])=>`<div class="avitem"><b>${esc(l)}</b><textarea data-avt="${k}" rows="3" maxlength="1500">${esc(AV.t[k]||"")}</textarea></div>`).join("")}</div>
   ${AV.msg?`<p class="nverr" role="alert" style="color:#c92a2a;font-weight:600">${esc(AV.msg)}</p>`:""}
   <button class="btn or avsend" data-avsend${(!ouvert||AV.busy)?" disabled":""}>${AV.busy?"Envoi…":"Envoyer mon avis"}</button>`;
@@ -641,7 +642,7 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("[data-avsend]")){
     if(!AV.n.global){AV.msg="Donne au moins ta note globale (les étoiles en haut).";avis();$("#avis").scrollIntoView();return}
     AV.busy=true;AV.msg="";avis();
-    try{const r=await fetch("avis.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n:AV.n,c:AV.c,ch:AV.ch,t:AV.t}),cache:"no-store"});
+    try{const r=await fetch("avis.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n:AV.n,c:AV.c,ch:AV.ch,t:AV.t,budget:AV.budget||null}),cache:"no-store"});
       let j={};try{j=await r.json()}catch(err){}
       if(!r.ok)throw new Error(j.err||"Envoi impossible pour le moment. Réessaie dans un instant.");
       store.set("avisFait","1");AV.busy=false;avis();today();window.scrollTo(0,0);return}
@@ -650,6 +651,7 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("input",e=>{
   const c=e.target.closest("[data-avc]");if(c){AV.c[c.dataset.avc]=c.value;return}
+  const bu=e.target.closest("[data-avbud]");if(bu){bu.value=bu.value.replace(/\D/g,"").slice(0,5);AV.budget=bu.value?+bu.value:null;return}
   const t=e.target.closest("[data-avt]");if(t){AV.t[t.dataset.avt]=t.value}
 });
 /* ================= FENÊTRES : place de la finale, restaurants ================= */

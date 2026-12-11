@@ -6,7 +6,7 @@ $db = json_decode(@file_get_contents(__DIR__ . '/data/avis.json') ?: '[]', true)
 $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
 $fr = fn($x) => str_replace('.', ',', (string)$x);
 $NOTES = ['global' => 'Note globale du stage', 'org' => "L'organisation générale", 'entr' => 'Les entraînements et le coaching', 'matchs' => 'Les matchs supervisés et le classement', 'club' => 'Le club', 'hotel' => "L'hôtel", 'resto' => 'Les restaurants du soir', 'masters' => 'Le Masters', 'groupe' => "L'ambiance du groupe", 'appli' => "L'appli du stage", 'prix' => 'Le rapport qualité / prix'];
-$CH = ['revenir' => 'Reviendrait à un prochain stage', 'hotel4' => 'Payer plus pour un hôtel 4 étoiles', 'plus' => 'Aimerait en plus (plusieurs choix)', 'supp' => 'Prêt à payer un supplément pour ces options', 'duree' => 'Durée idéale'];
+$CH = ['revenir' => 'Reviendrait à un prochain stage', 'servplus' => 'Prêt à payer plus pour davantage de services', 'services' => 'Services qui intéressent (plusieurs choix)', 'plus' => 'Aimerait d\'autre (plusieurs choix)', 'duree' => 'Durée idéale'];
 $TXT = ['aime' => 'Ce qu\'ils ont préféré', 'ameliorer' => 'À améliorer en priorité', 'autre' => 'Autres idées pour le prochain stage', 'envie' => 'Destinations ou périodes qui font envie', 'libre' => 'Derniers mots'];
 $n = count($db);
 ?><!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Avis du stage – résultats</title>
@@ -29,6 +29,10 @@ $nps = array_filter(array_map(fn($r) => $r['n']['nps'] ?? null, $db), 'is_int');
 <?php foreach ($CH as $k => $l): $cpt = []; foreach ($db as $r) { $v = $r['ch'][$k] ?? null; foreach ((array)$v as $o) if ($o !== '') $cpt[$o] = ($cpt[$o] ?? 0) + 1; } arsort($cpt); ?>
 <p style="margin:14px 0 4px;font-weight:700"><?= $e($l) ?></p><?php if (!$cpt): ?><p class="m">Pas de réponse.</p><?php endif; foreach ($cpt as $o => $c): ?>
 <div class="row"><div><?= $e($o) ?><div class="bar"><i style="width:<?= round($c / $n * 100) ?>%"></i></div></div><div class="v"><?= $c ?><small><?= round($c / $n * 100) ?> %</small></div></div><?php endforeach; endforeach; ?></div>
+<?php $bud = array_values(array_filter(array_map(fn($r) => $r['budget'] ?? null, $db), 'is_int')); sort($bud); ?>
+<div class="c"><h2>Budget maximum pour un stage haut de gamme</h2><?php if (!$bud): ?><p class="m">Pas de réponse.</p><?php else: $mid = $bud[intdiv(count($bud), 2)]; ?>
+<div class="big"><?= number_format(round(array_sum($bud) / count($bud)), 0, ',', ' ') ?> €</div><div class="m">en moyenne (<?= count($bud) ?> réponses) · médiane <?= number_format($mid, 0, ',', ' ') ?> € · de <?= number_format($bud[0], 0, ',', ' ') ?> à <?= number_format(end($bud), 0, ',', ' ') ?> €</div>
+<p class="m" style="margin-top:8px">Toutes les réponses : <?= implode(' · ', array_map(fn($x) => number_format($x, 0, ',', ' ') . ' €', $bud)) ?></p><?php endif; ?></div>
 <?php foreach ($TXT as $k => $l): $t = array_values(array_filter(array_map(fn($r) => $r['t'][$k] ?? null, $db))); if (!$t) continue; ?>
 <div class="c"><h2><?= $e($l) ?> (<?= count($t) ?>)</h2><?php foreach ($t as $x): ?><blockquote><?= $e($x) ?></blockquote><?php endforeach; ?></div>
 <?php endforeach; endif; ?>
