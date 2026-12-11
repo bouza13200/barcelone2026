@@ -3,6 +3,8 @@
 require __DIR__ . '/billets-lib.php';
 header('Cache-Control: no-store');
 if (isset($_GET['d'])) {
+  $admin = hash_equals('ec0e1e75852d254f051850580325bcbffe0a0067b818f8bcc36f0fe34d07814d', hash('sha256', $_GET['k'] ?? ''));
+  if (!BILLETS_OUVERTS && !$admin) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); exit('Les places seront disponibles prochainement.'); }
   $t = $_GET['d'];
   if (!preg_match('/^[a-f0-9]{32}$/', $t)) { http_response_code(404); exit('Lien invalide'); }
   foreach (['finale', 'demi'] as $ev) {
@@ -22,6 +24,7 @@ if (isset($_GET['d'])) {
 }
 header('Content-Type: application/json; charset=utf-8');
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
+if (!BILLETS_OUVERTS) fail(403, 'Les places seront disponibles prochainement.');
 $nom = $_POST['nom'] ?? ''; $code = strtoupper(preg_replace('/\s+/', '', $_POST['code'] ?? ''));
 if (!in_array($nom, b_noms(), true)) fail(400, 'Choisis ton prénom.');
 if ($code === '') fail(400, 'Entre ton code.');

@@ -321,7 +321,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "11 déc. 2026, 10h05";
+const MAJ = "11 déc. 2026, 10h20";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
@@ -591,7 +591,9 @@ let BEV="finale";const bKey=()=>BEV==="demi"?"billetDemi":"billet";
 const bLocal=()=>{try{return JSON.parse(store.get(bKey())||"{}")||{}}catch(e){return {}}};
 function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
 function sheetClose(){$("#sheet").hidden=true;document.body.classList.remove("rlock")}
+const PLACES_OUVERTES=false; /* passer à true pour rendre les places récupérables */
 function billetVue(){
+  if(!PLACES_OUVERTES)return `<p style="font-size:17px;color:var(--ink);font-weight:600">🎟️ Les places seront disponibles prochainement.</p><p>On te préviendra sur WhatsApp dès qu'elles seront prêtes, avec ton code personnel.</p>`;
   const L=bLocal();
   if(L.url)return `<p>Ta place est prête, ${esc(L.nom)} !</p>${L.place?`<p style="font-weight:700;color:var(--ink)">${esc(L.place)}</p>`:""}<a class="btn or" href="${esc(L.url)}" download>Télécharger ma place (PDF)</a><p style="margin:12px 0 0;font-size:14px">Garde-la sur ton téléphone : elle te sera demandée à l'entrée du Palau Sant Jordi.</p><button class="btn ghost" data-bact="out">Ce n'est pas moi</button>`;
   return `<p>Choisis ton prénom et tape le code reçu sur WhatsApp. Ce code est personnel : personne d'autre ne peut récupérer ta place.</p>
