@@ -743,6 +743,9 @@ try{history.scrollRestoration="manual"}catch(e){}
 function versPlace(n=0,id="carte-place"){const c=document.getElementById(id),inf=document.getElementById("infos");
   if(!c||document.body.classList.contains("locked")||!$("#rules").hidden||!inf.classList.contains("on")){if(n<60)setTimeout(()=>versPlace(n+1,id),250);return}
   const go=()=>c.scrollIntoView({block:"center"});go();setTimeout(go,400);setTimeout(go,1200)}
+function versPhotos(n=0){const c=document.querySelector("#today .car"),td=document.getElementById("today");
+  if(!c||document.body.classList.contains("locked")||!$("#rules").hidden||!td.classList.contains("on")){if(n<240)setTimeout(()=>versPhotos(n+1),250);return}
+  const go=()=>document.querySelector(".carhd").scrollIntoView({block:"start"});go();setTimeout(go,400);setTimeout(go,1200)}
 const billetOpen=(ev="finale")=>{if(BEV!==ev){BEV=ev;B.msg="";B.nom="";B.code=""}sheetOpen(ev==="demi"?"Demi-finale du Masters · samedi 12":"Finale du Masters · dimanche 15h",ev==="demi"?"Ta place pour la demi-finale":"Récupère ta place",billetVue())};
 const billetMaj=()=>{$("#shb").innerHTML=billetVue()};
 function restosOpen(){
@@ -994,6 +997,7 @@ function show(){
   let t=(location.hash||"#today").slice(1);
   if(t==="place"){t="infos";setTimeout(versPlace,150)}
   if(t==="place-demi"){t="infos";setTimeout(()=>versPlace(0,"carte-demi"),150)}
+  if(t==="photos"){t="today";setTimeout(versPhotos,150)}
   if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
   if(t==="avis-apercu"){AVP=true;avis();t="avis"}
   const id=(TABS.some(x=>x[0]===t)||t==="avis")?t:"today";
@@ -1038,7 +1042,7 @@ function regles(){
   box.onscroll=chk;setTimeout(chk,50);
 }
 $("#rok").addEventListener("change",e=>{$("#rgo").disabled=!e.target.checked});
-$("#rgo").addEventListener("click",()=>{track("reglement");rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
+$("#rgo").addEventListener("click",()=>{if(location.hash==="#photos")setTimeout(versPhotos,300);track("reglement");rulesOK=true;store.set("reglesOK","1");$("#rules").hidden=true;document.body.classList.remove("rlock")});
 /* ---- page d'accueil verrouillée jusqu'à l'ouverture ---- */
 const OUVERTURE=HP(2026,11,10,10,0);
 const p2=n=>String(n).padStart(2,"0");
