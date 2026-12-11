@@ -348,13 +348,24 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "12 déc. 2026, 00h15";
-const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
+const MAJ = "12 déc. 2026, 00h25";
+const GROUPES_J = { /* groupes de chaque jour */
+ j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
   {n:"Groupe 3", c:"#c2255c", membres:[["Jad"],["Nel"],["Djamel"]]},
   {n:"Groupe 4", c:"#2b8a3e", membres:[["Kemel"],["Hichem"],["Dahou"],["Amine"]]}
-];
+ ],
+ j2:[ /* samedi 12 */
+  {n:"Groupe 1", c:"#e8590c", membres:[["Bastien"],["Kemel"],["Djamel"],["Hichem"]]},
+  {n:"Groupe 2", c:"#1c7ed6", membres:[["Abdallah"],["Kaïs"],["Amine"],["Dahou"]]},
+  {n:"Groupe 3", c:"#c2255c", membres:[["Hafid"],["Mokhtar"],["Hocine"],["Billel"]]},
+  {n:"Groupe 4", c:"#2b8a3e", membres:[["Jad"],["Nel"],["Walid"],["Yassine"]]}
+ ]
+};
+const GROUPES = GROUPES_J.j1;
+/* groupes à afficher pour un jour : ceux du jour, sinon les derniers donnés */
+function grpJour(jid){const k=["j1","j2","j3","j4"];for(let i=k.indexOf(jid);i>=0;i--)if(GROUPES_J[k[i]])return {g:GROUPES_J[k[i]],jid:k[i]};return {g:GROUPES,jid:"j1"}}
 /* date de chaque jour [année, mois (0 = janvier), jour] */
 const DATES = {j1:[2026,11,11], j2:[2026,11,12], j3:[2026,11,13], j4:[2026,11,14]};
 /* conseil du coach du jour */
@@ -579,8 +590,9 @@ function planning(){
   $("#planning").innerHTML=`<h2>Entraînements · ${esc(j.court)}</h2>`+(rows.length?`<div class="card"><ul class="sched">${rows.map(([h,gs,ty])=>`<li><time>${esc(h.split(" – ")[0])}<small>→ ${esc(h.split(" – ")[1])}</small></time><div><span class="ctype ${ty==="m"?"m":"e"}">${esc(TYPE_CRENEAU[ty||"e"])}</span>${gs.map(g=>`<span class="gpill${g===mine?" me":""}" style="background:${col(g)}">${esc(g)}${g===mine?" · moi":""}</span>`).join("")}</div></li>`).join("")}</ul></div>`:`<div class="card">Pas d'entraînement aujourd'hui : c'est le jour du départ.</div>`);
 }
 function groupes(){
+  const GJ=grpJour(jour),JG=JOURS.find(x=>x.id===GJ.jid);
   const detail=g=>{
-    const cr=Object.entries(PLANNING).flatMap(([jid,rows])=>rows.filter(r=>r[1].includes(g.n)).map(r=>[JOURS.find(x=>x.id===jid).court,r[0],r[2]]));
+    const cr=(PLANNING[GJ.jid]||[]).filter(r=>r[1].includes(g.n)).map(r=>[JG.court,r[0],r[2]]);
     return `<div class="gbody fade">
     <ul class="members">${g.membres.map(([n])=>`<li>${esc(n)}</li>`).join("")}</ul>
     <h3 style="font-size:17px;margin:18px 0 6px">Créneaux</h3>
@@ -589,8 +601,8 @@ function groupes(){
   };
   const seg=`<div class="seg" role="tablist"><button role="tab" data-sub="padel" aria-selected="${sub==="padel"}">Groupes de padel</button><button role="tab" data-sub="chambres" aria-selected="${sub==="chambres"}">Chambres</button></div>`;
   if(sub==="chambres"){$("#groupes").innerHTML=`<h2>Groupes</h2>${seg}${chambres()}`;return}
-  $("#groupes").innerHTML=`<h2>Groupes</h2>${seg}<div class="card annonce" style="margin-bottom:14px"><b>Groupes du vendredi 11 décembre</b>Les groupes changeront les autres jours : on vous les donnera ici.</div><p class="tag" style="margin:0 0 14px">Touche ton groupe pour voir tes coéquipiers.</p><div class="acc">`+
-  GROUPES.map(g=>{const o=g.n===open;return `<div class="gcard ${g.n===mine?"mine":""} ${o?"open":""}" style="border-left:8px solid ${g.c}" id="g-${esc(g.n.replace(/\s/g,""))}">
+  $("#groupes").innerHTML=`<h2>Groupes</h2>${seg}<div class="card annonce" style="margin-bottom:14px"><b>Groupes du ${esc(JG.long.toLowerCase())}</b>${GJ.jid===jour?"Les groupes changent chaque jour : utilise les jours en haut pour voir les autres.":`Les groupes du ${esc(JOURS.find(x=>x.id===jour).long.split(" ")[0].toLowerCase())} seront donnés ici. En attendant, voici ceux du ${esc(JG.long.split(" ")[0].toLowerCase())}.`}</div><p class="tag" style="margin:0 0 14px">Touche ton groupe pour voir tes coéquipiers.</p><div class="acc">`+
+  GJ.g.map(g=>{const o=g.n===open;return `<div class="gcard ${g.n===mine?"mine":""} ${o?"open":""}" style="border-left:8px solid ${g.c}" id="g-${esc(g.n.replace(/\s/g,""))}">
     <button class="ghead" data-g="${esc(g.n)}" aria-expanded="${o}"><span><h3><span class="dot" style="background:${g.c}"></span>${esc(g.n)}${g.n===mine?' <span class="tag">· mon groupe</span>':""}</h3>${o?"":`<p class="tag" style="margin:6px 0 0">${g.membres.map(m=>esc(m[0])).join(", ")}</p>`}</span><span class="chev">${o?"−":"+"}</span></button>
     ${o?detail(g):""}</div>`}).join("")+`</div>`;
 }
@@ -616,7 +628,7 @@ function scores(){
   const {T,get}=classement();
   const max=Math.max(1,...T.map(t=>t.p));
   const played=SESSIONS.map((_,i)=>MATCHS.some(m=>m[0]===i)||AJUST.some(a=>a[0]===i));
-  const mineJ=(GROUPES.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
+  const mineJ=(grpJour(jour).g.find(g=>g.n===mine)||{membres:[]}).membres.map(m=>m[0]);
   const last=MATCHS.slice().reverse().slice(0,8);
   const seg=`<div class="seg" role="tablist"><button role="tab" data-ss="classement" aria-selected="${ssub==="classement"}">Classement</button><button role="tab" data-ss="niveau" aria-selected="${ssub==="niveau"}">Mon niveau</button></div>`;
   if(ssub==="niveau"){$("#scores").innerHTML=`<h2>Mon niveau</h2>${seg}<div class="nv" id="nvbox"></div>`;nOpen();return}
@@ -1004,7 +1016,7 @@ function show(){
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
   if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
   document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  document.querySelector(".days").style.display=(id==="today"||id==="planning")?"":"none";
+  document.querySelector(".days").style.display=(id==="today"||id==="planning"||id==="groupes")?"":"none";
 }
 function render(){days();today();planning();groupes();scores();infos();avis();show()}
 $("#maj").textContent=MAJ;
