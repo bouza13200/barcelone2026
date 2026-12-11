@@ -254,6 +254,14 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .nivc{display:flex;gap:12px;align-items:center}.nivc svg{flex:none;color:var(--acc)}
 .mcard2 .ico.light{background:#fff;border:1.5px solid var(--line)}.mcard2 .ico{width:56px;height:56px;border-radius:12px;background:var(--brand2);display:flex;align-items:center;justify-content:center;color:#fff}
 .note.credit{margin-top:2px;font-size:11px;opacity:.8}.note.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.avq{font-size:19px;margin:0}.avsub{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.avst{display:flex;gap:4px;margin:8px 0 0}.avst button{width:46px;height:46px;border:0;background:none;font-size:34px;line-height:1;color:#d6d5e4;cursor:pointer;padding:0}.avst button.on{color:#f5a623}
+.avnps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:8px}.avnps button{min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;padding:0}.avnps button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.avitem{padding:14px 0;border-top:1px solid var(--line)}.avitem:first-of-type{border-top:0}.avitem>b{font-size:16px;display:block}
+.avitem textarea,.avitem input[type=text]{width:100%;margin-top:8px;font:15px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.avch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.avch button{min-height:42px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}.avch button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.avpriv{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);font-size:14px}.avpriv svg{flex:none;margin-top:2px;color:var(--acc)}
+.avsend{display:flex;width:100%;justify-content:center;min-height:54px;font-size:17px;margin-top:6px}.avsend:disabled{opacity:.5}
 </style>
 </head>
 <body class="locked">
@@ -313,6 +321,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
   <section id="groupes"></section>
   <section id="scores"></section>
   <section id="infos"></section>
+  <section id="avis"></section>
   <p class="note">Dernière mise à jour : <span id="maj"></span>.</p>
   <p class="note credit">Réalisation <a href="https://is-websolution.fr/" target="_blank" rel="noopener">IS Web Solution</a></p>
 </main>
@@ -321,7 +330,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "11 déc. 2026, 10h20";
+const MAJ = "11 déc. 2026, 13h45";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
@@ -449,10 +458,10 @@ function vols(){
 }
 function today(){
   const j=JOURS.find(x=>x.id===jour);
-  if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${nivCard()}${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
+  if(!j.annonce){$("#today").innerHTML=`<h2>${esc(j.long)}</h2>${avCard()}${nivCard()}${vols()}${podium()}${duo()}${merci()}${photos()}`;return}
   $("#today").innerHTML=`<h2>${esc(j.long)}</h2>
   ${j.annonce.lieu?`<div class="card annonce masters"><img src="masters.jpg" alt="Premier Padel Finals Barcelona" width="72" height="72"><div><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}<p style="margin:10px 0 0"><a class="btn" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Lieu du Masters</a></p>${jour==="j3"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet">Récupère ta place pour la finale →</a></p>`:jour==="j2"?`<p style="margin:6px 0 0"><a class="tlink" href="#" data-sheet="billet-demi">Récupère ta place pour la demi-finale →</a></p>`:""}</div></div>`:`<div class="card annonce"><b>${esc(j.annonce.t)}</b>${esc(j.annonce.d)}</div>`}
-  ${nivCard()}
+  ${avCard()}${nivCard()}
   ${vols()}
   ${duo()}
   ${j.prog.length?`<div class="card"><ul class="sched">${j.prog.map(([h,f,t,d,lk])=>`<li><time class="${/^\d/.test(h)?"":"txt"}">${esc(h)}${f?`<small>→ ${esc(f)}</small>`:""}</time><div><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:""}${lk==="niv"?`<a class="tlink" href="#scores" data-niv>${t.startsWith("Bilan final")?"Faire mon bilan final →":"Faire mon bilan de départ →"}</a>`:lk==="billet"?`<a class="tlink" href="#" data-sheet="billet">Récupère ta place →</a>`:lk==="billet-demi"?`<a class="tlink" href="#" data-sheet="billet-demi">Récupère ta place →</a>`:lk&&lk.startsWith("resto:")?`<a class="tlink" href="${esc(INFOS.restos[+lk.slice(6)][3])}" target="_blank" rel="noopener">Itinéraire du restaurant →</a>`:""}</div></li>`).join("")}</ul></div>`:""}
@@ -573,6 +582,7 @@ function infos(){
   <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
   <div class="card annonce" id="carte-place"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
   <div class="card annonce" id="carte-demi"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la demi-finale (samedi)</b>Pour Djessim, Bastien, Dahou, Amine et Kemel : choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet-demi">Récupère ta place</button></p></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ton avis sur le stage</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Questionnaire anonyme de fin de stage, ouvert à partir de dimanche soir.</p><a class="btn ghost" href="#avis">Donner mon avis</a></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Chaque soir, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
@@ -582,6 +592,66 @@ function infos(){
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Contacts</h3>${INFOS.contacts.map(([n,r,t,w])=>`<div class="contact"><div><b>${esc(n)}</b><div class="tag" style="display:block">${esc(r)}</div><div class="num">${esc(t)}</div></div><a class="btn wa" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>`).join("")}<div class="contact"><div><b>Urgences</b><div class="tag">Numéro européen, gratuit</div><div class="tag" style="margin-top:2px">À composer directement sur le téléphone</div></div><span class="sos">112</span></div></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">À ne pas oublier</h3><ul style="margin:0;padding-left:20px">${INFOS.rappels.map(r=>Array.isArray(r)?`<li class="hi ${r[2]||""}"><img src="masters.jpg" alt="" width="40" height="40"><span><b>${esc(r[0])}</b>${esc(r[1])}</span></li>`:`<li>${esc(r)}</li>`).join("")}</ul></div>`;
 }
+/* ================= AVIS DE FIN DE STAGE (anonyme) ================= */
+const AVIS_OUV=HP(2026,11,13,21,0); /* ouverture : dimanche 21h, avec le bilan final */
+const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Aeropuerto Viladecans"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'appli du stage",""],["prix","Le rapport qualité / prix",""]];
+const AV_CHOIX=[
+ ["revenir","Reviendrais-tu à un prochain stage Daoud Padel ?",["Oui, c'est sûr","Probablement","Je ne sais pas","Non"],0],
+ ["hotel4","Serais-tu prêt à payer plus pour un hôtel 4 étoiles ?",["Non, l'hôtel actuel me va","Oui, jusqu'à +50 €","Oui, jusqu'à +100 €","Oui, +150 € ou plus"],0],
+ ["plus","Qu'aimerais-tu en plus au prochain stage ?",["Hôtel 4 étoiles","Plus d'heures d'entraînement","Analyse vidéo de mon jeu","Tenue / kit du stage","Transferts aéroport organisés","Repas inclus (tout compris)","Une activité ou sortie de groupe","Groupes de niveau plus homogènes","Un tournoi interne avec lots"],1],
+ ["supp","Pour ces options, serais-tu prêt à payer un supplément ?",["Non","Oui, si ça en vaut la peine","Oui, sans problème"],0],
+ ["duree","La durée idéale d'un stage pour toi ?",["2 jours","3 jours","4 jours","5 jours ou plus"],0]
+];
+const AV_TEXTES=[["aime","Ce que tu as préféré pendant ce stage"],["ameliorer","Ce qu'on doit améliorer en priorité (sois honnête !)"],["envie","Une destination ou une période qui te ferait envie pour le prochain stage"],["libre","Un dernier mot ?"]];
+const AV={n:{},c:{},ch:{},t:{},busy:false,msg:""};
+const avFait=()=>store.get("avisFait")==="1";
+function avStars(k,v){return `<div class="avst" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" data-avs="${k}" data-v="${i}" aria-label="${i} sur 5" aria-pressed="${v===i}" class="${v>=i?"on":""}">★</button>`).join("")}</div>`}
+function avis(){
+  const box=$("#avis");if(!box)return;
+  const t=new Date(),ouvert=t>=AVIS_OUV;
+  if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Il nous aide vraiment à préparer les prochains stages.</div><p style="margin-top:14px"><a class="btn" href="#today">Retour au planning</a></p>`;return}
+  if(!ouvert&&!orga){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Le questionnaire ouvrira dimanche soir</b>Tu pourras donner ton avis sur tout le stage, de façon anonyme.</div>`;return}
+  box.innerHTML=`<h2>Ton avis sur le stage</h2>
+  ${!ouvert?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, l'envoi est désactivé.</div>`:""}
+  <div class="card"><p class="priv avpriv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>100 % anonyme.</b> Ni ton prénom ni ton téléphone ne sont enregistrés. Sois franc : c'est comme ça qu'on s'améliore.</span></p>
+  <p style="margin:12px 0 0;color:var(--mut)">5 minutes environ. Seule la note globale est obligatoire.</p></div>
+  <div class="card"><h3 class="avq">Ta note globale du stage</h3>${avStars("global",AV.n.global)}
+  <h3 class="avq" style="margin-top:18px">Recommanderais-tu ce stage à un ami ?</h3><p class="avsub">0 = pas du tout, 10 = sans hésiter</p><div class="avnps">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<button type="button" data-avnps="${i}" aria-pressed="${AV.n.nps===i}">${i}</button>`).join("")}</div></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ta note, point par point</h3><p class="avsub" style="margin-bottom:6px">Tu peux ajouter un commentaire sur chaque point.</p>
+  ${AV_NOTES.map(([k,l,s])=>`<div class="avitem"><b>${esc(l)}</b>${s?`<span class="avsub">${esc(s)}</span>`:""}${avStars(k,AV.n[k])}<textarea data-avc="${k}" rows="1" maxlength="600" placeholder="Un commentaire ? (facultatif)">${esc(AV.c[k]||"")}</textarea></div>`).join("")}</div>
+  <div class="card">${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}</div>`).join("")}</div>
+  <div class="card">${AV_TEXTES.map(([k,l])=>`<div class="avitem"><b>${esc(l)}</b><textarea data-avt="${k}" rows="3" maxlength="1500">${esc(AV.t[k]||"")}</textarea></div>`).join("")}</div>
+  ${AV.msg?`<p class="nverr" role="alert" style="color:#c92a2a;font-weight:600">${esc(AV.msg)}</p>`:""}
+  <button class="btn or avsend" data-avsend${(!ouvert||AV.busy)?" disabled":""}>${AV.busy?"Envoi…":"Envoyer mon avis"}</button>`;
+}
+function avCard(){
+  if(avFait()||new Date()<AVIS_OUV)return "";
+  return `<div class="card annonce"><b>⭐ Donne ton avis sur le stage</b>Questionnaire anonyme, 5 minutes, pour améliorer les prochains stages.<p style="margin:12px 0 0"><a class="btn or" href="#avis">Donner mon avis</a></p></div>`;
+}
+document.addEventListener("click",async e=>{
+  const s=e.target.closest("[data-avs]");
+  if(s){const k=s.dataset.avs,v=+s.dataset.v;AV.n[k]=v;s.parentNode.querySelectorAll("button").forEach(b=>{const i=+b.dataset.v;b.classList.toggle("on",i<=v);b.setAttribute("aria-pressed",i===v)});return}
+  const n=e.target.closest("[data-avnps]");
+  if(n){AV.n.nps=+n.dataset.avnps;n.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.avnps===AV.n.nps));return}
+  const c=e.target.closest("[data-avch]");
+  if(c){const k=c.dataset.avch,o=c.textContent;
+    if(c.dataset.m==="1"){const a=AV.ch[k]||[];AV.ch[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o];c.setAttribute("aria-pressed",AV.ch[k].includes(o))}
+    else{AV.ch[k]=AV.ch[k]===o?undefined:o;c.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===AV.ch[k]))}
+    return}
+  if(e.target.closest("[data-avsend]")){
+    if(!AV.n.global){AV.msg="Donne au moins ta note globale (les étoiles en haut).";avis();$("#avis").scrollIntoView();return}
+    AV.busy=true;AV.msg="";avis();
+    try{const r=await fetch("avis.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n:AV.n,c:AV.c,ch:AV.ch,t:AV.t}),cache:"no-store"});
+      let j={};try{j=await r.json()}catch(err){}
+      if(!r.ok)throw new Error(j.err||"Envoi impossible pour le moment. Réessaie dans un instant.");
+      store.set("avisFait","1");AV.busy=false;avis();today();window.scrollTo(0,0);return}
+    catch(err){AV.busy=false;AV.msg=err.message&&err.message!=="Failed to fetch"?err.message:"Pas de connexion. Réessaie dans un instant.";avis()}
+  }
+});
+document.addEventListener("input",e=>{
+  const c=e.target.closest("[data-avc]");if(c){AV.c[c.dataset.avc]=c.value;return}
+  const t=e.target.closest("[data-avt]");if(t){AV.t[t.dataset.avt]=t.value}
+});
 /* ================= FENÊTRES : place de la finale, restaurants ================= */
 const IC_TICKET=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`;
 const BILLET_DEMI=["Djessim","Bastien","Dahou","Amine","Kemel"];
@@ -858,13 +928,13 @@ function show(){
   if(t==="place"){t="infos";setTimeout(versPlace,150)}
   if(t==="place-demi"){t="infos";setTimeout(()=>versPlace(0,"carte-demi"),150)}
   if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
-  const id=TABS.some(x=>x[0]===t)?t:"today";
+  const id=(TABS.some(x=>x[0]===t)||t==="avis")?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
   if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
   document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.querySelector(".days").style.display=(id==="today"||id==="planning")?"":"none";
 }
-function render(){days();today();planning();groupes();scores();infos();show()}
+function render(){days();today();planning();groupes();scores();infos();avis();show()}
 $("#maj").textContent=MAJ;
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-j]");if(c){jour=c.dataset.j;render();return}
