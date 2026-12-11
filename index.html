@@ -366,7 +366,7 @@ const VOL_NOTE = "Se présenter à l'aéroport 2 heures avant le vol.";
 const JOURS = [
   {id:"j1", court:"Ven. 11", long:"Vendredi 11 décembre",
    annonce:{t:"Bienvenue à Barcelone !", d:"Premiers entraînements cet après-midi au Vila Padel Indoor Club."},
-   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["18h00","","Matchs supervisés",""],["20h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:0"]]},
+   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["14h30","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 1 et 2 · Départ au club de padel"],["16h00","","Rendez-vous dans le hall de l'hôtel","Entraînement groupes 3 et 4 · Départ au club de padel"],["21h30","","Matchs supervisés","Nouvel horaire : les terrains de 18h n'étaient pas disponibles"],["Après les matchs","","Rendez-vous au restaurant","Steak House Barcelona · on vit à l'espagnole : on mange tard !","resto:0"]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
    prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:1"]]},
@@ -379,14 +379,14 @@ const JOURS = [
 ];
 const TYPE_CRENEAU = {e:"Entraînement", m:"Matchs supervisés et coachés"};
 const PLANNING = { /* créneaux par groupe ; 3e valeur "m" = matchs, sinon entraînement */
-  j1:[["15h00 – 16h30",["Groupe 1","Groupe 2"]],["16h30 – 18h00",["Groupe 3","Groupe 4"]],["18h00 – 19h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j1:[["15h00 – 16h30",["Groupe 1","Groupe 2"]],["16h30 – 18h00",["Groupe 3","Groupe 4"]],["21h30 – 23h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j2:[["10h00 – 12h00",["Groupe 1","Groupe 2"]],["12h00 – 14h00",["Groupe 3","Groupe 4"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j4:[]
 };
 /* ---- SCORES INDIVIDUELS, tournoi montée-descente (les paires changent) ----
    Victoire = 3 pts, défaite = 1 pt. Égalité : différence de jeux, puis jeux gagnés */
-const SESSIONS = ["Ven. 18h","Sam. 21h","Dim. 21h"];
+const SESSIONS = ["Ven. 21h30","Sam. 21h","Dim. 21h"];
 const PTS_V = 3, PTS_D = 1;
 /* ---- CHAMBRES : places = capacité ; les places libres s'affichent « en attente » ---- */
 const CHAMBRES = [
@@ -570,7 +570,7 @@ function scores(){
   if(ssub==="niveau"){$("#scores").innerHTML=`<h2>Mon niveau</h2>${seg}<div class="nv" id="nvbox"></div>`;nOpen();return}
   $("#scores").innerHTML=`<h2>Classement</h2>${seg}
   <div class="card"><ol class="rank">${T.map((t,i)=>{const me=mineJ.includes(t.n);return `<li><span class="pos">${i+1}</span><div><b>${esc(t.n)}</b>${me?' <span class="tag">· ton groupe</span>':""}<div class="tag" style="display:block;font-weight:500">${t.v} V – ${t.d} D · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</div><div class="bar"><i style="width:${t.p/max*100}%;background:${i===0?"var(--acc)":"var(--brand2)"}"></i></div></div><div class="pts">${t.p}<small>pts</small></div></li>`}).join("")}</ol></div>
-  ${!MATCHS.length?`<div class="card annonce"><b>Les matchs n'ont pas encore commencé</b>Premiers matchs vendredi à 18h. Le classement se met à jour après chaque session.</div>`:`<h3 style="font-size:20px;margin:22px 0 10px">Points par session</h3>
+  ${!MATCHS.length?`<div class="card annonce"><b>Les matchs n'ont pas encore commencé</b>Premiers matchs vendredi à 21h30. Le classement se met à jour après chaque session.</div>`:`<h3 style="font-size:20px;margin:22px 0 10px">Points par session</h3>
   <div class="card scroll"><table><thead><tr><th>Joueur</th>${SESSIONS.map((x,i)=>played[i]?`<th style="text-align:right;white-space:nowrap">${esc(x)}</th>`:"").join("")}</tr></thead><tbody>${T.map(t=>`<tr><td>${esc(t.n)}</td>${t.s.map((v,i)=>played[i]?`<td style="text-align:right;font-variant-numeric:tabular-nums">${v}</td>`:"").join("")}</tr>`).join("")}</tbody></table></div>
   <h3 style="font-size:20px;margin:22px 0 10px">Derniers matchs</h3>
   <div class="card">${last.map(([se,te,a,b,x,y])=>{return `<div class="tag" style="margin-top:10px">${esc(SESSIONS[se])} · Terrain ${te}${te===1?" (haut)":""}</div><div class="match" style="border-top:0;padding-top:2px"><span class="${x>y?"w":""}">${esc(a.join(" & "))}</span><span class="s">${x}-${y}</span><span class="r ${y>x?"w":""}">${esc(b.join(" & "))}</span></div>`}).join("")}</div>`}
