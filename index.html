@@ -332,7 +332,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "11 déc. 2026, 20h55";
+const MAJ = "11 déc. 2026, 21h00";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
@@ -367,13 +367,13 @@ const VOL_NOTE = "Se présenter à l'aéroport 2 heures avant le vol.";
 const JOURS = [
   {id:"j1", court:"Ven. 11", long:"Vendredi 11 décembre",
    annonce:{t:"Bienvenue à Barcelone !", d:"Premiers entraînements cet après-midi au Vila Padel Indoor Club."},
-   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["15h00","18h00","Suite entraînements et matchs libres","Tous les groupes"],["21h30","","Matchs supervisés","Nouvel horaire : les terrains de 18h n'étaient pas disponibles"],["Après les matchs","","Rendez-vous au restaurant","Habib's Village · on vit à l'espagnole : on mange tard !","resto:0"]]},
+   prog:[["Avant 14h","","Évalue ton niveau de départ","12 questions, 3 minutes","niv"],["15h00","18h00","Suite entraînements et matchs libres","Tous les groupes"],["21h30","","Matchs supervisés","Nouvel horaire : les terrains de 18h n'étaient pas disponibles"]]},
   {id:"j2", court:"Sam. 12", long:"Samedi 12 décembre",
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:1"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:0"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
    annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
-   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:2"]]},
+   prog:[["08h00","10h00","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:1"]]},
   {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
    annonce:null,
    prog:[]}
@@ -416,8 +416,7 @@ const INFOS = {
   club:["Vila Padel Indoor Club","Entraînements","https://maps.app.goo.gl/KMJaS8Z1JXx61kD97"],
   distance:"",
   contacts:[["Smaail","Coordinateur","+33 6 17 39 93 33","33617399333"],["Djessim","Responsable padel","+33 7 68 38 61 58","33768386158"]],
-  restos:[["Vendredi · après les matchs","Habib's Village","Carrer de l'Arquitecte Sert, 17-19 · Sant Martí","https://maps.app.goo.gl/KyAnJwERYUd5RAqv9"],
-           ["Samedi · 22h30","Mimi Tapas Restaurant","Restaurant méditerranéen · tapas","https://maps.app.goo.gl/Kg3wAU1HJGTKzkUe6"],
+  restos:[["Samedi · 22h30","Mimi Tapas Restaurant","Restaurant méditerranéen · tapas","https://maps.app.goo.gl/Kg3wAU1HJGTKzkUe6"],
            ["Dimanche · 22h30","Steak House Barcelona","Carrer de Mallorca, 266 · Eixample","https://maps.app.goo.gl/3Db4vDnRFi7dDq1P6"]],
   masters:["Premier Padel Finals – Palau Sant Jordi","Demi-finales (samedi) et finales (dimanche)","https://maps.app.goo.gl/4Myf6f2VTTbpQXRp7"],
   site:"https://www.daoudpadel.com",
@@ -585,7 +584,7 @@ function infos(){
   <div class="card annonce" id="carte-place"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
   <div class="card annonce" id="carte-demi"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la demi-finale (samedi)</b>Pour Djessim, Bastien, Dahou, Amine et Kemel : choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet-demi">Récupère ta place</button></p></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ton avis sur le stage</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Questionnaire anonyme de fin de stage, ouvert à partir de dimanche soir.</p><a class="btn ghost" href="#avis">Donner mon avis</a></div>
-  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Chaque soir, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Samedi et dimanche soir, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Espagnol de survie</h3><table class="es"><tbody>${INFOS.espagnol.map(([f,e])=>`<tr><td>${esc(f)}</td><td lang="es"><b>${esc(e)}</b></td></tr>`).join("")}</tbody></table></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Traducteur</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Pour toutes les autres phrases.</p><a class="btn or" href="https://translate.google.com/?sl=fr&amp;tl=es&amp;op=translate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.6-3.4 6.4-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>Ouvrir Google Traduction</a></div>
@@ -686,7 +685,7 @@ function versPlace(n=0,id="carte-place"){const c=document.getElementById(id),inf
 const billetOpen=(ev="finale")=>{if(BEV!==ev){BEV=ev;B.msg="";B.nom="";B.code=""}sheetOpen(ev==="demi"?"Demi-finale du Masters · samedi 12":"Finale du Masters · dimanche 15h",ev==="demi"?"Ta place pour la demi-finale":"Récupère ta place",billetVue())};
 const billetMaj=()=>{$("#shb").innerHTML=billetVue()};
 function restosOpen(){
-  sheetOpen("Chaque soir","Nos restaurants",`<p>On se retrouve au resto pour partager un bon moment et débriefer la journée.</p>${INFOS.restos.map(([j,n,a,u])=>`<div class="resto"><span class="tag">${esc(j)}</span><h3>${esc(n)}</h3><p>${esc(a)}</p><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></div>`).join("")}`);
+  sheetOpen("Samedi et dimanche soir","Nos restaurants",`<p>On se retrouve au resto pour partager un bon moment et débriefer la journée.</p>${INFOS.restos.map(([j,n,a,u])=>`<div class="resto"><span class="tag">${esc(j)}</span><h3>${esc(n)}</h3><p>${esc(a)}</p><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></div>`).join("")}`);
 }
 $("#shx").addEventListener("click",sheetClose);
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")sheetClose()});
