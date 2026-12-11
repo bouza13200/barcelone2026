@@ -605,15 +605,16 @@ const AV_CHOIX=[
 ];
 const AV_TEXTES=[["aime","Ce que tu as préféré pendant ce stage"],["ameliorer","Ce qu'on doit améliorer en priorité (sois honnête !)"],["envie","Une destination ou une période qui te ferait envie pour le prochain stage"],["libre","Un dernier mot ?"]];
 const AV={n:{},c:{},ch:{},t:{},busy:false,msg:""};
-const avFait=()=>store.get("avisFait")==="1";
+let AVP=false; /* aperçu organisateur via #avis-apercu */
+const avFait=()=>!AVP&&store.get("avisFait")==="1";
 function avStars(k,v){return `<div class="avst" role="radiogroup">${[1,2,3,4,5].map(i=>`<button type="button" data-avs="${k}" data-v="${i}" aria-label="${i} sur 5" aria-pressed="${v===i}" class="${v>=i?"on":""}">★</button>`).join("")}</div>`}
 function avis(){
   const box=$("#avis");if(!box)return;
   const t=new Date(),ouvert=t>=AVIS_OUV;
   if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Il nous aide vraiment à préparer les prochains stages.</div><p style="margin-top:14px"><a class="btn" href="#today">Retour au planning</a></p>`;return}
-  if(!ouvert&&!orga){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Le questionnaire ouvrira dimanche soir</b>Tu pourras donner ton avis sur tout le stage, de façon anonyme.</div>`;return}
+  if(!ouvert&&!orga&&!AVP){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Le questionnaire ouvrira dimanche soir</b>Tu pourras donner ton avis sur tout le stage, de façon anonyme.</div>`;return}
   box.innerHTML=`<h2>Ton avis sur le stage</h2>
-  ${!ouvert?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, l'envoi est désactivé.</div>`:""}
+  ${(!ouvert||AVP)?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, tu peux tout essayer, mais l'envoi est désactivé.</div>`:""}
   <div class="card"><p class="priv avpriv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>100 % anonyme.</b> Ni ton prénom ni ton téléphone ne sont enregistrés. Sois franc : c'est comme ça qu'on s'améliore.</span></p>
   <p style="margin:12px 0 0;color:var(--mut)">5 minutes environ. Seule la note globale est obligatoire.</p></div>
   <div class="card"><h3 class="avq">Ta note globale du stage</h3>${avStars("global",AV.n.global)}
@@ -623,7 +624,7 @@ function avis(){
   <div class="card">${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}</div>${k==="services"?`<div class="avitem"><b>Quel budget maximum serais-tu prêt à mettre pour un stage haut de gamme ?</b><span class="avsub">Pour un stage de 4 jours comme celui-ci, avec ces services</span><div class="avbud"><input type="text" inputmode="numeric" data-avbud maxlength="5" placeholder="Ex. : 900" value="${AV.budget||""}"><span>€</span></div></div>`:""}`).join("")}</div>
   <div class="card">${AV_TEXTES.map(([k,l])=>`<div class="avitem"><b>${esc(l)}</b><textarea data-avt="${k}" rows="3" maxlength="1500">${esc(AV.t[k]||"")}</textarea></div>`).join("")}</div>
   ${AV.msg?`<p class="nverr" role="alert" style="color:#c92a2a;font-weight:600">${esc(AV.msg)}</p>`:""}
-  <button class="btn or avsend" data-avsend${(!ouvert||AV.busy)?" disabled":""}>${AV.busy?"Envoi…":"Envoyer mon avis"}</button>`;
+  <button class="btn or avsend" data-avsend${(!ouvert||AVP||AV.busy)?" disabled":""}>${AV.busy?"Envoi…":"Envoyer mon avis"}</button>`;
 }
 function avCard(){
   if(avFait()||new Date()<AVIS_OUV)return "";
@@ -930,6 +931,7 @@ function show(){
   if(t==="place"){t="infos";setTimeout(versPlace,150)}
   if(t==="place-demi"){t="infos";setTimeout(()=>versPlace(0,"carte-demi"),150)}
   if(t==="niveau"){store.set("nivPop","1");if(ssub!=="niveau"){ssub="niveau";scores()}t="scores"}
+  if(t==="avis-apercu"){AVP=true;avis();t="avis"}
   const id=(TABS.some(x=>x[0]===t)||t==="avis")?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
   if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
