@@ -331,7 +331,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "11 déc. 2026, 13h35";
+const MAJ = "11 déc. 2026, 14h35";
 const GROUPES = [ /* groupes du vendredi 11 décembre (ils changeront les autres jours) */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
   {n:"Groupe 2", c:"#1c7ed6", membres:[["Hafid"],["Mokhtar"],["Kaïs"],["Hocine"]]},
@@ -410,10 +410,10 @@ const MATCHS = [
 /* points ajoutés à la main : [session, joueur, points] */
 const AJUST = [];
 const INFOS = {
-  hotel:["ibis Barcelona Aeropuerto Viladecans","Hébergement","https://maps.app.goo.gl/BVFjBp6FDQm27B3eA"],
-  hotelInfo:{adresse:"Carretera de Barcelona, 84 – 08840 Viladecans · arrivée à partir de 14h, départ avant 12h"},
+  hotel:["ibis Barcelona Castelldefels","Hébergement","https://www.google.com/maps/search/?api=1&query=ibis+Barcelona+Castelldefels+Passeig+del+Ferrocarril+342+08860+Castelldefels"],
+  hotelInfo:{adresse:"Passeig del Ferrocarril, 342 – 08860 Castelldefels · arrivée à partir de 14h, départ avant 12h"},
   club:["Vila Padel Indoor Club","Entraînements","https://maps.app.goo.gl/KMJaS8Z1JXx61kD97"],
-  distance:"5 min à pied · 400 m",
+  distance:"",
   contacts:[["Smaail","Coordinateur","+33 6 17 39 93 33","33617399333"],["Djessim","Responsable padel","+33 7 68 38 61 58","33768386158"]],
   restos:[["Vendredi · 20h30","Steak House Barcelona","Carrer de Mallorca, 266 · Eixample","https://maps.app.goo.gl/3Db4vDnRFi7dDq1P6"],
            ["Samedi · 22h30","Mimi Tapas Restaurant","Restaurant méditerranéen · tapas","https://maps.app.goo.gl/Kg3wAU1HJGTKzkUe6"],
@@ -595,7 +595,7 @@ function infos(){
 }
 /* ================= AVIS DE FIN DE STAGE (anonyme) ================= */
 const AVIS_OUV=HP(2026,11,13,21,0); /* ouverture : dimanche 21h, avec le bilan final */
-const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Aeropuerto Viladecans"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'appli du stage",""],["prix","Le rapport qualité / prix",""]];
+const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Castelldefels"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'appli du stage",""],["prix","Le rapport qualité / prix",""]];
 const AV_CHOIX=[
  ["revenir","Reviendrais-tu à un prochain stage Daoud Padel ?",["Oui, c'est sûr","Probablement","Je ne sais pas","Non"],0],
  ["servplus","Serais-tu prêt à payer plus pour avoir davantage de services ?",["Oui","Peut-être","Non"],0],
