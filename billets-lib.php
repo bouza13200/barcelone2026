@@ -6,7 +6,7 @@ function b_lire($h) { rewind($h); return json_decode(stream_get_contents($h), tr
 function b_ecrire($h, $db) { ftruncate($h, 0); rewind($h); fwrite($h, json_encode($db, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)); fflush($h); }
 // Interrupteur : false = places masquées (« disponibles prochainement »), true = récupérables avec le code.
 const BILLETS_OUVERTS = false;
-const BILLETS_DEMI = ['Kaïs','Bastien','Dahou','Amine','Kemel'];
+const BILLETS_DEMI = ['Kaïs','Bastien','Dahou','Amine','Kemel','Djessim','Jad'];
 const BILLETS_OUVERTS_DEMI = true;
 function b_ouverts($ev = EV) { return $ev === 'demi' ? BILLETS_OUVERTS_DEMI : BILLETS_OUVERTS; }
 define('EV', (($_GET['ev'] ?? $_POST['ev'] ?? '') === 'demi') ? 'demi' : 'finale');
