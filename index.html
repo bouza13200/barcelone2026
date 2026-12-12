@@ -349,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "12 déc. 2026, 00h45";
+const MAJ = "12 déc. 2026, 12h05";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -649,7 +649,7 @@ function infos(){
   ${[INFOS.hotel,INFOS.club].map(([n,a,u],i)=>`<div class="card mcard2">${i===0?`<img src="ibis.png" alt="ibis Hotels" width="56" height="56">`:`<img src="padel.png" alt="" width="56" height="56" style="border:1.5px solid var(--line)">`}<div><span class="tag">${esc(a)}</span><h3 style="font-size:20px;margin-top:4px">${esc(n)}</h3>${i===0&&INFOS.hotelInfo.adresse?`<p style="margin:4px 0 10px;color:var(--mut);font-size:15px">${esc(INFOS.hotelInfo.adresse)}</p>`:""}<p style="margin:12px 0 0"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans Maps</a></p></div></div>`).join(INFOS.distance?`<div class="walk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>${esc(INFOS.distance)}</div>`:"")}
   <div class="card mcard2"><img src="masters.jpg" alt="Premier Padel Finals" width="56" height="56"><div><span class="tag">${esc(INFOS.masters[1])}</span><h3 style="font-size:20px;margin-top:4px">${esc(INFOS.masters[0])}</h3><p style="margin:12px 0 0"><a class="btn ghost" href="${esc(INFOS.masters[2])}" target="_blank" rel="noopener">Itinéraire vers le complexe</a></p></div></div>
   <div class="card annonce" id="carte-place"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la finale</b>Choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet">Récupère ta place</button></p></div>
-  <div class="card annonce" id="carte-demi"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la demi-finale (samedi)</b>Pour Djessim, Bastien, Dahou, Amine et Kemel : choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet-demi">Récupère ta place</button></p></div>
+  <div class="card annonce" id="carte-demi"><div class="ticket">${IC_TICKET}<div><b>Ta place pour la demi-finale (samedi)</b>Pour Kaïs, Bastien, Dahou, Amine et Kemel : choisis ton prénom, tape le code reçu sur WhatsApp et télécharge ta place.</div></div><p style="margin:12px 0 0"><button class="btn or" data-sheet="billet-demi">Récupère ta place</button></p></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ton avis sur le stage</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Questionnaire anonyme de fin de stage, ouvert à partir de dimanche soir.</p><a class="btn ghost" href="#avis">Donner mon avis</a></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Nos restaurants</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Samedi et dimanche soir, on se retrouve au resto pour partager un bon moment et débriefer la journée.</p><button class="btn ghost" data-sheet="restos">Voir les restaurants</button></div>
   <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Joueurs à suivre au Masters</h3><p class="tag" style="display:block;margin:0 0 4px">Top 4 des paires (têtes de série du Masters)</p>${INFOS.joueurs.map(([c,...l])=>`<p class="tag" style="display:block;margin:12px 0 6px">${esc(c)}</p><ol class="top4">${l.map((x,i)=>`<li><span class="rk">${i+1}</span>${esc(x)}</li>`).join("")}</ol>`).join("")}</div>
@@ -734,16 +734,16 @@ document.addEventListener("input",e=>{
 });
 /* ================= FENÊTRES : place de la finale, restaurants ================= */
 const IC_TICKET=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>`;
-const BILLET_DEMI=["Djessim","Bastien","Dahou","Amine","Kemel"];
+const BILLET_DEMI=["Kaïs","Bastien","Dahou","Amine","Kemel"];
 const BILLET_NOMS=["Kemel","Walid","Hichem","Djamel","Hafid","Bastien","Yassine","Kaïs","Dahou","Hocine","Jad","Amine","Billel","Nel","Smaïl","Djessim","Mohand"];
 const B={msg:"",busy:false};
 let BEV="finale";const bKey=()=>BEV==="demi"?"billetDemi":"billet";
 const bLocal=()=>{try{return JSON.parse(store.get(bKey())||"{}")||{}}catch(e){return {}}};
 function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
 function sheetClose(){$("#sheet").hidden=true;document.body.classList.remove("rlock")}
-const PLACES_OUVERTES=false; /* passer à true pour rendre les places récupérables */
+const PLACES_OUVERTES={finale:false, demi:true}; /* true = places récupérables avec le code */
 function billetVue(){
-  if(!PLACES_OUVERTES)return `<p style="font-size:17px;color:var(--ink);font-weight:600">🎟️ Les places seront disponibles prochainement.</p><p>On te préviendra sur WhatsApp dès qu'elles seront prêtes, avec ton code personnel.</p>`;
+  if(!PLACES_OUVERTES[BEV])return `<p style="font-size:17px;color:var(--ink);font-weight:600">🎟️ Les places seront disponibles prochainement.</p><p>On te préviendra sur WhatsApp dès qu'elles seront prêtes, avec ton code personnel.</p>`;
   const L=bLocal();
   if(L.url)return `<p>Ta place est prête, ${esc(L.nom)} !</p>${L.place?`<p style="font-weight:700;color:var(--ink)">${esc(L.place)}</p>`:""}<a class="btn or" href="${esc(L.url)}" download>Télécharger ma place (PDF)</a><p style="margin:12px 0 0;font-size:14px">Garde-la sur ton téléphone : elle te sera demandée à l'entrée du Palau Sant Jordi.</p><button class="btn ghost" data-bact="out">Ce n'est pas moi</button>`;
   return `<p>Choisis ton prénom et tape le code reçu sur WhatsApp. Ce code est personnel : personne d'autre ne peut récupérer ta place.</p>
