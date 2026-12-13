@@ -349,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "13 déc. 2026, 01h35";
+const MAJ = "13 déc. 2026, 01h38";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -543,8 +543,10 @@ function today(){
 function duo(){
   const se=JOURS.findIndex(x=>x.id===jour)-1;
   if(se<0||!MATCHS.some(m=>m[0]===se))return "";
-  const t=classement(se).T[0];
-  return `<div class="card duo"><div class="medal">★</div><div><span class="tag">Joueur du jour · session ${esc(SESSIONS[se])}</span><h3>${esc(t.n)}</h3><p>${t.v} victoire${t.v>1?"s":""} sur ${t.v+t.d} matchs · ${t.p} pts · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</p></div></div>`;
+  const T=classement(se).T,t=T[0];
+  const tete=T.filter(x=>x.p===t.p&&x.jg-x.jp===t.jg-t.jp&&x.jg===t.jg).map(x=>x.n);
+  const pl=tete.length>1,noms=pl?tete.slice(0,-1).join(", ")+" et "+tete.at(-1):t.n;
+  return `<div class="card duo"><div class="medal">★</div><div><span class="tag">${pl?"Joueurs":"Joueur"} du jour · session ${esc(SESSIONS[se])}</span><h3>${esc(noms)}</h3><p>${t.v} victoire${t.v>1?"s":""} sur ${t.v+t.d} matchs · ${t.p} pts · jeux ${t.jg-t.jp>0?"+":""}${t.jg-t.jp}</p></div></div>`;
 }
 function podium(){
   if(!MATCHS.length)return "";
