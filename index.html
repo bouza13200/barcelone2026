@@ -349,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "13 déc. 2026, 13h08";
+const MAJ = "13 déc. 2026, 13h35";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -768,7 +768,7 @@ let BEV="finale";const bKey=()=>BEV==="demi"?"billetDemi":"billet";
 const bLocal=()=>{try{return JSON.parse(store.get(bKey())||"{}")||{}}catch(e){return {}}};
 function sheetOpen(tag,titre,html){$("#shtag").textContent=tag;$("#sht").textContent=titre;$("#shb").innerHTML=html;$("#sheet").hidden=false;document.body.classList.add("rlock");$("#shb").scrollTop=0}
 function sheetClose(){$("#sheet").hidden=true;document.body.classList.remove("rlock")}
-const PLACES_OUVERTES={finale:false, demi:true}; /* true = places récupérables avec le code */
+const PLACES_OUVERTES={get finale(){return Date.now()>=HP(2026,11,13,15,0)}, demi:true}; /* finale : ouverture dimanche 15h */ /* true = places récupérables avec le code */
 function billetVue(){
   if(!PLACES_OUVERTES[BEV])return `<p style="font-size:17px;color:var(--ink);font-weight:600">🎟️ Les places seront disponibles prochainement.</p><p>On te préviendra sur WhatsApp dès qu'elles seront prêtes, avec ton code personnel.</p>`;
   const L=bLocal();
