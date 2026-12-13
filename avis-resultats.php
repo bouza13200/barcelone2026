@@ -5,7 +5,7 @@ header('Cache-Control: no-store');
 $db = json_decode(@file_get_contents(__DIR__ . '/data/avis.json') ?: '[]', true) ?: [];
 $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
 $fr = fn($x) => str_replace('.', ',', (string)$x);
-$NOTES = ['global' => 'Note globale du stage', 'org' => "L'organisation générale", 'entr' => 'Les entraînements et le coaching', 'matchs' => 'Les matchs supervisés et le classement', 'club' => 'Le club', 'hotel' => "L'hôtel", 'resto' => 'Les restaurants du soir', 'masters' => 'Le Masters', 'groupe' => "L'ambiance du groupe", 'appli' => "L'appli du stage", 'prix' => 'Le rapport qualité / prix'];
+$NOTES = ['global' => 'Note globale du stage', 'org' => "L'organisation générale", 'entr' => 'Les entraînements et le coaching', 'matchs' => 'Les matchs supervisés et le classement', 'club' => 'Le club', 'hotel' => "L'hôtel", 'resto' => 'Les restaurants du soir', 'masters' => 'Le Masters', 'groupe' => "L'ambiance du groupe", 'appli' => "L'application de suivi du stage", 'prix' => 'Le rapport qualité / prix'];
 $CH = ['revenir' => 'Reviendrait à un prochain stage', 'servplus' => 'Prêt à payer plus pour davantage de services', 'services' => 'Services qui intéressent (plusieurs choix)', 'plus' => 'Aimerait d\'autre (plusieurs choix)', 'duree' => 'Durée idéale'];
 $TXT = ['aime' => 'Ce qu\'ils ont préféré', 'ameliorer' => 'À améliorer en priorité', 'autre' => 'Autres idées pour le prochain stage', 'envie' => 'Destinations ou périodes qui font envie', 'libre' => 'Derniers mots'];
 $n = count($db);

@@ -349,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "13 déc. 2026, 15h22";
+const MAJ = "13 déc. 2026, 17h14";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -712,12 +712,12 @@ const LIVE={j2:["Suivre le score des demi-finales en direct","https://premierpad
 function live(){const l=LIVE[jour];if(!l)return "";return `<a class="card livecard" href="${esc(l[1])}" target="_blank" rel="noopener"><span class="pt" aria-hidden="true"></span><span><b>${esc(l[0])}</b><small>Premier Padel Finals · Palau Sant Jordi</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`}
 /* ================= AVIS DE FIN DE STAGE (anonyme) ================= */
 const AVIS_OUV=HP(2026,11,13,21,0); /* ouverture : dimanche 21h, avec le bilan final */
-const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Castelldefels"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'appli du stage",""],["prix","Le rapport qualité / prix",""]];
+const AV_NOTES=[["org","L'organisation générale","Infos avant le stage, planning, réactivité"],["entr","Les entraînements et le coaching",""],["matchs","Les matchs supervisés et le classement",""],["club","Le club","Vila Padel Indoor Club"],["hotel","L'hôtel","ibis Barcelona Castelldefels"],["resto","Les restaurants du soir",""],["masters","Le Masters","Demi-finales et finales"],["groupe","L'ambiance du groupe",""],["appli","L'application de suivi du stage","Groupes, horaires, récupérer sa place pour la finale, etc."],["prix","Le rapport qualité / prix",""]];
 const AV_CHOIX=[
  ["revenir","Reviendrais-tu à un prochain stage Daoud Padel ?",["Oui, c'est sûr","Probablement","Je ne sais pas","Non"],0],
  ["servplus","Serais-tu prêt à payer plus pour avoir davantage de services ?",["Oui","Peut-être","Non"],0],
  ["services","Lesquels t'intéresseraient ?",["Hôtel 4 étoiles","Pension complète","Séances de kiné"],1],
- ["plus","Qu'aimerais-tu d'autre au prochain stage ?",["Plus d'heures d'entraînement","Analyse vidéo de mon jeu","Tenue / kit du stage","Transferts aéroport organisés","Une activité ou sortie de groupe","Groupes de niveau plus homogènes","Un tournoi interne avec lots"],1],
+ ["plus","Qu'aimerais-tu d'autre au prochain stage ?",["Plus d'heures d'entraînement","Analyse vidéo de mon jeu","Tenue / kit du stage","Une activité ou sortie de groupe","Groupes de niveau plus homogènes","Un tournoi interne avec lots"],1],
  ["duree","La durée idéale d'un stage pour toi ?",["2 jours","3 jours","4 jours","5 jours ou plus"],0]
 ];
 const AV_TEXTES=[["aime","Ce que tu as préféré pendant ce stage"],["ameliorer","Ce qu'on doit améliorer en priorité (sois honnête !)"],["envie","Une destination ou une période qui te ferait envie pour le prochain stage"],["libre","Un dernier mot ?"]];
