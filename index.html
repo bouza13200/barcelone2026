@@ -349,7 +349,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "13 déc. 2026, 01h38";
+const MAJ = "13 déc. 2026, 13h08";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -406,8 +406,8 @@ const JOURS = [
    annonce:{t:"Demi-finales du Masters cet après-midi", d:"Pour ceux qui ont pris leur billet (à acheter séparément). Sinon, après-midi libre.", lieu:1},
    prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","13h45","Entraînements collectifs","Groupes 1 et 2 : 10h – 11h45 (prenez vos affaires de douche pour la demi-finale) · Groupes 3 et 4 : 11h45 – 13h45"],["Après-midi","","Temps libre ou demi-finales du Masters","Pour ceux qui ont une place","billet-demi"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["22h30","","Rendez-vous au restaurant","Mimi Tapas Restaurant · pour partager un bon moment et débriefer la journée","resto:0"]]},
   {id:"j3", court:"Dim. 13", long:"Dimanche 13 décembre",
-   annonce:{t:"Finales du Masters dès 15h", d:"Ta place pour les finales est incluse dans le prix du stage.", lieu:1},
-   prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["15h00","","Finale hommes du Masters","Place incluse dans le stage. Les finales femmes se jouent avant (portes ouvertes à 9h30) : ceux qui le veulent peuvent y aller plus tôt.","billet"],["21h00","","Matchs","Horaire ajustable, on vous prévient ici s'il bouge"],["Après les matchs","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:1"]]},
+   annonce:{t:"Matchs à 14h, départ pour la finale à 16h30", d:"Ta place pour la finale est incluse dans le prix du stage.", lieu:1},
+   prog:[["06h30","10h30","Petit-déjeuner",""],["10h00","14h00","Entraînements collectifs","Répartis entre les 4 groupes"],["14h00","","Matchs","Nouvel horaire aujourd'hui : 14h au lieu de 21h"],["16h30","","Départ pour la finale du Masters","Place incluse dans le stage","billet"],["21h00","","Bilan final de ton niveau","Découvre ta progression","niv"],["22h30","","Rendez-vous au restaurant","Steak House Barcelona · pour partager un bon moment et débriefer la journée","resto:1"]]},
   {id:"j4", court:"Lun. 14", long:"Lundi 14 décembre",
    annonce:null,
    prog:[]}
@@ -416,12 +416,12 @@ const TYPE_CRENEAU = {e:"Entraînement", m:"Matchs supervisés et coachés"};
 const PLANNING = { /* créneaux par groupe ; 3e valeur "m" = matchs, sinon entraînement */
   j1:[["15h00 – 18h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"]],["21h30 – 23h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j2:[["10h00 – 11h45",["Groupe 1","Groupe 2"],"e","🚿 Prenez vos affaires de douche : douche au club de padel, puis vamos à la demi-finale !"],["11h45 – 13h45",["Groupe 3","Groupe 4"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
-  j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["21h00 – 22h30",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
+  j3:[["10h00 – 12h00",["Groupe 3","Groupe 4"]],["12h00 – 14h00",["Groupe 1","Groupe 2"]],["14h00 – 16h00",["Groupe 1","Groupe 2","Groupe 3","Groupe 4"],"m"]],
   j4:[]
 };
 /* ---- SCORES INDIVIDUELS, tournoi montée-descente (les paires changent) ----
    Victoire = 3 pts, défaite = 1 pt. Égalité : différence de jeux, puis jeux gagnés */
-const SESSIONS = ["Ven. 21h30","Sam. 21h","Dim. 21h"];
+const SESSIONS = ["Ven. 21h30","Sam. 21h","Dim. 14h"];
 const PTS_V = 3, PTS_D = 1;
 /* ---- CHAMBRES : places = capacité ; les places libres s'affichent « en attente » ---- */
 const CHAMBRES = [
@@ -812,7 +812,7 @@ document.addEventListener("click",async e=>{
 });
 /* ================= MON NIVEAU : bilan de départ, puis bilan final ================= */
 const NIV_DEP_FIN=HP(2026,11,11,14,30); /* le bilan de départ ferme au 1er rendez-vous */
-const NIV_FINAL=HP(2026,11,13,21,0);    /* le bilan final ouvre dimanche à 21h, après les matchs */
+const NIV_FINAL=HP(2026,11,13,21,0);    /* le bilan final ouvre dimanche à 21h */
 const NQ=[
  ["Fond de court","Coup droit","Je joue un coup droit régulier depuis le fond, en gardant la balle basse"],
  ["Fond de court","Revers","Je joue un revers régulier depuis le fond, sans le subir"],
@@ -926,7 +926,7 @@ function nView(){
     <p class="lead">${fin?(NV.rec.depart?"Réponds aux 12 mêmes questions qu'au début du stage. Ensuite, tu verras ta progression compétence par compétence.":"Tu n'as pas fait le bilan de départ, mais tu peux faire le bilan final pour connaître ton niveau."):"Note-toi de 0 à 10 sur 12 compétences. Sois honnête : c'est ce qui rendra ta progression parlante à la fin du stage."}</p>${NPRIV}
     <button class="btn or" data-nact="start">Commencer</button></div>${chg}`;
   }
-  if(NV.step==="closed")return h+`<div class="card annonce"><b>Le bilan de départ est fermé</b>Tu pourras quand même faire ton bilan final dimanche à 21h, après les matchs, pour connaître ton niveau.</div><div class="card"><span class="tag">Ouverture du bilan final dans</span><p class="score" style="margin:4px 0 0"><b class="tnum" id="nvcd" style="font-size:34px">${chrono(NIV_FINAL-nNow())}</b></p></div>${chg}`;
+  if(NV.step==="closed")return h+`<div class="card annonce"><b>Le bilan de départ est fermé</b>Tu pourras quand même faire ton bilan final dimanche à 21h, pour connaître ton niveau.</div><div class="card"><span class="tag">Ouverture du bilan final dans</span><p class="score" style="margin:4px 0 0"><b class="tnum" id="nvcd" style="font-size:34px">${chrono(NIV_FINAL-nNow())}</b></p></div>${chg}`;
   if(NV.step==="q")return h+`<div class="prog"><div class="bar"><i id="npb" style="width:0"></i></div><small><span id="npt">0 / 12</span><span>${NV.phase==="final"?"Bilan final":"Bilan de départ"}</span></small></div>${nQuestions()}<button class="btn or" id="nfin" data-nact="finish" disabled>Voir mon résultat</button>`;
   /* résultat */
   const fin=NV.phase==="final",A=fin?NV.rec.depart:null,B=NV.cur,s=nMoy(B);
@@ -939,7 +939,7 @@ function nView(){
   ${A?`<div class="leg"><span><i style="background:#9a99b8"></i>Départ</span><span><i style="background:#f58021"></i>Fin du stage</span></div>`:""}
   <div class="fams">${fams.map(f=>{const idx=NQ.map((q,i)=>q[0]===f?i:-1).filter(i=>i>=0);return `<div><span>${esc(f)}</span><b>${nFr(nMoy(idx.map(i=>B[i])))}</b> / 10</div>`}).join("")}</div></div>`;
   if(A)h+=`<div class="card"><h3 style="font-size:19px">Tes plus grosses progressions</h3><ul class="top3">${d.length?d.map(x=>`<li><span>${esc(x.c)} : ${x.a} → ${x.b}</span><em>+${x.d}</em></li>`).join(""):"<li>Pas de progression notée cette fois.</li>"}</ul></div>`;
-  if(!fin)h+=`<div class="card annonce"><b>Rendez-vous dimanche à 21h</b>Ton bilan final s'ouvrira après les matchs. Tu verras alors ta progression.<span style="display:block;margin-top:8px">Ouverture dans <b class="tnum" id="nvcd" style="display:inline;font-size:inherit">${chrono(NIV_FINAL-nNow())}</b></span></div>`;
+  if(!fin)h+=`<div class="card annonce"><b>Rendez-vous dimanche à 21h</b>Ton bilan final s'ouvrira dimanche à 21h. Tu verras alors ta progression.<span style="display:block;margin-top:8px">Ouverture dans <b class="tnum" id="nvcd" style="display:inline;font-size:inherit">${chrono(NIV_FINAL-nNow())}</b></span></div>`;
   if(fin)h+=`<div class="card"><h3 style="font-size:19px">Partage ta progression</h3><p class="lead" style="font-size:14px">Ton image souvenir est prête. Touche « Partager », puis choisis ton réseau dans la liste qui s'ouvre : Instagram, TikTok, Snapchat, WhatsApp, Facebook…</p><button class="btn or" data-nact="share"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Partager</button><p class="nnote" id="nsoc" hidden></p></div>`;
   h+=`<button class="btn" data-nact="img">Mon image souvenir</button>`;
   if(NV.img&&NV.vue)h+=`<div class="card" id="nimg" style="margin-top:12px"><h3 style="font-size:19px">Ton image souvenir</h3><img src="${NV.img}" alt="Ton bilan de niveau, stage Barcelone 2026" style="width:100%;border-radius:14px;margin-top:10px;display:block"><button class="btn or" data-nact="save"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Enregistrer l'image</button><p class="nnote" id="nshare" hidden></p></div>`;
