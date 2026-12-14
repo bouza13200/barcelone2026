@@ -220,8 +220,8 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .resto{padding:14px 0;border-top:1px solid var(--line)}.resto:first-child{border-top:0;padding-top:4px}.resto .tag{display:block}.resto h3{font-size:18px;margin:2px 0 2px}.resto p{font-size:14px;margin:0!important}.resto .btn{min-height:44px!important;margin-top:10px!important;font-size:15px!important}
 .ticket{display:flex;gap:12px;align-items:center}.ticket svg{flex:none;color:var(--acc)}
 /* ---- Mon niveau ---- */
-#rules,#nivpop,#sheet{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-#nivpop[hidden]{display:none}#nivpop .rbox{max-width:440px}#nivpop .rtxt{padding:4px 20px 14px;margin:0;color:var(--mut)}#nivpop .btn{justify-content:center}
+#rules,#nivpop,#avpop,#sheet{position:fixed;inset:0;z-index:60;background:rgba(7,5,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#nivpop[hidden],#avpop[hidden]{display:none}#nivpop .rbox,#avpop .rbox{max-width:440px}#nivpop .rtxt,#avpop .rtxt{padding:4px 20px 14px;margin:0;color:var(--mut)}#nivpop .btn,#avpop .btn{justify-content:center}
 .nv .nvh{font-size:24px}.nv .lead{color:var(--mut);margin:6px 0 0}.nv .lead.sm{font-size:13px}
 .nv label.f{display:block;font-weight:600;margin:14px 0 6px}
 .nv select,.nv input[type=text]{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -303,6 +303,13 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
     <div class="rfoot"><button class="btn or" id="npgo">Découvrir ma progression</button><button class="btn ghost" id="npno">Plus tard</button></div>
   </div>
 </div>
+<div id="avpop" role="dialog" aria-modal="true" aria-labelledby="aptitle" hidden>
+  <div class="rbox">
+    <div class="rhead"><span class="tag">Ton avis compte</span><h2 id="aptitle">⭐ Aide-nous à faire encore mieux</h2></div>
+    <p class="rtxt">Réponds au questionnaire de fin de stage : il est <b>100 % anonyme</b> et prend environ 5 minutes. Tes réponses vont nous permettre d'améliorer les prochains stages : entraînements, organisation, hôtel, repas et services.</p>
+    <div class="rfoot"><button class="btn or" id="apgo">Donner mon avis</button><button class="btn ghost" id="apno">Plus tard</button></div>
+  </div>
+</div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht" hidden>
   <div class="rbox">
     <div class="rhead"><span class="tag" id="shtag"></span><h2 id="sht"></h2></div>
@@ -349,7 +356,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "13 déc. 2026, 17h14";
+const MAJ = "14 déc. 2026, 12h40";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -1124,6 +1131,18 @@ $("#npgo").addEventListener("click",()=>{npClose();ssub="niveau";scores();if(loc
 $("#rgo").addEventListener("click",()=>setTimeout(nivPop,400));
 $("#rgo").addEventListener("click",()=>{if(location.hash==="#place")setTimeout(versPlace,300);if(location.hash==="#place-demi")setTimeout(()=>versPlace(0,"carte-demi"),300)});
 nivPop();setInterval(()=>nivPop(),10000);
+/* ---- pop-up questionnaire : à chaque ouverture de l'appli, tant que l'avis n'est pas donné ---- */
+let avPopVu=false;
+function avPop(){
+  if(avPopVu||orga||AVP||avFait()||document.body.classList.contains("locked")||!rulesOK||new Date()<AVIS_OUV||location.hash==="#avis"||!$("#nivpop").hidden||!$("#sheet").hidden)return;
+  avPopVu=true;$("#avpop").hidden=false;document.body.classList.add("rlock");
+}
+const apClose=()=>{$("#avpop").hidden=true;document.body.classList.remove("rlock")};
+$("#apno").addEventListener("click",apClose);
+$("#apgo").addEventListener("click",()=>{apClose();location.hash="#avis"});
+$("#npno").addEventListener("click",()=>setTimeout(avPop,400));
+$("#rgo").addEventListener("click",()=>setTimeout(avPop,700));
+setTimeout(avPop,600);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(avPop,600)});
 nSync();
 }
 </script>
