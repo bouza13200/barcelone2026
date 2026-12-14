@@ -10,7 +10,7 @@ if (isset($_GET['d'])) {
   $h = b_ouvrir($ev); $db = b_lire($h); flock($h, LOCK_UN); fclose($h);
   foreach ($db as $nom => $r) {
     if (($r['jeton'] ?? '') === $t && !empty($r['fichier'])) {
-      if (!b_ouverts($ev) && !$admin) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); exit('Les places seront disponibles prochainement.'); }
+      if (!b_ouverts($ev) && !$admin) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); exit('Les places ne sont plus disponibles : le stage est terminé.'); }
       $f = b_dir() . '/' . basename($r['fichier']);
       if (!is_file($f)) break;
       header('Content-Type: application/pdf');
@@ -24,7 +24,7 @@ if (isset($_GET['d'])) {
 }
 header('Content-Type: application/json; charset=utf-8');
 function fail($c, $m) { http_response_code($c); echo json_encode(['err' => $m], JSON_UNESCAPED_UNICODE); exit; }
-if (!b_ouverts()) fail(403, 'Les places seront disponibles prochainement.');
+if (!b_ouverts()) fail(403, 'Les places ne sont plus disponibles : le stage est terminé.');
 $nom = $_POST['nom'] ?? ''; $code = strtoupper(preg_replace('/\s+/', '', $_POST['code'] ?? ''));
 if (!in_array($nom, b_noms(), true)) fail(400, 'Choisis ton prénom.');
 if ($code === '') fail(400, 'Entre ton code.');

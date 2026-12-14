@@ -6,9 +6,9 @@ function b_lire($h) { rewind($h); return json_decode(stream_get_contents($h), tr
 function b_ecrire($h, $db) { ftruncate($h, 0); rewind($h); fwrite($h, json_encode($db, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)); fflush($h); }
 // Interrupteur : false = places masquées (« disponibles prochainement »), true = récupérables avec le code.
 const BILLETS_OUVERTURE = 1797170400; // dimanche 13 déc. 2026, 15h00 (heure de Barcelone)
-define('BILLETS_OUVERTS', time() >= BILLETS_OUVERTURE);
+define('BILLETS_OUVERTS', false); // stage terminé : places fermées (l'admin peut toujours télécharger)
 const BILLETS_DEMI = ['Kaïs','Bastien','Dahou','Amine','Kemel','Djessim','Jad'];
-const BILLETS_OUVERTS_DEMI = true;
+const BILLETS_OUVERTS_DEMI = false;
 function b_ouverts($ev = EV) { return $ev === 'demi' ? BILLETS_OUVERTS_DEMI : BILLETS_OUVERTS; }
 define('EV', (($_GET['ev'] ?? $_POST['ev'] ?? '') === 'demi') ? 'demi' : 'finale');
 function b_noms($ev = EV) { return $ev === 'demi' ? BILLETS_DEMI : BILLETS_NOMS; }
