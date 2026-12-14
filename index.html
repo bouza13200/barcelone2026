@@ -363,7 +363,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "14 déc. 2026, 20h14";
+const MAJ = "14 déc. 2026, 20h18";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -1107,6 +1107,8 @@ document.addEventListener("click",e=>{
 window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
 if(mine&&!location.hash)open=mine;
 render();
+/* lien direct (#avis, #scores…) : on ouvre en haut de la page, logo visible, au lieu de sauter au milieu */
+if(["avis","avis-apercu","scores","today","niveau"].includes(location.hash.slice(1))){const top=()=>window.scrollTo(0,0);top();requestAnimationFrame(top);setTimeout(top,150);setTimeout(top,600);window.addEventListener("load",top)}
 tick();const ti=setInterval(tick,1000);
 track("visite");
 /* ---- détection d'une nouvelle version (site hébergé) ---- */
