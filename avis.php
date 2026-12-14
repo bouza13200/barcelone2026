@@ -8,7 +8,7 @@ if ($now > new DateTime('2027-01-31 23:59', $tz)) fail(409, 'Le questionnaire es
 $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) fail(400, 'Données invalides.');
 $NOTES = ['global','org','entr','matchs','club','hotel','resto','masters','groupe','appli','prix'];
-$TXT = ['aime','ameliorer','envie','libre','autre'];
+$TXT = ['aime','ameliorer','envie','libre','autre','servautre'];
 $CH = ['revenir','servplus','services','plus','duree'];
 $txt = fn($v, $max) => is_string($v) ? mb_substr(trim(strip_tags($v)), 0, $max) : '';
 $r = ['date' => $now->format('Y-m-d'), 'n' => [], 'c' => [], 'ch' => [], 't' => []];

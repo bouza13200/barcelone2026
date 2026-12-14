@@ -7,7 +7,7 @@ $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
 $fr = fn($x) => str_replace('.', ',', (string)$x);
 $NOTES = ['global' => 'Note globale du stage', 'org' => "L'organisation générale", 'entr' => 'Les entraînements et le coaching', 'matchs' => 'Les matchs supervisés et le classement', 'club' => 'Le club', 'hotel' => "L'hôtel", 'resto' => 'Les restaurants du soir', 'masters' => 'Le Masters', 'groupe' => "L'ambiance du groupe", 'appli' => "L'application de suivi du stage", 'prix' => 'Le rapport qualité / prix'];
 $CH = ['revenir' => 'Reviendrait à un prochain stage', 'servplus' => 'Prêt à payer plus pour davantage de services', 'services' => 'Services qui intéressent (plusieurs choix)', 'plus' => 'Aimerait d\'autre (plusieurs choix)', 'duree' => 'Durée idéale'];
-$TXT = ['aime' => 'Ce qu\'ils ont préféré', 'ameliorer' => 'À améliorer en priorité', 'autre' => 'Autres idées pour le prochain stage', 'envie' => 'Destinations ou périodes qui font envie', 'libre' => 'Derniers mots'];
+$TXT = ['aime' => 'Ce qu\'ils ont préféré', 'ameliorer' => 'À améliorer en priorité', 'servautre' => 'Autres services qui les intéresseraient', 'autre' => 'Autres idées pour le prochain stage', 'envie' => 'Destinations ou périodes qui font envie', 'libre' => 'Derniers mots'];
 $n = count($db);
 ?><!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Avis du stage – résultats</title>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f6fb;color:#11103a}header{background:#07056e;color:#fff;padding:20px 16px}h1{margin:0;font-size:24px}main{max-width:720px;margin:0 auto;padding:16px}
