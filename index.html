@@ -287,6 +287,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .souv-soirs{list-style:none;margin:0;padding:0}.souv-soirs li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.souv-soirs li:first-child{border-top:0}.souv-soirs span{color:var(--mut);font-weight:600}
 .souv-next .btn{display:flex;justify-content:center;margin-top:10px}.souv-next p{color:var(--mut)}
 .avjauge{margin-top:10px}.avjauge output{display:block;font:800 26px Inter,sans-serif;color:var(--acc);margin-bottom:6px}.avjauge output.vide{font-size:15px;font-weight:600;color:var(--mut)}.avjauge input[type=range]{width:100%;accent-color:var(--acc);height:32px;margin:0}.avjl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600}
+.avstep{display:inline-block;background:var(--acc);color:#fff;font:800 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;margin-bottom:10px;letter-spacing:.5px}
 </style>
 </head>
 <body class="locked">
@@ -362,7 +363,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "14 déc. 2026, 20h10";
+const MAJ = "14 déc. 2026, 20h14";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -767,12 +768,12 @@ function avis(){
   ${(!ouvert||AVP)?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, tu peux tout essayer, mais l'envoi est désactivé.</div>`:""}
   <div class="card"><p class="priv avpriv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>100 % anonyme.</b> Ni ton prénom ni ton téléphone ne sont enregistrés. Sois franc : c'est comme ça qu'on s'améliore.</span></p>
   <p style="margin:12px 0 0;color:var(--mut)">5 minutes environ. Seule la note globale est obligatoire.</p></div>
-  <div class="card"><h3 class="avq">Ta note globale du stage</h3>${avStars("global",AV.n.global)}
+  <div class="card"><span class="avstep">1/4</span><h3 class="avq">Ta note globale du stage</h3>${avStars("global",AV.n.global)}
   <h3 class="avq" style="margin-top:18px">Recommanderais-tu ce stage à un ami ?</h3><p class="avsub">0 = pas du tout, 10 = sans hésiter</p><div class="avnps">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<button type="button" data-avnps="${i}" aria-pressed="${AV.n.nps===i}">${i}</button>`).join("")}</div></div>
-  <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ta note, point par point</h3><p class="avsub" style="margin-bottom:6px">Tu peux ajouter un commentaire sur chaque point.</p>
+  <div class="card"><span class="avstep">2/4</span><h3 style="font-size:19px;margin-bottom:4px">Ta note, point par point</h3><p class="avsub" style="margin-bottom:6px">Tu peux ajouter un commentaire sur chaque point.</p>
   ${AV_NOTES.map(([k,l,s])=>`<div class="avitem"><b>${esc(l)}</b>${s?`<span class="avsub">${esc(s)}</span>`:""}${avStars(k,AV.n[k])}<textarea data-avc="${k}" rows="1" maxlength="600" placeholder="Un commentaire ? (facultatif)">${esc(AV.c[k]||"")}</textarea></div>`).join("")}</div>
-  <div class="card">${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}${k==="services"?`<input type="text" data-avt="servautre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.servautre||"")}">`:""}</div>${k==="plus"?`<div class="avitem"><b>Quel budget maximum serais-tu prêt à dépenser pour un stage haut de gamme ?</b><span class="avsub">Pour un stage de 4 jours comme celui-ci, avec des services premium</span><div class="avjauge"><output id="avbudv"${AV.budget?"":' class="vide"'}>${AV.budget?(AV.budget>=2000?"2 000 € et +":AV.budget.toLocaleString("fr-FR")+" €"):"Fais glisser le curseur"}</output><input type="range" min="800" max="2000" step="100" data-avbud value="${AV.budget||1400}" aria-label="Budget maximum en euros"><div class="avjl"><span>800 €</span><span>2 000 € et +</span></div></div></div>`:""}`).join("")}</div>
-  <div class="card">${AV_TEXTES.map(([k,l])=>`<div class="avitem"><b>${esc(l)}</b><textarea data-avt="${k}" rows="3" maxlength="1500">${esc(AV.t[k]||"")}</textarea></div>`).join("")}</div>
+  <div class="card"><span class="avstep">3/4</span>${AV_CHOIX.map(([k,q,opts,multi])=>`<div class="avitem"><b>${esc(q)}</b>${multi?`<span class="avsub">Plusieurs choix possibles</span>`:""}<div class="avch">${opts.map(o=>{const sel=multi?(AV.ch[k]||[]).includes(o):AV.ch[k]===o;return `<button type="button" data-avch="${k}" data-m="${multi}" aria-pressed="${sel}">${esc(o)}</button>`}).join("")}</div>${k==="plus"?`<input type="text" data-avt="autre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.autre||"")}">`:""}${k==="services"?`<input type="text" data-avt="servautre" maxlength="300" placeholder="Autre idée ?" value="${esc(AV.t.servautre||"")}">`:""}</div>${k==="plus"?`<div class="avitem"><b>Quel budget maximum serais-tu prêt à dépenser pour un stage haut de gamme ?</b><span class="avsub">Pour un stage de 4 jours comme celui-ci, avec des services premium</span><div class="avjauge"><output id="avbudv"${AV.budget?"":' class="vide"'}>${AV.budget?(AV.budget>=2000?"2 000 € et +":AV.budget.toLocaleString("fr-FR")+" €"):"Fais glisser le curseur"}</output><input type="range" min="800" max="2000" step="100" data-avbud value="${AV.budget||1400}" aria-label="Budget maximum en euros"><div class="avjl"><span>800 €</span><span>2 000 € et +</span></div></div></div>`:""}`).join("")}</div>
+  <div class="card"><span class="avstep">4/4</span>${AV_TEXTES.map(([k,l])=>`<div class="avitem"><b>${esc(l)}</b><textarea data-avt="${k}" rows="3" maxlength="1500">${esc(AV.t[k]||"")}</textarea></div>`).join("")}</div>
   ${AV.msg?`<p class="nverr" role="alert" style="color:#c92a2a;font-weight:600">${esc(AV.msg)}</p>`:""}
   <button class="btn or avsend" data-avsend${(!ouvert||AVP||AV.busy)?" disabled":""}>${AV.busy?"Envoi…":"Envoyer mon avis"}</button>`;
 }
