@@ -288,6 +288,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 .souv-next .btn{display:flex;justify-content:center;margin-top:10px}.souv-next p{color:var(--mut)}
 .avjauge{margin-top:10px}.avjauge output{display:block;font:800 26px Inter,sans-serif;color:var(--acc);margin-bottom:6px}.avjauge output.vide{font-size:15px;font-weight:600;color:var(--mut)}.avjauge input[type=range]{width:100%;accent-color:var(--acc);height:32px;margin:0}.avjl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600}
 .avstep{display:inline-block;background:var(--acc);color:#fff;font:800 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;margin-bottom:10px;letter-spacing:.5px}
+body.notabs nav.tabs{display:none}
 </style>
 </head>
 <body class="locked">
@@ -363,7 +364,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "14 déc. 2026, 20h18";
+const MAJ = "14 déc. 2026, 20h21";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -762,7 +763,7 @@ function avStars(k,v){return `<div class="avst" role="radiogroup">${[1,2,3,4,5].
 function avis(){
   const box=$("#avis");if(!box)return;
   const t=new Date(),ouvert=t>=AVIS_OUV;
-  if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Il nous aide vraiment à préparer les prochains stages.</div><p style="margin-top:14px"><a class="btn" href="#today">Retour au planning</a></p>`;return}
+  if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Tes réponses ont bien été envoyées. Elles vont nous aider à améliorer les prochains stages et nos services.</div><p style="margin-top:14px"><a class="btn or" href="#today">Retour à l'application</a></p>`;return}
   if(!ouvert&&!orga&&!AVP){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Le questionnaire ouvrira dimanche soir</b>Tu pourras donner ton avis sur tout le stage, de façon anonyme.</div>`;return}
   box.innerHTML=`<h2>Ton avis sur le stage</h2>
   ${(!ouvert||AVP)?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, tu peux tout essayer, mais l'envoi est désactivé.</div>`:""}
@@ -1090,6 +1091,7 @@ function show(){
   if(t==="avis-apercu"){AVP=true;avis();t="avis"}
   const id=(TABS.some(x=>x[0]===t)||t==="avis")?t:"today";
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.body.classList.toggle("notabs",id==="avis");
   if(!document.body.classList.contains("locked")&&!vus.has(id)){vus.add(id);track("onglet:"+id)}
   document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.t===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.querySelector(".days").style.display=(!SOUVENIR&&(id==="today"||id==="planning"||id==="groupes"))?"":"none";
