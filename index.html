@@ -356,15 +356,13 @@ body.notabs nav.tabs{display:none}
   <section id="scores"></section>
   <section id="infos"></section>
   <section id="avis"></section>
-  <p class="note">Dernière mise à jour : <span id="maj"></span>.</p>
-  <p class="note credit">Réalisation <a href="https://is-websolution.fr/" target="_blank" rel="noopener">IS Web Solution</a></p>
 </main>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "14 déc. 2026, 20h21";
+const MAJ = "14 déc. 2026, 20h24";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -763,7 +761,7 @@ function avStars(k,v){return `<div class="avst" role="radiogroup">${[1,2,3,4,5].
 function avis(){
   const box=$("#avis");if(!box)return;
   const t=new Date(),ouvert=t>=AVIS_OUV;
-  if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Tes réponses ont bien été envoyées. Elles vont nous aider à améliorer les prochains stages et nos services.</div><p style="margin-top:14px"><a class="btn or" href="#today">Retour à l'application</a></p>`;return}
+  if(avFait()){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Merci pour ton avis ! 🙏</b>Tes réponses ont bien été envoyées. Elles vont nous aider à améliorer les prochains stages et nos services.</div><p style="margin-top:14px"><a class="btn or" href="#today">Retour à l'application</a></p><p class="note credit" style="margin-top:28px">Réalisation <a href="https://is-websolution.fr/" target="_blank" rel="noopener">IS Web Solution</a></p>`;return}
   if(!ouvert&&!orga&&!AVP){box.innerHTML=`<h2>Ton avis</h2><div class="card annonce"><b>Le questionnaire ouvrira dimanche soir</b>Tu pourras donner ton avis sur tout le stage, de façon anonyme.</div>`;return}
   box.innerHTML=`<h2>Ton avis sur le stage</h2>
   ${(!ouvert||AVP)?`<div class="card annonce"><b>Aperçu organisateur</b>Le questionnaire s'ouvre aux stagiaires dimanche à 21h. En aperçu, tu peux tout essayer, mais l'envoi est désactivé.</div>`:""}
@@ -1097,7 +1095,7 @@ function show(){
   document.querySelector(".days").style.display=(!SOUVENIR&&(id==="today"||id==="planning"||id==="groupes"))?"":"none";
 }
 function render(){days();today();planning();groupes();scores();infos();avis();show()}
-$("#maj").textContent=MAJ;
+
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-j]");if(c){jour=c.dataset.j;render();return}
   const m=e.target.closest("[data-mine]");if(m){mine=mine===m.dataset.mine?null:m.dataset.mine;store.set("monGroupe",mine||"");render();return}
