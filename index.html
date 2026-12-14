@@ -361,7 +361,7 @@ body.locked{overflow:hidden}body.locked>header,body.locked>.days,body.locked>mai
 <script>
 {
 /* ======== DONNÉES DU STAGE — c'est ici que Claude met à jour ======== */
-const MAJ = "14 déc. 2026, 17h40";
+const MAJ = "14 déc. 2026, 19h55";
 const GROUPES_J = { /* groupes de chaque jour */
  j1:[ /* vendredi 11 */
   {n:"Groupe 1", c:"#e8590c", membres:[["Walid"],["Billel"],["Yassine"],["Bastien"]]},
@@ -558,12 +558,10 @@ function souvenir(){
   const nomsTete=T=>{const t=T[0];return T.filter(x=>x.p===t.p&&x.jg-x.jp===t.jg-t.jp&&x.jg===t.jg).map(x=>x.n)};
   const et=a=>a.length>1?a.slice(0,-1).join(", ")+" et "+a.at(-1):a[0];
   const G=classement().T,champ=nomsTete(G);
-  const soirs=SESSIONS.map((l,i)=>{if(!MATCHS.some(m=>m[0]===i))return "";const T=classement(i).T;const n=nomsTete(T);return `<li><span>${["Vendredi","Samedi","Dimanche"][i]||esc(l)}</span><b>${esc(et(n))}</b></li>`}).join("");
   $("#today").innerHTML=`
   <div class="card souv-hero"><span class="tag">11 – 14 décembre 2026</span><h2>Merci pour ce stage ! 🎾</h2><p>Quatre jours de padel, de progrès et de fous rires à Barcelone, avec en bonus la demi-finale et la finale du Masters. Bravo à tous pour votre énergie sur le terrain et en dehors.</p></div>
   <div class="souv-chiffres"><div><b>4</b><span>jours</span></div><div><b>16</b><span>stagiaires</span></div><div><b>${MATCHS.length}</b><span>matchs</span></div><div><b>2</b><span>matchs du Masters</span></div></div>
   <div class="card souv-champ"><div class="medal">🏆</div><div><span class="tag">Champion du stage</span><h3>${esc(et(champ))}</h3><p>${G[0].p} points au classement général des 3 sessions de matchs</p></div></div>
-  <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Les champions de chaque session</h3><ul class="souv-soirs">${soirs}</ul><a class="btn ghost" href="#scores" style="margin-top:12px">Voir le classement complet</a></div>
   ${podium()}
   <div class="card"><h3 style="font-size:19px;margin-bottom:4px">Ton bilan de niveau</h3><p style="margin:0 0 12px;color:var(--mut);font-size:15px">Retrouve ta progression, compétence par compétence, avec ton code personnel.</p><button class="btn or" data-niv="1">Voir mon bilan</button></div>
   ${avFait()?"":`<div class="card annonce"><b>⭐ Ton avis sur le stage</b>Questionnaire 100 % anonyme, 5 minutes, pour améliorer les prochains stages.<p style="margin:12px 0 0"><a class="btn or" href="#avis">Donner mon avis</a></p></div>`}
